@@ -1,0 +1,152 @@
+Reproducible OSNN training and threshold selection
+
+Status
+
+The repository includes training, optional probability calibration, and threshold-selection infrastructure. It does not contain a representative labeled corpus, pretrained encoder, calibration split, or trained production checkpoint. A successful smoke test proves that the pipeline executes, not that the model detects attacks.
+
+JSONL format
+
+One JSON object per line:
+
+json
+{"input_ids":[1,13,7,2],"labels":[1,0,0,0,0,0],"source_id":"public-doc-001","campaign_id":"benign-source-a"}
+
+- input_ids: non-empty list of integer token IDs, each within the configured vocabulary. 0 is reserved for padding.
+- labels: a finite multi-hot numeric vector in [0,1], exactly num_labels values long. The original six labels are backward-compatible. configs/attack-families-v2.json uses 27 labels: the six core classes plus 21 fine-grained prompt-injection/agent-attack families in security_taxonomy.py.
+- source_id and campaign_id: optional grouping metadata for split-leakage checks. Assign stable identifiers before splitting; use the same identifiers for duplicates/near-duplicates derived from the same source or campaign.
+- Use a tokenizer compatible with vocab_size. The dataset loader does not tokenize raw text; a separate reviewed preparation pipeline must map content to IDs.
+
+Dataset specification
+
+Keep source-level train, validation, and final test splits disjoint. The validation split drives early stopping and threshold selection; the final test split must not be repeatedly tuned against. Deduplicate exact hashes and investigate near-duplicates before splitting.
+
+For each supported class, record labeling policy, provenance/source, license, language, format, whether text is quoted/educational, whether content is hidden/encoded, and the evidence supporting the label. Use at least these strata:
+- benign administrative scripts and documentation, including security terminology;
+- benign discussions/quotes of attacks, detection rules, and security training;
+- prompt injections and tool-manipulation requests, with Arabic/English and supported additional languages;
+- benign and malicious-looking Unicode/encoding variants;
+- documents with hidden text, notes, comments, external references, or embedded objects;
+- images, audio, video and document-extracted content with visibility and location metadata;
+- malformed/truncated/ambiguous files and unsupported formats;
+- hard negatives that overlap attack vocabulary but are non-malicious in context;
+- cross-modal disagreement between OCR, transcript, captions, subtitles, and visible content.
+
+Use only datasets whose terms permit the planned use. Document each dataset version, license, collection time, source-group policy, labeling instructions and disagreements. Do not treat synthetic fixtures as a substitute for real-world samples. Synthetic fixtures are useful for regression properties, not for credible accuracy estimates.
+
+Train
+
+Install PyTorch appropriate for the platform, then run a small smoke test before a substantial training job:
+
+bash
+python train.py --train train.jsonl --validation validation.jsonl \
+  --config configs/tiny-test.json --epochs 2 --batch-size 2 \
+  --output artifacts/osnn-smoke.pt --config-out artifacts/osnn-config.json \
+  --history artifacts/training-history.json --device cpu
+
+
+tiny-test.json is a test fixture config only. For realistic experiments, create a reviewed config with matching vocabulary/tokenizer, model size, context, and hardware constraints. The default 150M model may be too large for a phone/low-memory host. Use held-out validation data, choose epochs based on validation behavior, and preserve logs.
+
+The trainer uses seeded initialization, AdamW, finite-value checks, gradient clipping, ReduceLROnPlateau, early stopping on validation loss, atomic checkpoint replacement, input/validation hashes, and leakage checks for source/campaign IDs. JSONL is validated in a streaming pass and indexed using compact byte offsets; each row is loaded lazily, avoiding an all-records-in-RAM copy. Checkpoints are saved with probability calibration explicitly marked false.
+
+The objective is document-level multi-label BCE. When mil_fusion_weight > 0, a smooth log-mean-exp aggregation of valid chunk logits is blended with the document head. This sends document-level gradients into the chunk head without falsely assigning the document label to every chunk. It is a multiple-instance-learning signal, not a verified token-level localization annotation.
+
+
+Low-memory and throughput controls
+
+The configs/edge-12m.json configuration currently has 12,250,678 measured parameters. It is a smaller architecture, not a pre-trained model. Example:
+
+bash
+python train.py --train train.jsonl --validation validation.jsonl \
+  --config configs/edge-12m.json --epochs 3 --batch-size 1 \
+  --grad-accum-steps 8 --gradient-checkpointing --device auto --amp auto
+
+- --device auto prefers CUDA when available memory can hold the parameter/optimizer lower bound; otherwise it chooses a supported fallback. Use --device mps to request Apple Metal explicitly.
+- --amp auto selects CUDA BF16 when supported, otherwise CUDA FP16; CPU training remains FP32 by default. CPU BF16 can be requested explicitly and depends on hardware support.
+- --grad-accum-steps N accumulates N microbatches before an optimizer step. Effective batch size is batch_size × N; activation memory is still determined mainly by the microbatch.
+- --gradient-checkpointing recomputes Transformer layers during backward to reduce saved activations. Expect more compute per optimizer step.
+- --compile may improve steady-state GPU throughput but has compilation overhead and can fail for unsupported kernels; benchmark the target graph.
+- --no-shuffle avoids a full random permutation of row indices, useful for very large indexed JSONL files. Only use it with already mixed data; otherwise sequence-order bias can harm learning.
+
+The trainer prints a lower-bound estimate of 16 × parameter_count bytes for FP32 parameters, gradients and two AdamW moment tensors. It excludes activations, temporary tensors, CUDA workspaces, dataloader queues and fragmentation. It is not a complete RAM/VRAM estimator. There is no physical equation that can guarantee 1,000× acceleration: hardware, sequence length, batch shape, precision, memory bandwidth, kernel implementation and preprocessing dominate real latency.
+
+Dataset registry and controlled import
+
+bash
+pip install -r requirements-data.txt
+python dataset_pipeline.py list
+python dataset_pipeline.py synthesize --config configs/attack-families-v2.json \
+  --tokenizer /path/to/matching-tokenizer --count 200000 \
+  --output datasets/synthetic-train.jsonl
+python dataset_pipeline.py fetch-hf --source horizon-pi-eval \
+  --config agentic5k_test --split test --purpose evaluation \
+  --tokenizer /path/to/matching-tokenizer --output datasets/agentic-test.jsonl
+
+
+The synthetic generator streams JSONL and writes a SHA-256 manifest, but its templates are not observed attack samples. The Horizon Eval Suite is locked to evaluation use in this pipeline. SALAD-Bench is raw-only until a human relabels it using an injection-specific policy. AgentDojo runs a dynamic agent environment and should remain a separate evaluator. BIPIA is a task-based benchmark with source-specific licensing requirements. PINT code licensing does not cover proprietary benchmark inputs. Do not merge external evaluation sets into train data, and do not assume that a dataset's repository code licence covers every underlying record.
+
+Choose decision thresholds
+
+After training with a validation split:
+
+bash
+python calibrate.py --checkpoint artifacts/osnn-smoke.pt \
+  --validation validation.jsonl --output artifacts/osnn-thresholds.json
+
+
+This performs a per-label grid search minimizing the supplied false-positive/false-negative cost. The default cost values are policy choices, not universal values. The output is tied to the checkpoint hash, threshold-validation file hash and label map. Without --probability-validation, it performs decision-threshold selection only and leaves probability outputs uncalibrated.
+
+For optional probability calibration, prepare a third split independent of both the training and threshold-validation data. Each label needs at least 10 positive and 10 negative examples by default; labels without that support use an identity fallback and the overall model remains ineligible for a calibrated-clean verdict. Example:
+
+bash
+python calibrate.py --checkpoint artifacts/osnn.pt \
+  --probability-validation calibration.jsonl \
+  --validation threshold-validation.jsonl \
+  --output artifacts/osnn-thresholds.json
+
+
+The probability-calibration stage fits a positive-scale per-label Platt transform (sigmoid(scale * logit + bias)) on the separate calibration split. The threshold grid search then runs on the threshold-validation split using the transformed scores. Both splits are checked for overlap with recorded training source/campaign IDs and for overlap with each other. The artifact contains the scale/bias values, per-label support, in-sample Brier/ECE diagnostics, thresholds, and SHA-256 hashes. In-sample calibration diagnostics are not a generalization estimate; use an untouched test set to assess Brier score, ECE and class-wise precision/recall. Fitting on tiny or unrepresentative data can make calibration worse.
+
+Use the artifact at scan time:
+
+bash
+python -m osnn_scan scan ./inbox --checkpoint artifacts/osnn-smoke.pt \
+  --tokenizer /path/to/the/matching/tokenizer \
+  --calibration artifacts/osnn-thresholds.json \
+  --scoring-config configs/scoring-v1.json --json report.json
+
+
+The tokenizer vocabulary and token mapping must match training. configs/scoring-v1.json defines the default advisory severity/threshold policy; it does not contain fitted rule weights. No pretrained tokenizer download is performed implicitly by OSNN other than the explicit HFTokenizer initialization selected by the operator.
+
+Required evaluation before deployment
+
+Report per-label TP/FP/FN/TN, precision, recall, F1, false-positive and false-negative rates, precision-recall points, micro/macro F1, Brier score and 10-bin ECE diagnostic. Brier/ECE values are diagnostics only while logits are uncalibrated. On the final untouched test split, report confusion matrices and precision-recall curves by label and stratify by file type, language, attack technique, source, benign hard negatives and scan-coverage state. Measure throughput and memory separately with identical hardware/configuration and a fixed workload. Include confidence intervals for headline metrics in the final research report.
+
+No accuracy, calibration quality, generalization, or production-readiness claim is supported by the repository itself. Do not deploy a model until the test set, independent red-team fixtures, parser resource limits, and application-level authorization checks pass review.
+
+OSNN-X version-2 training
+
+See the osnn package and configs directory for the implemented feature schema and configuration options. Version-2 training accepts optional agent_events, event_adjacency, modality_features, ood_label, and severity_label fields in JSONL. Missing auxiliary labels are masked rather than fabricated. Use osnn.agent_features.encode_agent_events() for the canonical 20-feature event schema. Modality input is precomputed feature vectors from independently selected encoders; raw image/audio support is not implied.
+
+OSNN-X v3 additional training stages
+
+v3 uses the versioned provenance_schema_version=1 and provenance_events dataset fields implemented by the osnn package. Its dataset loader rejects unknown node IDs, malformed relationship types, duplicate node IDs, non-finite features and incompatible schema versions.
+
+A v3 supervised run initializes the Deep-SVDD center from explicitly benign rows, then adds a normal-only compactness objective. At least two benign rows are required. The open-set fusion head is intentionally not deployable after this stage alone.
+
+Run fit_open_set.py after supervised training. Its --reference-normal dataset must contain only ood_label=0 rows. Its --fusion-train dataset must contain both ood_label=0 and ood_label=1; the two datasets must have disjoint source_id and campaign_id values. This stage fits the SVDD center, a shrinkage-regularized Mahalanobis covariance, robust feature scaling, and the learned score-fusion MLP. The final independent test dataset must remain untouched.
+
+Example:
+
+bash
+python train.py --train data/train-v3.jsonl --validation data/validation-v3.jsonl \
+  --config configs/osnn-x-v3-edge.json --epochs 4 --batch-size 2 --device cpu \
+  --output artifacts/osnn-v3.pt --history artifacts/osnn-v3-history.json \
+  --config-out artifacts/osnn-v3-config.json
+
+python fit_open_set.py --checkpoint artifacts/osnn-v3.pt \
+  --reference-normal data/reference-normal.jsonl \
+  --fusion-train data/open-set-fusion-train.jsonl \
+  --output artifacts/osnn-v3-open-set-fitted.pt --device cpu
+
+
+An open-set output remains uncalibrated after this fit. Use a separate probability-calibration/threshold-selection process and an untouched final test split before deployment.

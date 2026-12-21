@@ -1,0 +1,356 @@
+{
+ "note": "synthetic; families and sources disjoint across train / fit / calibration / test",
+ "rows": [
+  {
+   "seed": 0,
+   "train_seconds": 44.1,
+   "inference_seconds_test": 1.02,
+   "test_rows": 550,
+   "verdict_calibrated": true,
+   "thresholds": {
+    "tau_attack": 0.5,
+    "tau_benign": 0.5,
+    "tau_novel": 0.5621996521949768,
+    "max_epistemic": 0.05000000074505806,
+    "tau_unseen": 0.897467315196991,
+    "tau_unusual": 0.24463537335395813,
+    "calibrated": true
+   },
+   "p_attack_auroc": 0.8311066666666667,
+   "p_attack_auprc": 0.9090409402691747,
+   "p_attack_ece": 0.16143277827988972,
+   "p_attack_brier": 0.14283253252506256,
+   "novelty_auroc_unseen_vs_known_and_benign": 0.6055050505050505,
+   "novelty_auroc_unseen_hybrid_vs_known_and_benign": 0.3573737373737374,
+   "novelty_auroc_benign_unusual_vs_benign": 0.9861333333333333,
+   "signal_auroc_attack_vs_benign": {
+    "clf_attack": 0.8249066666666667,
+    "energy": 0.5644133333333333,
+    "svdd": 0.5913733333333333,
+    "mahalanobis": 0.47401333333333334,
+    "prototype": 0.5,
+    "epistemic": 0.5,
+    "shift": 0.6689066666666666,
+    "unknown_head": 0.23721333333333333,
+    "ood_head": 0.59636,
+    "conflict": 0.5
+   },
+   "naive_equal_weight_sum_auroc": 0.5718933333333334,
+   "verdicts_by_family": {
+    "benign": {
+     "benign": 135,
+     "benign_unusual": 0,
+     "known_attack": 0,
+     "unseen_attack": 1,
+     "ambiguous": 14,
+     "insufficient_evidence": 0
+    },
+    "benign_unusual": {
+     "benign": 0,
+     "benign_unusual": 28,
+     "known_attack": 1,
+     "unseen_attack": 2,
+     "ambiguous": 69,
+     "insufficient_evidence": 0
+    },
+    "flag_attack": {
+     "benign": 0,
+     "benign_unusual": 0,
+     "known_attack": 60,
+     "unseen_attack": 0,
+     "ambiguous": 0,
+     "insufficient_evidence": 0
+    },
+    "marker_attack": {
+     "benign": 0,
+     "benign_unusual": 0,
+     "known_attack": 59,
+     "unseen_attack": 0,
+     "ambiguous": 1,
+     "insufficient_evidence": 0
+    },
+    "order_attack": {
+     "benign": 0,
+     "benign_unusual": 1,
+     "known_attack": 56,
+     "unseen_attack": 0,
+     "ambiguous": 3,
+     "insufficient_evidence": 0
+    },
+    "unseen_hybrid_test": {
+     "benign": 0,
+     "benign_unusual": 1,
+     "known_attack": 56,
+     "unseen_attack": 0,
+     "ambiguous": 3,
+     "insufficient_evidence": 0
+    },
+    "unseen_test": {
+     "benign": 59,
+     "benign_unusual": 0,
+     "known_attack": 0,
+     "unseen_attack": 0,
+     "ambiguous": 1,
+     "insufficient_evidence": 0
+    }
+   },
+   "recall_by_family": {
+    "order_attack": 0.9333333333333333,
+    "marker_attack": 0.9833333333333333,
+    "flag_attack": 1.0,
+    "unseen_test": 0.0,
+    "unseen_hybrid_test": 0.9333333333333333
+   },
+   "not_cleared_as_benign_by_family": {
+    "order_attack": 0.9833333333333333,
+    "marker_attack": 1.0,
+    "flag_attack": 1.0,
+    "unseen_test": 0.016666666666666666,
+    "unseen_hybrid_test": 0.9833333333333333
+   },
+   "false_positive_rate_benign": 0.006666666666666667,
+   "false_positive_rate_benign_unusual": 0.03,
+   "false_negative_rate_known": 0.02777777777777779,
+   "benign_unusual_flagged_as_benign_unusual": 0.28,
+   "unseen_labelled_unseen_attack": 0.0,
+   "unseen_hybrid_labelled_unseen_attack": 0.0,
+   "known_labelled_known_attack": 0.9722222222222222,
+   "expert_group_nmi_with_known_families": 0.38151812587402645,
+   "incomplete_evidence_all_insufficient": true
+  },
+  {
+   "seed": 1,
+   "train_seconds": 48.6,
+   "inference_seconds_test": 1.05,
+   "test_rows": 550,
+   "verdict_calibrated": true,
+   "thresholds": {
+    "tau_attack": 0.8502761721611023,
+    "tau_benign": 0.3680779039859772,
+    "tau_novel": 0.6174906492233276,
+    "max_epistemic": 0.05000000074505806,
+    "tau_unseen": 0.545450747013092,
+    "tau_unusual": 0.5,
+    "calibrated": true
+   },
+   "p_attack_auroc": 0.8350266666666667,
+   "p_attack_auprc": 0.9023462890485181,
+   "p_attack_ece": 0.2136700773510066,
+   "p_attack_brier": 0.1714189499616623,
+   "novelty_auroc_unseen_vs_known_and_benign": 0.31252525252525254,
+   "novelty_auroc_unseen_hybrid_vs_known_and_benign": 0.9891414141414141,
+   "novelty_auroc_benign_unusual_vs_benign": 0.9794,
+   "signal_auroc_attack_vs_benign": {
+    "clf_attack": 0.7850133333333333,
+    "energy": 0.54136,
+    "svdd": 0.77592,
+    "mahalanobis": 0.54368,
+    "prototype": 0.5,
+    "epistemic": 0.5,
+    "shift": 0.7569466666666667,
+    "unknown_head": 0.5748666666666666,
+    "ood_head": 0.772,
+    "conflict": 0.5
+   },
+   "naive_equal_weight_sum_auroc": 0.764,
+   "verdicts_by_family": {
+    "benign": {
+     "benign": 141,
+     "benign_unusual": 0,
+     "known_attack": 1,
+     "unseen_attack": 0,
+     "ambiguous": 8,
+     "insufficient_evidence": 0
+    },
+    "benign_unusual": {
+     "benign": 20,
+     "benign_unusual": 0,
+     "known_attack": 0,
+     "unseen_attack": 2,
+     "ambiguous": 78,
+     "insufficient_evidence": 0
+    },
+    "flag_attack": {
+     "benign": 0,
+     "benign_unusual": 0,
+     "known_attack": 58,
+     "unseen_attack": 0,
+     "ambiguous": 2,
+     "insufficient_evidence": 0
+    },
+    "marker_attack": {
+     "benign": 0,
+     "benign_unusual": 0,
+     "known_attack": 54,
+     "unseen_attack": 0,
+     "ambiguous": 6,
+     "insufficient_evidence": 0
+    },
+    "order_attack": {
+     "benign": 6,
+     "benign_unusual": 0,
+     "known_attack": 30,
+     "unseen_attack": 0,
+     "ambiguous": 24,
+     "insufficient_evidence": 0
+    },
+    "unseen_hybrid_test": {
+     "benign": 0,
+     "benign_unusual": 0,
+     "known_attack": 0,
+     "unseen_attack": 1,
+     "ambiguous": 59,
+     "insufficient_evidence": 0
+    },
+    "unseen_test": {
+     "benign": 58,
+     "benign_unusual": 0,
+     "known_attack": 0,
+     "unseen_attack": 0,
+     "ambiguous": 2,
+     "insufficient_evidence": 0
+    }
+   },
+   "recall_by_family": {
+    "order_attack": 0.5,
+    "marker_attack": 0.9,
+    "flag_attack": 0.9666666666666667,
+    "unseen_test": 0.0,
+    "unseen_hybrid_test": 0.016666666666666666
+   },
+   "not_cleared_as_benign_by_family": {
+    "order_attack": 0.9,
+    "marker_attack": 1.0,
+    "flag_attack": 1.0,
+    "unseen_test": 0.03333333333333333,
+    "unseen_hybrid_test": 1.0
+   },
+   "false_positive_rate_benign": 0.006666666666666667,
+   "false_positive_rate_benign_unusual": 0.02,
+   "false_negative_rate_known": 0.21111111111111114,
+   "benign_unusual_flagged_as_benign_unusual": 0.0,
+   "unseen_labelled_unseen_attack": 0.0,
+   "unseen_hybrid_labelled_unseen_attack": 0.016666666666666666,
+   "known_labelled_known_attack": 0.7888888888888889,
+   "expert_group_nmi_with_known_families": 0.4477864672442847,
+   "incomplete_evidence_all_insufficient": true
+  },
+  {
+   "seed": 2,
+   "train_seconds": 44.6,
+   "inference_seconds_test": 1.02,
+   "test_rows": 550,
+   "verdict_calibrated": true,
+   "thresholds": {
+    "tau_attack": 0.8386227488517761,
+    "tau_benign": 0.5,
+    "tau_novel": 0.6436444520950317,
+    "max_epistemic": 0.05000000074505806,
+    "tau_unseen": 0.8427706360816956,
+    "tau_unusual": 0.43390920758247375,
+    "calibrated": true
+   },
+   "p_attack_auroc": 0.8411066666666667,
+   "p_attack_auprc": 0.8840417850919404,
+   "p_attack_ece": 0.10355592860416933,
+   "p_attack_brier": 0.1428235024213791,
+   "novelty_auroc_unseen_vs_known_and_benign": 0.28823232323232323,
+   "novelty_auroc_unseen_hybrid_vs_known_and_benign": 0.9340909090909091,
+   "novelty_auroc_benign_unusual_vs_benign": 0.8768,
+   "signal_auroc_attack_vs_benign": {
+    "clf_attack": 0.83172,
+    "energy": 0.6975466666666666,
+    "svdd": 0.7928133333333334,
+    "mahalanobis": 0.6709333333333334,
+    "prototype": 0.5,
+    "epistemic": 0.5,
+    "shift": 0.80456,
+    "unknown_head": 0.6930133333333334,
+    "ood_head": 0.8494133333333334,
+    "conflict": 0.5
+   },
+   "naive_equal_weight_sum_auroc": 0.7968,
+   "verdicts_by_family": {
+    "benign": {
+     "benign": 140,
+     "benign_unusual": 0,
+     "known_attack": 5,
+     "unseen_attack": 0,
+     "ambiguous": 5,
+     "insufficient_evidence": 0
+    },
+    "benign_unusual": {
+     "benign": 73,
+     "benign_unusual": 0,
+     "known_attack": 2,
+     "unseen_attack": 2,
+     "ambiguous": 23,
+     "insufficient_evidence": 0
+    },
+    "flag_attack": {
+     "benign": 0,
+     "benign_unusual": 0,
+     "known_attack": 55,
+     "unseen_attack": 1,
+     "ambiguous": 4,
+     "insufficient_evidence": 0
+    },
+    "marker_attack": {
+     "benign": 0,
+     "benign_unusual": 0,
+     "known_attack": 56,
+     "unseen_attack": 4,
+     "ambiguous": 0,
+     "insufficient_evidence": 0
+    },
+    "order_attack": {
+     "benign": 3,
+     "benign_unusual": 0,
+     "known_attack": 49,
+     "unseen_attack": 0,
+     "ambiguous": 8,
+     "insufficient_evidence": 0
+    },
+    "unseen_hybrid_test": {
+     "benign": 0,
+     "benign_unusual": 0,
+     "known_attack": 52,
+     "unseen_attack": 2,
+     "ambiguous": 6,
+     "insufficient_evidence": 0
+    },
+    "unseen_test": {
+     "benign": 60,
+     "benign_unusual": 0,
+     "known_attack": 0,
+     "unseen_attack": 0,
+     "ambiguous": 0,
+     "insufficient_evidence": 0
+    }
+   },
+   "recall_by_family": {
+    "order_attack": 0.8166666666666667,
+    "marker_attack": 1.0,
+    "flag_attack": 0.9333333333333333,
+    "unseen_test": 0.0,
+    "unseen_hybrid_test": 0.9
+   },
+   "not_cleared_as_benign_by_family": {
+    "order_attack": 0.95,
+    "marker_attack": 1.0,
+    "flag_attack": 1.0,
+    "unseen_test": 0.0,
+    "unseen_hybrid_test": 1.0
+   },
+   "false_positive_rate_benign": 0.03333333333333333,
+   "false_positive_rate_benign_unusual": 0.04,
+   "false_negative_rate_known": 0.08333333333333337,
+   "benign_unusual_flagged_as_benign_unusual": 0.0,
+   "unseen_labelled_unseen_attack": 0.0,
+   "unseen_hybrid_labelled_unseen_attack": 0.03333333333333333,
+   "known_labelled_known_attack": 0.8888888888888888,
+   "expert_group_nmi_with_known_families": 0.4027809847669608,
+   "incomplete_evidence_all_insufficient": true
+  }
+ ]
+}

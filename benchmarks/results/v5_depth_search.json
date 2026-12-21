@@ -1,0 +1,69 @@
+{
+  "note": "random-init diagnostics only; no accuracy claim",
+  "rows": [
+    {
+      "local_layers": 12,
+      "base_width_total_parameters": 201873040,
+      "base_width_local_encoder_parameters": 34678784,
+      "stability_width": 128,
+      "activation_rms_first": 1.0000009536743164,
+      "activation_rms_last": 1.0000145435333252,
+      "activation_rms_growth": 1.0000135898460485,
+      "grad_norm_first_layer": 0.0024970185477286577,
+      "grad_norm_last_layer": 0.002618995727971196,
+      "grad_ratio_max_over_min": 1.1893827022784456,
+      "min_attention_entropy": 0.9031054973602295,
+      "mean_update_ratio": 0.0023884127537409463,
+      "fwd_bwd_seconds_cpu": 0.47,
+      "finite": true
+    },
+    {
+      "local_layers": 16,
+      "base_width_total_parameters": 213432464,
+      "base_width_local_encoder_parameters": 46238208,
+      "stability_width": 128,
+      "activation_rms_first": 0.9999976754188538,
+      "activation_rms_last": 1.000016689300537,
+      "activation_rms_growth": 1.0000190139258827,
+      "grad_norm_first_layer": 0.0014830220025032759,
+      "grad_norm_last_layer": 0.0015160870971158147,
+      "grad_ratio_max_over_min": 1.1127675457806234,
+      "min_attention_entropy": 0.902992844581604,
+      "mean_update_ratio": 0.002065767432213761,
+      "fwd_bwd_seconds_cpu": 0.55,
+      "finite": true
+    },
+    {
+      "local_layers": 20,
+      "base_width_total_parameters": 224991888,
+      "base_width_local_encoder_parameters": 57797632,
+      "stability_width": 128,
+      "activation_rms_first": 0.9999980330467224,
+      "activation_rms_last": 1.0000410079956055,
+      "activation_rms_growth": 1.000042975033413,
+      "grad_norm_first_layer": 0.0029974861536175013,
+      "grad_norm_last_layer": 0.0031206978019326925,
+      "grad_ratio_max_over_min": 1.1485421963003848,
+      "min_attention_entropy": 0.903044581413269,
+      "mean_update_ratio": 0.0018431883014272898,
+      "fwd_bwd_seconds_cpu": 0.65,
+      "finite": true
+    },
+    {
+      "local_layers": 24,
+      "base_width_total_parameters": 236551312,
+      "base_width_local_encoder_parameters": 69357056,
+      "stability_width": 128,
+      "activation_rms_first": 1.0000052452087402,
+      "activation_rms_last": 1.0000628232955933,
+      "activation_rms_growth": 1.0000575777848455,
+      "grad_norm_first_layer": 0.002519534667953849,
+      "grad_norm_last_layer": 0.002485782140865922,
+      "grad_ratio_max_over_min": 1.1582593693707774,
+      "min_attention_entropy": 0.9030094742774963,
+      "mean_update_ratio": 0.0016848030257582043,
+      "fwd_bwd_seconds_cpu": 0.72,
+      "finite": true
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Optional dependency set for the local multilingual pretrained encoder.
+# Install PyTorch separately for the target CPU/CUDA platform.
+transformers>=4.40
+safetensors>=0.4.5

@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "repeat_count": 1,
+  "duration_statistic": "median of repeated scans in one process; excludes imports and fixture generation",
+  "benchmark": "generated synthetic fixtures; rule-only; no real malware; no model inference",
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "implementation": "CPython"
+  },
+  "configuration": {
+    "max_file_bytes": 16777216,
+    "max_total_bytes": 33554432,
+    "max_text_chars_per_segment": 2000000,
+    "max_total_text_chars": 10000000,
+    "classifier_used": false
+  },
+  "peak_process_rss": 127032,
+  "peak_process_rss_unit": "KiB",
+  "cases": [
+    {
+      "case": "small_4k_text",
+      "input_bytes": 4096,
+      "reported_bytes_scanned_including_expanded_content": 4096,
+      "duration_seconds": 0.014182598000161306,
+      "duration_samples_seconds": [
+        0.014182598000161306
+      ],
+      "throughput_mib_per_second": 0.27542556025035553,
+      "verdict": "unverified",
+      "verdict_state": "INCOMPLETE_SCAN",
+      "coverage": "partial",
+      "findings": 0,
+      "gaps": 1,
+      "classifier_used": false
+    },
+    {
+      "case": "medium_1m_text",
+      "input_bytes": 1048576,
+      "reported_bytes_scanned_including_expanded_content": 1048576,
+      "duration_seconds": 0.7912821580000582,
+      "duration_samples_seconds": [
+        0.7912821580000582
+      ],
+      "throughput_mib_per_second": 1.2637717025333541,
+      "verdict": "unverified",
+      "verdict_state": "INCOMPLETE_SCAN",
+      "coverage": "partial",
+      "findings": 0,
+      "gaps": 1,
+      "classifier_used": false
+    },
+    {
+      "case": "large_8m_text",
+      "input_bytes": 8388608,
+      "reported_bytes_scanned_including_expanded_content": 8388608,
+      "duration_seconds": 1.5442733360000602,
+      "duration_samples_seconds": [
+        1.5442733360000602
+      ],
+      "throughput_mib_per_second": 5.18043005308983,
+      "verdict": "unverified",
+      "verdict_state": "INCOMPLETE_SCAN",
+      "coverage": "partial",
+      "findings": 0,
+      "gaps": 2,
+      "classifier_used": false
+    },
+    {
+      "case": "suspicious_text",
+      "input_bytes": 83,
+      "reported_bytes_scanned_including_expanded_content": 83,
+      "duration_seconds": 0.0003594529998736107,
+      "duration_samples_seconds": [
+        0.0003594529998736107
+      ],
+      "throughput_mib_per_second": 0.22020950802900763,
+      "verdict": "unverified",
+      "verdict_state": "INCOMPLETE_SCAN",
+      "coverage": "partial",
+      "findings": 1,
+      "gaps": 1,
+      "classifier_used": false
+    },
+    {
+      "case": "zip_archive",
+      "input_bytes": 164,
+      "reported_bytes_scanned_including_expanded_content": 2664,
+      "duration_seconds": 0.0026375800000550953,
+      "duration_samples_seconds": [
+        0.0026375800000550953
+      ],
+      "throughput_mib_per_second": 0.963227041019867,
+      "verdict": "unverified",
+      "verdict_state": "INCOMPLETE_SCAN",
+      "coverage": "partial",
+      "findings": 0,
+      "gaps": 1,
+      "classifier_used": false
+    },
+    {
+      "case": "malformed_archive",
+      "input_bytes": 31,
+      "reported_bytes_scanned_including_expanded_content": 31,
+      "duration_seconds": 0.00013037500002610614,
+      "duration_samples_seconds": [
+        0.00013037500002610614
+      ],
+      "throughput_mib_per_second": 0.22676052772904245,
+      "verdict": "unverified",
+      "verdict_state": "INCOMPLETE_SCAN",
+      "coverage": "partial",
+      "findings": 0,
+      "gaps": 2,
+      "classifier_used": false
+    }
+  ],
+  "limitations": "RSS is process high-water mark, not per-case memory. External OCR/ASR and trained-model inference are not measured."
+}

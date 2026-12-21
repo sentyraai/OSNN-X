@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "version": "deterministic-severity-v1",
+  "description": "Evidence-severity policy for advisory triage. Severity is not a calibrated probability.",
+  "review_threshold": 0.3,
+  "flag_threshold": 0.5,
+  "severity_overrides": {},
+  "semantics": {
+    "low": "informational evidence; does not independently force manual review",
+    "medium": "suspicious evidence; manual review required",
+    "high": "strong structural or concealed-instruction evidence; mark suspicious, not confirmed malware"
+  },
+  "model_thresholds": {
+    "review": "per-label thresholds from calibrate.py override the global review threshold when loaded",
+    "flag": "per-label thresholds from calibrate.py override the global flag threshold when loaded"
+  },
+  "calibration": {
+    "probability_calibration_included": false,
+    "rule_weights_fit_from_labeled_data": false,
+    "reason": "No labeled corpus is bundled; inventing probabilistic rule weights would imply unsupported accuracy."
+  }
+}

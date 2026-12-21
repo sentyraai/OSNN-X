@@ -1,0 +1,26 @@
+OSNN-X RELEASE IDENTITY
+
+Product: OSNN-X (Omni Security Neural Network)
+Publisher designated by project owner: Sentyra Ai
+Public release version: 1.0.0
+Release position: First public release
+License: Apache-2.0 (see LICENSE)
+
+VERSIONING POLICY
+1.0.0 is the public product release version. Identifiers such as v3, v4, v5,
+and v6 that remain in source paths, configuration keys, checkpoint migration
+utilities, tests, or benchmark artifacts identify internal architecture or
+compatibility generations. They are not public product releases and must not
+be presented as released product versions.
+
+The current implementation includes the internal architecture generation
+selected by architecture_version=6. This is an implementation identifier,
+not a claim that OSNN-X public release 6 exists.
+
+MODEL STATUS
+This release is a research implementation and training/inference scaffold.
+It does not include a pretrained production checkpoint or representative
+labeled security dataset. Randomly initialized weights do not provide useful
+security predictions. Detection quality on real-world attacks is not
+established by this source archive. See MODEL_CARD.txt and
+SECURITY_LIMITATIONS.txt.

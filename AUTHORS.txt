@@ -1,0 +1,21 @@
+Authors
+
+Organization
+- Sentyra Ai — developer and publisher of OSNN-X.
+
+Individual contributors
+
+The supplied repository archive contains no version-control history and no
+author metadata, and no contributor list was provided. Individual authors are
+therefore not listed. Names must not be inferred from file ownership,
+timestamps or branding.
+
+Before publication the project owner should record, with each person's consent:
+- every individual who wrote or substantially edited original material;
+- the license or assignment under which each non-employee contribution is
+  provided to Sentyra Ai;
+- the extent of AI-tool assistance in each component (see COPYRIGHT.txt).
+
+External authors cited in the technical documents (for example, the published
+methods referenced in the training documentation) are cited for their ideas;
+they are not contributors to this repository.

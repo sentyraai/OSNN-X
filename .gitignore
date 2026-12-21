@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environments and tool caches
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.DS_Store
+
+# Local training artifacts, checkpoints and data (never commit; see SECURITY.md and docs/release/LICENSE_AUDIT.md)
+/artifacts/
+/checkpoints/
+/data/
+*.safetensors
+*.onnx
+Titan/

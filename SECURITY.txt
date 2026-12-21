@@ -1,0 +1,43 @@
+Security Policy
+
+Scope
+
+This policy covers vulnerabilities in the OSNN-X source code (training,
+checkpoint loading, export, and the osnn_scan scanner), for example unsafe
+deserialization, path traversal in archive handling, resource-exhaustion in
+parsers, or incorrect verdicts that treat unread content as clean.
+
+Detection misses are not vulnerabilities by themselves. OSNN-X is an advisory
+detector; see SECURITY_LIMITATIONS.txt, THREAT_COVERAGE.txt and
+RELEASE.txt and SECURITY_LIMITATIONS.txt for what is and is not claimed.
+
+Supported versions
+
+| Version | Supported |
+|---|---|
+| 1.0.0 | Yes |
+
+Reporting
+
+Report vulnerabilities privately; do not open a public issue. Use the
+repository's private vulnerability reporting (the "Report a vulnerability"
+button on the Security tab) once the maintainers have enabled it.
+
+> Release blocker: Sentyra Ai has not yet supplied a security contact
+> address or confirmed that private vulnerability reporting is enabled.
+> Complete this section before publication.
+
+Include the affected file and version, a minimal reproduction, and the impact.
+
+Handling untrusted checkpoints
+
+Do not load checkpoints from untrusted sources with torch.load defaults.
+All 11 torch.load calls outside tests/ in this release pass
+weights_only=True. Two test modules load the project's own golden fixtures
+with weights_only=False; never copy that pattern to untrusted files. Prefer
+Safetensors exports for distribution.
+
+Deployment rule
+
+A detector verdict must never authorize shell commands, file access, network
+access, data export or permission changes. Enforce authorization separately.

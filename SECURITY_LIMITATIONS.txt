@@ -1,0 +1,75 @@
+OSNN security limitations and operational contract
+
+Scope
+
+OSNN is an advisory triage scanner, not a malware sandbox, endpoint protection suite, authorization engine, or proof-of-safety service. Static signals can identify suspicious evidence; they cannot prove that a file is malicious or benign. No real malicious corpus or pretrained checkpoint is shipped in this repository.
+
+Verdict semantics
+
+| verdict_state | Meaning | Required handling |
+|---|---|---|
+| CLEAN_WITHIN_DECLARED_SCOPE | No detector signal exceeded configured thresholds, scan gaps are absent, and a scorer explicitly reports validated probability calibration. This state is scope-limited, not a safety guarantee. | Continue independent policy and permission checks. |
+| SUSPICIOUS | At least one high-severity signal or configured model score crossed a flag threshold. | Isolate/review. Do not execute. |
+| NEEDS_REVIEW | Medium-severity signal, review-threshold score, or configured uncertainty signal. | Human review. |
+| INCOMPLETE_SCAN | A parser/tool/limit/coverage gap exists, classifier is absent, or model output is not validated for clean verdicts. | Treat as unknown, not clean. |
+| UNSUPPORTED_FORMAT | Inspection gaps identify unsupported or unrecognized content and no stronger verdict supersedes that gap. | Use a separately approved analysis path. |
+
+The legacy verdict field remains for compatibility: flagged, review, unverified, no_signal. A legacy no_signal is not a clean verdict and does not authorize an action. A trained but uncalibrated model cannot produce CLEAN_WITHIN_DECLARED_SCOPE.
+
+Implemented defensive controls
+- Input paths are checked with lstat; symbolic-link roots and non-regular file nodes are not scanned. Files are opened with O_NOFOLLOW where supported, checked using fstat, and read with a hard size cap including growth during read.
+- File count, directory entry count, per-file bytes, expanded/global bytes, extracted text, segments, model-scored segments, archive depth/member count, compression ratio, OCR pixels, media duration, and sampled-frame limits constrain work. Limit violations are reported as gaps.
+- Scan artifacts include SHA-256, size and detected kind. Hashes support traceability and cache keys; they do not decide safety.
+- ZIP/TAR members are read in memory. Traversal names, links/non-regular entries, duplicates/collisions, excessive compression, and global expanded-byte budgets are handled conservatively.
+- XML parsing uses defusedxml; when that dependency is absent, the scanner records a gap rather than silently falling back to the standard XML parser.
+- Text canonicalization/decoding is bounded and never executes decoded content.
+- Python files are tokenized and parsed as AST where possible. String literals and comments are inspected; regex definitions are context-marked to reduce false positives from the detector source itself.
+- Scoring configuration is versioned and hashed. It supports per-rule severity overrides but deliberately does not claim empirically fitted numeric rule weights.
+- Checkpoints are loaded with weights_only=True, strict model-state loading, shape/range checks and a calibration artifact tied to the checkpoint hash and label map.
+- Reports include explicit scan gaps and coverage state. Findings from untrusted content are report data only; they are never tool instructions.
+
+Partial coverage and known gaps
+- No labeled training corpus, pretrained encoder, production checkpoint, or real-world benchmark dataset is included. Any weights produced from scratch are not a production detector until trained and independently evaluated on representative data.
+- calibrate.py optionally fits per-label Platt transforms on a separate held-out probability-calibration split and selects thresholds on a distinct validation split. Small samples, class imbalance or distribution shift can make calibration unreliable; a separate test-set assessment remains mandatory. Without a complete valid calibration artifact, scores remain uncalibrated and a clean verdict is blocked.
+- A deterministic severity policy and per-rule severity overrides exist. Learned rule weights, empirically calibrated combined risk probabilities, threshold confidence intervals, and drift monitoring are not implemented.
+- Prompt-injection recognition is primarily text/pattern/context driven until the expanded model is trained on representative labels. The taxonomy includes direct/indirect/hidden, multilingual, Unicode, multi-turn, context/role, RAG, tool, multimodal, memory, encoding, MCP, Skills, tool-schema, retrieval-poisoning, cross-modal-conflict, agent-handoff, workflow-state, and unknown-candidate labels. Their presence in a config is not proof that the model has learned them.
+- Deterministic MCP/Skills/tool-schema/RAG/memory/handoff/workflow checks are selected conjunction patterns, not full protocol parsers. Harmless mentions alone are not triggers, but sophisticated attacks can bypass them and quoted content may still require review.
+- The classifier receives bounded causal context from up to three previous extracted segments in the same artifact (24,000 characters total). It does not preserve context across different files, separate scan jobs, live sessions or external agent memory. Multi-turn attacks spread over more segments than the context window may remain undetected.
+- Long-document inference selects windows across the complete token sequence and includes the final tail under a capped window budget. Any capped document remains marked truncated; sampling is not exhaustive.
+- unknown_attack_candidate is a supervised review class and synthetic OOD proxy, not a validated open-set recognition system. Novel-attack claims require leave-one-family-out tests and external red-team evaluation.
+- Multimodal inspection extracts OCR, transcripts, subtitles and metadata into text segments; it is not a jointly trained image/audio/video representation model. Cross-modal semantic conflict remains unimplemented as a validated model task.
+- .eml, .mime, .mht, and .mhtml support covers bounded RFC-style message parsing and attachment recursion; encrypted S/MIME content and proprietary mailbox formats are not fully decoded.
+- JSONL/NDJSON and JSON string values in unknown extensions are decoded where recognized. BOM-less UTF-16/32 detection is heuristic and ambiguous byte streams may be interpreted as a gap or plain text.
+- OOXML inspection includes more text-bearing parts and records VBA project presence as a low-severity triage signal; presence alone is not a prompt-injection finding, and the macro project is not fully decompiled or executed. Printable strings are only partial evidence.
+- Long-document classifier selection samples beyond the prefix and prioritizes segments whose exact locations match deterministic findings. When the model segment budget is exceeded, unscored segments must remain a reported gap. Sampling does not guarantee that every semantic attack is selected.
+- Batched inference, CUDA autocast, dynamic batch sizing and target-device benchmarking are implemented. They do not guarantee a fixed speedup. Benchmark the actual trained checkpoint, tokenizer, precision, device and segment distribution with bench_infer.py; file extraction/OCR/ASR latency is separate.
+- Training uses an indexed lazy JSONL reader and streaming synthetic writer to avoid materializing all examples in host RAM. Index memory still grows with row count and unique source/campaign identifiers; data I/O and tokenizer preprocessing still cost time.
+- Optional gradient checkpointing trades additional backward-pass compute for reduced activation storage. Gradient accumulation changes effective batch size but does not reduce parameter/optimizer memory. Training memory depends on actual activations, batch shapes, optimizer and backend workspaces.
+- Image OCR depends on Pillow/Tesseract and installed language packs. OCR is not guaranteed to detect very small, low-contrast, rotated, or adversarially rendered text. Pixel limits are enforced before normal Pillow image loading, but image decoding inside third-party PDF libraries may allocate before OSNN can apply an image-level limit.
+- Audio transcription depends on optional model downloads, library and decoder behavior. Video inspection samples frames and is not exhaustive; the report may not inspect every frame. Scene-change adaptive sampling, robust cross-modal semantic conflict resolution, and validated audio prompt-injection classification are not implemented.
+- PDF and OOXML checks cover selected structural indicators, not every revision, rendering behavior, parser differential, embedded object or format-specific exploit. Encrypted documents are not decrypted. Unsupported content must remain a gap.
+- ODT/EPUB extraction is mostly text-oriented; complete style/layout-level hiding analysis is not provided. Legacy .doc, .xls, and .ppt receive limited checks.
+- Steganography is not reliably detected. No claim of reliable hidden-payload detection from statistical heuristics is made.
+- This is not a sandbox: no untrusted code is executed, and no dynamic malware behavior is observed. External OCR/ASR/parser subprocesses rely on their own isolation and platform facilities; OSNN does not yet apply OS-level CPU/memory/network namespaces or sandbox profiles to every optional tool.
+- Archive decompression is bounded at the scanner level, but Python and third-party parsers can have bugs or transient allocations outside OSNN's accounting. Run on a low-privilege worker/container with OS resource limits for hostile files.
+- Scanner-level report sanitization limits excerpts and escapes output in JSON, but any UI embedding report fields must still contextually HTML-escape them. Avoid logging original document contents or secrets.
+- No formal fuzzing campaign, independent penetration test, broad corpus evaluation, multilingual quality evaluation, independent probability-calibration evaluation, or production CPU/GPU benchmark was performed as part of this change. There is no defensible basis to claim 1,000× speedup, sub-millisecond responses, or superiority over a trained competitor.
+
+Deployment invariants
+
+1. Never execute a command because OSNN labels its source benign.
+2. Never expose credentials or environment variables to extracted content or an LLM context.
+3. Keep detection separate from authorization, use explicit tool allowlists, validate tool arguments, and require approval for sensitive operations.
+4. Treat INCOMPLETE_SCAN, UNSUPPORTED_FORMAT, parser failures and timeouts as unknown, not as clean.
+5. Run parsers with least privilege, no unnecessary network, temporary-directory isolation and operating-system resource ceilings.
+6. Pin dependencies in deployment and review parser CVEs before processing untrusted files.
+
+Additional OSNN-X v3 limitations
+- provenance_schema_version=1 represents only the event fields and 14 relation types currently implemented. Integrations remain responsible for complete, authentic event capture and source trust assignment.
+- Trust-boundary findings are advisory evidence; they are not proof of exploitability and must not replace policy enforcement or authorization checks.
+- The typed graph network has not been trained on an independently sourced real agent-trace corpus in this release.
+- Deep-SVDD compactness and Mahalanobis scores depend on the selected normal reference distribution. Poor or contaminated reference data can make anomaly scores misleading.
+- The learned open-set fusion must be trained on a representative labeled fusion-training split and independently tested. Its score is not a calibrated probability.
+- The pretrained multilingual semantic encoder, hard-mining/memory-bank contrastive system, raw multimodal encoders, and cross-modal conflict learner are still absent.
+- MoE routing remains document-level with Python expert dispatch. It is not claimed to be a fully optimized sparse kernel.
+- No GPU was available in the development runtime; no CUDA speed, memory, or throughput claims are made.

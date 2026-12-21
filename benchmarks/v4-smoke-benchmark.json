@@ -1,0 +1,36 @@
+{
+  "warning": "tiny untrained smoke benchmark; not representative of configured production profiles",
+  "device": "cpu",
+  "torch_version": "2.10.0+cpu",
+  "cuda_available": false,
+  "batch_size": 1,
+  "tokens": 32,
+  "process_peak_rss_platform_units": 298156,
+  "process_peak_rss_unit_note": "KiB on Linux; resource.getrusage platform-dependent",
+  "models": {
+    "v3": {
+      "parameter_count": 78802,
+      "model_build_time_ms": 12.503141000024698,
+      "latency_ms_mean": 3.7171261399976174,
+      "latency_ms_p50": 2.4100929999804066,
+      "latency_ms_p95": 5.500695000137057,
+      "latency_ms_p99": 35.770920999993905,
+      "throughput_documents_per_second": 269.0250377138509,
+      "repeats": 100,
+      "cuda_peak_allocated_bytes": null,
+      "cuda_peak_reserved_bytes": null
+    },
+    "v4": {
+      "parameter_count": 190087,
+      "model_build_time_ms": 130.14215600014722,
+      "latency_ms_mean": 5.239709410011528,
+      "latency_ms_p50": 3.383946999974796,
+      "latency_ms_p95": 7.301481000013155,
+      "latency_ms_p99": 38.1577840000773,
+      "throughput_documents_per_second": 190.85027846950769,
+      "repeats": 100,
+      "cuda_peak_allocated_bytes": null,
+      "cuda_peak_reserved_bytes": null
+    }
+  }
+}

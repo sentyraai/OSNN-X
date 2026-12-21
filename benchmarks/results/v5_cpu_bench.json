@@ -1,0 +1,529 @@
+{
+  "hardware": {
+    "cpu_count": 1,
+    "threads_used": 1,
+    "platform": "Linux-6.18.44-fc-v310-x86_64-with-glibc2.39",
+    "torch": "2.14.1",
+    "cuda_available": false,
+    "gpu_results": "NOT MEASURED: no GPU in this environment; no GPU optimisation claim is made"
+  },
+  "parameter_counts": {
+    "v4": {
+      "edge": {
+        "parameters": 23175697,
+        "by_component": {
+          "token_embedding": 8192000,
+          "local_encoder": 3159040,
+          "hierarchical_router": 2638607,
+          "conflict_head": 1588230,
+          "global_encoder": 1579520,
+          "provenance_encoder": 1518592,
+          "expert_router": 1055232,
+          "video_encoder": 791296,
+          "directed_agent_encoder": 671488,
+          "agent_encoder": 665088,
+          "context_fusion": 395264,
+          "audio_encoder": 364032,
+          "vision_encoder": 263680,
+          "modality_projection": 66304,
+          "local_pos_embedding": 65536,
+          "contrastive_projection": 49920,
+          "classifier": 36379,
+          "severity_head": 33924,
+          "ood_head": 17025,
+          "open_set_detector": 16577,
+          "chunk_classifier": 6939,
+          "local_norm": 512,
+          "global_norm": 512
+        }
+      },
+      "base": {
+        "parameters": 120048795,
+        "by_component": {
+          "local_encoder": 31523840,
+          "hierarchical_router": 21036569,
+          "token_embedding": 16384000,
+          "provenance_encoder": 12087808,
+          "global_encoder": 9457152,
+          "conflict_head": 6322182,
+          "video_encoder": 4865024,
+          "directed_agent_encoder": 4756480,
+          "agent_encoder": 4743680,
+          "expert_router": 4207616,
+          "context_fusion": 1576960,
+          "audio_encoder": 1448960,
+          "vision_encoder": 658432,
+          "local_pos_embedding": 262144,
+          "contrastive_projection": 165248,
+          "classifier": 138267,
+          "severity_head": 133380,
+          "modality_projection": 132608,
+          "ood_head": 66817,
+          "open_set_detector": 65729,
+          "chunk_classifier": 13851,
+          "local_norm": 1024,
+          "global_norm": 1024
+        }
+      },
+      "large": {
+        "parameters": 350518299,
+        "by_component": {
+          "local_encoder": 127581696,
+          "hierarchical_router": 47283481,
+          "provenance_encoder": 40751616,
+          "token_embedding": 24576000,
+          "global_encoder": 21263616,
+          "expert_router": 18912768,
+          "directed_agent_encoder": 15400704,
+          "agent_encoder": 15381504,
+          "video_encoder": 15366912,
+          "conflict_head": 14201862,
+          "context_fusion": 3545088,
+          "audio_encoder": 3254784,
+          "vision_encoder": 1184256,
+          "local_pos_embedding": 393216,
+          "contrastive_projection": 346112,
+          "classifier": 305691,
+          "severity_head": 298372,
+          "modality_projection": 198912,
+          "ood_head": 149377,
+          "open_set_detector": 98497,
+          "chunk_classifier": 20763,
+          "local_norm": 1536,
+          "global_norm": 1536
+        }
+      },
+      "xlarge": {
+        "parameters": 748581787,
+        "by_component": {
+          "local_encoder": 302309376,
+          "provenance_encoder": 96553984,
+          "hierarchical_router": 84016153,
+          "global_encoder": 50384896,
+          "directed_agent_encoder": 35749888,
+          "agent_encoder": 35724288,
+          "video_encoder": 35442688,
+          "expert_router": 33605632,
+          "token_embedding": 32768000,
+          "conflict_head": 25227270,
+          "context_fusion": 6299648,
+          "audio_encoder": 5781504,
+          "vision_encoder": 1841152,
+          "contrastive_projection": 592512,
+          "classifier": 538651,
+          "severity_head": 528900,
+          "local_pos_embedding": 524288,
+          "modality_projection": 265216,
+          "ood_head": 264705,
+          "open_set_detector": 131265,
+          "chunk_classifier": 27675,
+          "local_norm": 2048,
+          "global_norm": 2048
+        }
+      },
+      "xxlarge": {
+        "parameters": 2181194907,
+        "by_component": {
+          "local_encoder": 906608640,
+          "provenance_encoder": 325750272,
+          "hierarchical_router": 188938777,
+          "expert_router": 151145472,
+          "directed_agent_encoder": 118146048,
+          "agent_encoder": 118107648,
+          "video_encoder": 116898816,
+          "global_encoder": 113326080,
+          "conflict_head": 56715270,
+          "token_embedding": 49152000,
+          "context_fusion": 14168064,
+          "audio_encoder": 12997632,
+          "vision_encoder": 3548160,
+          "contrastive_projection": 1281920,
+          "classifier": 1201179,
+          "severity_head": 1186564,
+          "local_pos_embedding": 786432,
+          "ood_head": 593665,
+          "modality_projection": 397824,
+          "open_set_detector": 196801,
+          "chunk_classifier": 41499,
+          "local_norm": 3072,
+          "global_norm": 3072
+        }
+      }
+    },
+    "v5": {
+      "edge": {
+        "parameters": 31401359,
+        "by_component": {
+          "embeddings": 8232450,
+          "local_encoder": 4160128,
+          "prov_graph": 3576296,
+          "agent_graph": 3575304,
+          "audio": 3100210,
+          "global_encoder": 2244226,
+          "vision": 1845953,
+          "fusion": 1819848,
+          "doc_moe": 1355520,
+          "chunk_moe": 541696,
+          "conflict": 336267,
+          "levels": 264450,
+          "heads": 221475,
+          "extraction_proj": 66048,
+          "open_set_detector": 32961,
+          "level_heads": 20817,
+          "chunk_classifier": 6939,
+          "evidence": 257,
+          "agent_event_score": 257,
+          "prov_node_score": 257
+        }
+      },
+      "base": {
+        "parameters": 201873040,
+        "by_component": {
+          "local_encoder": 34678784,
+          "audio": 20169010,
+          "video": 19906689,
+          "prov_graph": 18456264,
+          "agent_graph": 18454280,
+          "global_encoder": 16829570,
+          "embeddings": 16464898,
+          "vision": 16461697,
+          "fusion": 12522248,
+          "doc_moe": 10580480,
+          "legacy_agent": 4743680,
+          "modality_moe": 4234752,
+          "chunk_moe": 4231168,
+          "conflict": 1327883,
+          "heads": 1239999,
+          "levels": 1053186,
+          "legacy_proj": 262144,
+          "extraction_proj": 132096,
+          "open_set_detector": 65729,
+          "level_heads": 41553,
+          "chunk_classifier": 13851,
+          "output_router": 1539,
+          "evidence": 513,
+          "agent_event_score": 513,
+          "prov_node_score": 513,
+          "legacy_gate": 1
+        }
+      },
+      "large": {
+        "parameters": 538800328,
+        "by_component": {
+          "local_encoder": 100715264,
+          "audio": 62805810,
+          "video": 58463233,
+          "prov_graph": 48454268,
+          "agent_graph": 48451340,
+          "vision": 46042753,
+          "global_encoder": 42333698,
+          "fusion": 39891080,
+          "embeddings": 24697346,
+          "doc_moe": 23612160,
+          "legacy_agent": 15381504,
+          "modality_moe": 9448704,
+          "chunk_moe": 9443328,
+          "conflict": 2974859,
+          "heads": 2744639,
+          "levels": 2366210,
+          "legacy_proj": 589824,
+          "extraction_proj": 198144,
+          "open_set_detector": 98497,
+          "level_heads": 62289,
+          "chunk_classifier": 20763,
+          "output_router": 2307,
+          "evidence": 769,
+          "agent_event_score": 769,
+          "prov_node_score": 769,
+          "legacy_gate": 1
+        }
+      },
+      "research": {
+        "parameters": 1216674208,
+        "by_component": {
+          "local_encoder": 264736768,
+          "audio": 143189298,
+          "video": 120540929,
+          "prov_graph": 98754000,
+          "agent_graph": 98750096,
+          "vision": 98450817,
+          "global_encoder": 93037442,
+          "fusion": 91964936,
+          "doc_moe": 63441920,
+          "modality_moe": 33840128,
+          "chunk_moe": 33832960,
+          "embeddings": 32929794,
+          "legacy_agent": 27324416,
+          "conflict": 5277195,
+          "heads": 4839103,
+          "levels": 4203522,
+          "legacy_proj": 1048576,
+          "extraction_proj": 264192,
+          "open_set_detector": 131265,
+          "level_heads": 83025,
+          "chunk_classifier": 27675,
+          "output_router": 3075,
+          "evidence": 1025,
+          "agent_event_score": 1025,
+          "prov_node_score": 1025,
+          "legacy_gate": 1
+        }
+      }
+    }
+  },
+  "inference": [
+    {
+      "arch": "v4",
+      "profile": "edge",
+      "mode": "infer",
+      "parameters": 23175697,
+      "p50_ms": 77.95274299999733,
+      "p95_ms": 82.41543799999818,
+      "p99_ms": 95.67247100000031,
+      "mean_ms": 79.22839391666751,
+      "n": 12,
+      "length": 512,
+      "batch": 1,
+      "peak_rss_mb": 396.1484375
+    },
+    {
+      "arch": "v5",
+      "profile": "edge",
+      "mode": "infer",
+      "parameters": 31401359,
+      "p50_ms": 78.8167519999945,
+      "p95_ms": 79.35482800002092,
+      "p99_ms": 81.26096999998822,
+      "mean_ms": 78.64738791667018,
+      "n": 12,
+      "length": 512,
+      "batch": 1,
+      "peak_rss_mb": 394.44921875
+    },
+    {
+      "arch": "v4",
+      "profile": "edge",
+      "mode": "infer",
+      "parameters": 23175697,
+      "p50_ms": 315.47002900001075,
+      "p95_ms": 321.4933460000111,
+      "p99_ms": 340.0657759999888,
+      "mean_ms": 316.53211033333406,
+      "n": 12,
+      "length": 2048,
+      "batch": 1,
+      "peak_rss_mb": 433.11328125
+    },
+    {
+      "arch": "v5",
+      "profile": "edge",
+      "mode": "infer",
+      "parameters": 31401359,
+      "p50_ms": 309.20391399999403,
+      "p95_ms": 343.0673430000013,
+      "p99_ms": 428.6040249999985,
+      "mean_ms": 320.007645000004,
+      "n": 12,
+      "length": 2048,
+      "batch": 1,
+      "peak_rss_mb": 424.421875
+    },
+    {
+      "arch": "v4",
+      "profile": "edge",
+      "mode": "infer",
+      "parameters": 23175697,
+      "p50_ms": 1400.0541599999963,
+      "p95_ms": 1448.2381809999936,
+      "p99_ms": 1448.2381809999936,
+      "mean_ms": 1400.3049705000071,
+      "n": 6,
+      "length": 8192,
+      "batch": 1,
+      "peak_rss_mb": 602.6640625
+    },
+    {
+      "arch": "v5",
+      "profile": "edge",
+      "mode": "infer",
+      "parameters": 31401359,
+      "p50_ms": 1378.8410749999969,
+      "p95_ms": 1417.0307029999947,
+      "p99_ms": 1417.0307029999947,
+      "mean_ms": 1382.797856000001,
+      "n": 6,
+      "length": 8192,
+      "batch": 1,
+      "peak_rss_mb": 558.8828125
+    }
+  ],
+  "bf16_cpu": [
+    {
+      "arch": "v4",
+      "profile": "edge",
+      "mode": "bf16",
+      "length": 1024,
+      "repeats": 4,
+      "error": "RuntimeError: Index put requires the source and destination dtypes match, got BFloat16 for the destination and Float for the source."
+    },
+    {
+      "arch": "v5",
+      "profile": "edge",
+      "mode": "bf16",
+      "parameters": 31401359,
+      "p50_ms": 114.63583400001198,
+      "p95_ms": 163.7570690000132,
+      "p99_ms": 163.7570690000132,
+      "mean_ms": 118.8740642500079,
+      "n": 4,
+      "length": 1024,
+      "max_abs_logit_diff": 0.012884736061096191,
+      "argmax_agreement": true,
+      "peak_rss_mb": 429.34375
+    }
+  ],
+  "training": [
+    {
+      "arch": "v4",
+      "profile": "edge",
+      "mode": "train",
+      "parameters": 23175697,
+      "p50_ms": 1121.4962820000096,
+      "p95_ms": 1234.525949000016,
+      "p99_ms": 1234.525949000016,
+      "mean_ms": 1146.6793824999968,
+      "n": 4,
+      "length": 1024,
+      "batch": 2,
+      "tokens_per_second": 1786.026705682053,
+      "peak_rss_mb": 1068.5625
+    },
+    {
+      "arch": "v5",
+      "profile": "edge",
+      "mode": "train",
+      "parameters": 31401359,
+      "p50_ms": 1163.625842000016,
+      "p95_ms": 1191.204895999988,
+      "p99_ms": 1191.204895999988,
+      "mean_ms": 1153.3123522499977,
+      "n": 4,
+      "length": 1024,
+      "batch": 2,
+      "tokens_per_second": 1775.7548473356378,
+      "peak_rss_mb": 1313.22265625
+    }
+  ],
+  "components": [
+    {
+      "arch": "v5",
+      "profile": "edge",
+      "mode": "components",
+      "parameters": 31401359,
+      "length": 2048,
+      "total_ms": 328.02903800001104,
+      "components_ms": {
+        "embeddings": 3.012519000009206,
+        "local_encoder": 302.53509099998155,
+        "levels": 8.711744999999382,
+        "global_encoder": 3.156376999982058,
+        "chunk_moe": 1.1866419999932987,
+        "doc_moe": 1.627732999992304
+      },
+      "moe_share": 0.008579652024542741,
+      "peak_rss_mb": 426.0390625
+    }
+  ],
+  "modalities": [
+    {
+      "arch": "v5",
+      "profile": "edge",
+      "mode": "modalities",
+      "parameters": 31401359,
+      "encode_ms": {
+        "vision": 5.5840739999979405,
+        "audio": 13.53648500000304,
+        "fusion": 3.340344000001494
+      },
+      "input_shapes": {
+        "raw_images": [
+          1,
+          3,
+          128,
+          128
+        ],
+        "raw_audio": [
+          1,
+          64000
+        ]
+      },
+      "peak_rss_mb": 401.171875
+    },
+    {
+      "arch": "v5",
+      "profile": "base",
+      "mode": "modalities",
+      "parameters": 201873040,
+      "encode_ms": {
+        "vision": 21.2475399999974,
+        "audio": 45.65887999999774,
+        "video": 27.27565600000048,
+        "fusion": 14.519767999999544
+      },
+      "input_shapes": {
+        "raw_images": [
+          1,
+          3,
+          128,
+          128
+        ],
+        "raw_audio": [
+          1,
+          64000
+        ],
+        "raw_video_frames": [
+          1,
+          8,
+          3,
+          64,
+          64
+        ],
+        "video_timestamps": [
+          1,
+          8
+        ]
+      },
+      "peak_rss_mb": 1069.10546875
+    }
+  ],
+  "scanner_to_model": [
+    {
+      "arch": "v4",
+      "profile": "edge",
+      "mode": "scanner",
+      "parameters": 23175697,
+      "p50_ms": 1107.5266849999962,
+      "p95_ms": 1143.5305969999945,
+      "p99_ms": 1143.5305969999945,
+      "mean_ms": 1103.8242462499993,
+      "n": 8,
+      "characters": 7428,
+      "pipeline": "tokenize+window+model+aggregate (no extraction)",
+      "peak_rss_mb": 692.51171875
+    },
+    {
+      "arch": "v5",
+      "profile": "edge",
+      "mode": "scanner",
+      "parameters": 31401359,
+      "p50_ms": 1168.6688939999926,
+      "p95_ms": 1193.2557309999936,
+      "p99_ms": 1193.2557309999936,
+      "mean_ms": 1170.866067375,
+      "n": 8,
+      "characters": 7428,
+      "pipeline": "tokenize+window+model+aggregate (no extraction)",
+      "peak_rss_mb": 710.04296875
+    }
+  ]
+}

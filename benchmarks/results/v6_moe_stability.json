@@ -1,0 +1,2986 @@
+{
+ "probe": "text_order",
+ "steps": 300,
+ "fail_threshold": 0.7,
+ "rows": [
+  {
+   "probe": "text_order",
+   "seed": 0,
+   "steps": 300,
+   "parameters": 174217,
+   "train_seconds": 18.4,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.0037922634510323405,
+   "brier": 1.79374183062464e-05,
+   "curve": [
+    [
+     50,
+     0.7670435905456543
+    ],
+    [
+     100,
+     0.07826000452041626
+    ],
+    [
+     150,
+     0.013650359585881233
+    ],
+    [
+     200,
+     0.0055284094996750355
+    ],
+    [
+     250,
+     0.004707036539912224
+    ],
+    [
+     300,
+     0.0038999177049845457
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min, no MoE",
+   "moe_to_input_rms_first": [],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 1,
+   "steps": 300,
+   "parameters": 174217,
+   "train_seconds": 18.3,
+   "accuracy": 0.99609375,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 0.9960889160491941,
+   "precision": 0.9924812030075187,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.008064516129032258,
+   "false_negative_rate": 0.0,
+   "ece": 0.002809207420796156,
+   "brier": 0.0038145761936903,
+   "curve": [
+    [
+     50,
+     0.3312424421310425
+    ],
+    [
+     100,
+     0.010213179513812065
+    ],
+    [
+     150,
+     0.0052404869347810745
+    ],
+    [
+     200,
+     0.0027323125395923853
+    ],
+    [
+     250,
+     0.002259747125208378
+    ],
+    [
+     300,
+     0.0019643299747258425
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min, no MoE",
+   "moe_to_input_rms_first": [],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 2,
+   "steps": 300,
+   "parameters": 174217,
+   "train_seconds": 16.9,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.0037975995801389217,
+   "brier": 1.6625475836917758e-05,
+   "curve": [
+    [
+     50,
+     0.632914125919342
+    ],
+    [
+     100,
+     0.2481212019920349
+    ],
+    [
+     150,
+     0.014571952633559704
+    ],
+    [
+     200,
+     0.00590709550306201
+    ],
+    [
+     250,
+     0.004199436865746975
+    ],
+    [
+     300,
+     0.0035297072026878595
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min, no MoE",
+   "moe_to_input_rms_first": [],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 3,
+   "steps": 300,
+   "parameters": 174217,
+   "train_seconds": 17.3,
+   "accuracy": 0.99609375,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 0.9960889160491941,
+   "precision": 0.9919354838709677,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.007518796992481203,
+   "false_negative_rate": 0.0,
+   "ece": 0.009954378474503756,
+   "brier": 0.003926115110516548,
+   "curve": [
+    [
+     50,
+     0.6920366287231445
+    ],
+    [
+     100,
+     0.6475154161453247
+    ],
+    [
+     150,
+     0.5161045789718628
+    ],
+    [
+     200,
+     0.03683615103363991
+    ],
+    [
+     250,
+     0.24743928015232086
+    ],
+    [
+     300,
+     0.010928601957857609
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min, no MoE",
+   "moe_to_input_rms_first": [],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 4,
+   "steps": 300,
+   "parameters": 174217,
+   "train_seconds": 19.1,
+   "accuracy": 0.99609375,
+   "auroc": 0.9990824460983276,
+   "auprc": 0.9991025328636169,
+   "macro_f1": 0.9960836507717962,
+   "precision": 1.0,
+   "attack_recall": 0.9918032786885246,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.00819672131147541,
+   "ece": 0.00493550137616694,
+   "brier": 0.003904281184077263,
+   "curve": [
+    [
+     50,
+     0.6518859267234802
+    ],
+    [
+     100,
+     0.03413661941885948
+    ],
+    [
+     150,
+     0.006104122381657362
+    ],
+    [
+     200,
+     0.0037824388127774
+    ],
+    [
+     250,
+     0.0030658775940537453
+    ],
+    [
+     300,
+     0.0021282266825437546
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min, no MoE",
+   "moe_to_input_rms_first": [],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 0,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 20.8,
+   "accuracy": 0.99609375,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 0.9960836507717962,
+   "precision": 0.9918032786885246,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.007407407407407408,
+   "false_negative_rate": 0.0,
+   "ece": 0.003716310195159167,
+   "brier": 0.003865135135129094,
+   "curve": [
+    [
+     50,
+     0.5680994987487793
+    ],
+    [
+     100,
+     0.3914056718349457
+    ],
+    [
+     150,
+     0.050563711673021317
+    ],
+    [
+     200,
+     0.044242698699235916
+    ],
+    [
+     250,
+     0.04308587685227394
+    ],
+    [
+     300,
+     0.04314931482076645
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation)",
+   "moe_to_input_rms_first": [
+    0.13284215331077576
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 1,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 23.3,
+   "accuracy": 0.9921875,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 0.9921755608533529,
+   "precision": 0.9850746268656716,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.016129032258064516,
+   "false_negative_rate": 0.0,
+   "ece": 0.005346733523765579,
+   "brier": 0.003378784516826272,
+   "curve": [
+    [
+     50,
+     0.4841093420982361
+    ],
+    [
+     100,
+     0.43050631880760193
+    ],
+    [
+     150,
+     0.041312649846076965
+    ],
+    [
+     200,
+     0.04109008237719536
+    ],
+    [
+     250,
+     0.04088159278035164
+    ],
+    [
+     300,
+     0.040836431086063385
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation)",
+   "moe_to_input_rms_first": [
+    0.12257838249206543
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 2,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 22.3,
+   "accuracy": 0.99609375,
+   "auroc": 0.9987666010856628,
+   "auprc": 0.999118983745575,
+   "macro_f1": 0.9960561384048929,
+   "precision": 1.0,
+   "attack_recall": 0.9929078014184397,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0070921985815602835,
+   "ece": 0.003995653707534075,
+   "brier": 0.003906868863850832,
+   "curve": [
+    [
+     50,
+     0.8310467004776001
+    ],
+    [
+     100,
+     0.0747135654091835
+    ],
+    [
+     150,
+     0.0442223958671093
+    ],
+    [
+     200,
+     0.04362396523356438
+    ],
+    [
+     250,
+     0.04321175068616867
+    ],
+    [
+     300,
+     0.04323827102780342
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation)",
+   "moe_to_input_rms_first": [
+    0.15325599908828735
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 3,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 22.6,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.0006917489226907492,
+   "brier": 6.902234304106969e-07,
+   "curve": [
+    [
+     50,
+     0.7247143983840942
+    ],
+    [
+     100,
+     0.2892313599586487
+    ],
+    [
+     150,
+     0.9855411648750305
+    ],
+    [
+     200,
+     0.04605323076248169
+    ],
+    [
+     250,
+     0.04509692266583443
+    ],
+    [
+     300,
+     0.04486005753278732
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation)",
+   "moe_to_input_rms_first": [
+    0.1490900069475174
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 4,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 22.4,
+   "accuracy": 0.9921875,
+   "auroc": 0.999755322933197,
+   "auprc": 0.9997301697731018,
+   "macro_f1": 0.9921755608533529,
+   "precision": 0.9838709677419355,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.014925373134328358,
+   "false_negative_rate": 0.0,
+   "ece": 0.008047219133004546,
+   "brier": 0.007790561765432358,
+   "curve": [
+    [
+     50,
+     0.35893499851226807
+    ],
+    [
+     100,
+     0.043661754578351974
+    ],
+    [
+     150,
+     0.04154154658317566
+    ],
+    [
+     200,
+     0.040632523596286774
+    ],
+    [
+     250,
+     0.040651772171258926
+    ],
+    [
+     300,
+     0.04040652886033058
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation)",
+   "moe_to_input_rms_first": [
+    0.14048944413661957
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 5,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 24.3,
+   "accuracy": 0.99609375,
+   "auroc": 0.998460590839386,
+   "auprc": 0.9989176988601685,
+   "macro_f1": 0.9960619625578784,
+   "precision": 1.0,
+   "attack_recall": 0.9928571428571429,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.007142857142857143,
+   "ece": 0.003656483720988035,
+   "brier": 0.0039018599782139063,
+   "curve": [
+    [
+     50,
+     0.6055991053581238
+    ],
+    [
+     100,
+     0.04919368401169777
+    ],
+    [
+     150,
+     0.04753060266375542
+    ],
+    [
+     200,
+     0.043468400835990906
+    ],
+    [
+     250,
+     0.042299043387174606
+    ],
+    [
+     300,
+     0.04281652346253395
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation)",
+   "moe_to_input_rms_first": [
+    0.12373808771371841
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 6,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 23.7,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 8.258205707534216e-05,
+   "brier": 5.091612109708876e-08,
+   "curve": [
+    [
+     50,
+     0.07133880257606506
+    ],
+    [
+     100,
+     0.2730199992656708
+    ],
+    [
+     150,
+     0.04416132718324661
+    ],
+    [
+     200,
+     0.04299939423799515
+    ],
+    [
+     250,
+     0.04219307750463486
+    ],
+    [
+     300,
+     0.04188678413629532
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation)",
+   "moe_to_input_rms_first": [
+    0.12166550010442734
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 7,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 26.8,
+   "accuracy": 0.99609375,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 0.9960908271870752,
+   "precision": 0.9924242424242424,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.008,
+   "false_negative_rate": 0.0,
+   "ece": 0.004466166727070231,
+   "brier": 0.003973511513322592,
+   "curve": [
+    [
+     50,
+     0.731661319732666
+    ],
+    [
+     100,
+     0.04966127872467041
+    ],
+    [
+     150,
+     0.04098045825958252
+    ],
+    [
+     200,
+     0.04056831821799278
+    ],
+    [
+     250,
+     0.04049887880682945
+    ],
+    [
+     300,
+     0.04058282822370529
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation)",
+   "moe_to_input_rms_first": [
+    0.12812364101409912
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 8,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 28.5,
+   "accuracy": 0.99609375,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 0.9960619625578784,
+   "precision": 0.9914529914529915,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.007142857142857143,
+   "false_negative_rate": 0.0,
+   "ece": 0.004001500696176663,
+   "brier": 0.003882121294736862,
+   "curve": [
+    [
+     50,
+     0.6763502359390259
+    ],
+    [
+     100,
+     0.05288279056549072
+    ],
+    [
+     150,
+     0.04600241407752037
+    ],
+    [
+     200,
+     0.04300091788172722
+    ],
+    [
+     250,
+     0.042570993304252625
+    ],
+    [
+     300,
+     0.042038775980472565
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation)",
+   "moe_to_input_rms_first": [
+    0.12823817133903503
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 9,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 25.2,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.001260130578884855,
+   "brier": 0.00011891241592820734,
+   "curve": [
+    [
+     50,
+     0.43817222118377686
+    ],
+    [
+     100,
+     0.270845890045166
+    ],
+    [
+     150,
+     0.04532606154680252
+    ],
+    [
+     200,
+     0.04174705222249031
+    ],
+    [
+     250,
+     0.04156479611992836
+    ],
+    [
+     300,
+     0.041002754122018814
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation)",
+   "moe_to_input_rms_first": [
+    0.12454824149608612
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 0,
+   "steps": 300,
+   "parameters": 206669,
+   "train_seconds": 18.2,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.0019925038795918226,
+   "brier": 5.480942490976304e-06,
+   "curve": [
+    [
+     50,
+     0.5683227777481079
+    ],
+    [
+     100,
+     0.06801310181617737
+    ],
+    [
+     150,
+     0.05353044345974922
+    ],
+    [
+     200,
+     0.045049332082271576
+    ],
+    [
+     250,
+     0.04435894638299942
+    ],
+    [
+     300,
+     0.04375225678086281
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 stack, v5-equivalent + unified MoE",
+   "moe_to_input_rms_first": [
+    0.13284215331077576
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 1,
+   "steps": 300,
+   "parameters": 206669,
+   "train_seconds": 17.3,
+   "accuracy": 0.99609375,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 0.9960889160491941,
+   "precision": 0.9924812030075187,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.008064516129032258,
+   "false_negative_rate": 0.0,
+   "ece": 0.00365387175406795,
+   "brier": 0.001634248299524188,
+   "curve": [
+    [
+     50,
+     0.484110027551651
+    ],
+    [
+     100,
+     0.43317335844039917
+    ],
+    [
+     150,
+     0.04133303463459015
+    ],
+    [
+     200,
+     0.041035134345293045
+    ],
+    [
+     250,
+     0.04088878259062767
+    ],
+    [
+     300,
+     0.04080941155552864
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 stack, v5-equivalent + unified MoE",
+   "moe_to_input_rms_first": [
+    0.12257838249206543
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 2,
+   "steps": 300,
+   "parameters": 206669,
+   "train_seconds": 17.4,
+   "accuracy": 0.9921875,
+   "auroc": 0.9971014261245728,
+   "auprc": 0.9982269406318665,
+   "macro_f1": 0.9921182266009853,
+   "precision": 1.0,
+   "attack_recall": 0.9858156028368794,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.014184397163120567,
+   "ece": 0.0070940605364739895,
+   "brier": 0.006497611757367849,
+   "curve": [
+    [
+     50,
+     0.8310214281082153
+    ],
+    [
+     100,
+     0.0991475060582161
+    ],
+    [
+     150,
+     0.04450172930955887
+    ],
+    [
+     200,
+     0.043590545654296875
+    ],
+    [
+     250,
+     0.043111179023981094
+    ],
+    [
+     300,
+     0.04338926449418068
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 stack, v5-equivalent + unified MoE",
+   "moe_to_input_rms_first": [
+    0.15325599908828735
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 3,
+   "steps": 300,
+   "parameters": 206669,
+   "train_seconds": 18.2,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.000461012328742072,
+   "brier": 2.690813687422633e-07,
+   "curve": [
+    [
+     50,
+     0.724714457988739
+    ],
+    [
+     100,
+     0.2892121970653534
+    ],
+    [
+     150,
+     0.6849729418754578
+    ],
+    [
+     200,
+     0.04564964398741722
+    ],
+    [
+     250,
+     0.0441138856112957
+    ],
+    [
+     300,
+     0.043779607862234116
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 stack, v5-equivalent + unified MoE",
+   "moe_to_input_rms_first": [
+    0.1490900069475174
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 4,
+   "steps": 300,
+   "parameters": 206669,
+   "train_seconds": 17.0,
+   "accuracy": 0.9921875,
+   "auroc": 0.999755322933197,
+   "auprc": 0.9997301697731018,
+   "macro_f1": 0.9921755608533529,
+   "precision": 0.9838709677419355,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.014925373134328358,
+   "false_negative_rate": 0.0,
+   "ece": 0.00804156850790605,
+   "brier": 0.007789582014083862,
+   "curve": [
+    [
+     50,
+     0.3589351177215576
+    ],
+    [
+     100,
+     0.04366173967719078
+    ],
+    [
+     150,
+     0.04153445363044739
+    ],
+    [
+     200,
+     0.040640246123075485
+    ],
+    [
+     250,
+     0.04065356403589249
+    ],
+    [
+     300,
+     0.040391307324171066
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 stack, v5-equivalent + unified MoE",
+   "moe_to_input_rms_first": [
+    0.14048944413661957
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 0,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 18.5,
+   "accuracy": 0.9921875,
+   "auroc": 0.9969390630722046,
+   "auprc": 0.997203528881073,
+   "macro_f1": 0.9921568627450981,
+   "precision": 1.0,
+   "attack_recall": 0.9834710743801653,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.01652892561983471,
+   "ece": 0.005656432826071978,
+   "brier": 0.0077371131628751755,
+   "curve": [
+    [
+     50,
+     0.7272088527679443
+    ],
+    [
+     100,
+     0.4976363778114319
+    ],
+    [
+     150,
+     0.04745320975780487
+    ],
+    [
+     200,
+     0.03708623722195625
+    ],
+    [
+     250,
+     0.03662240877747536
+    ],
+    [
+     300,
+     0.033957209438085556
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 1,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 17.3,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.00017452394968131557,
+   "brier": 3.5044558899244294e-07,
+   "curve": [
+    [
+     50,
+     0.2735672891139984
+    ],
+    [
+     100,
+     0.07602774351835251
+    ],
+    [
+     150,
+     0.037078700959682465
+    ],
+    [
+     200,
+     0.033455513417720795
+    ],
+    [
+     250,
+     0.03125438839197159
+    ],
+    [
+     300,
+     0.0312550887465477
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 2,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 18.5,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.00012685510591836646,
+   "brier": 1.8699260806442908e-08,
+   "curve": [
+    [
+     50,
+     0.6493386030197144
+    ],
+    [
+     100,
+     0.7549351453781128
+    ],
+    [
+     150,
+     0.6068631410598755
+    ],
+    [
+     200,
+     0.033153560012578964
+    ],
+    [
+     250,
+     0.030828066170215607
+    ],
+    [
+     300,
+     0.03015565127134323
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 3,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 18.5,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.0009986943914555013,
+   "brier": 1.1825795809272677e-06,
+   "curve": [
+    [
+     50,
+     0.7265481352806091
+    ],
+    [
+     100,
+     0.6301878690719604
+    ],
+    [
+     150,
+     0.03666224330663681
+    ],
+    [
+     200,
+     0.037125565111637115
+    ],
+    [
+     250,
+     0.0323251374065876
+    ],
+    [
+     300,
+     0.030828000977635384
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 4,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 19.6,
+   "accuracy": 0.99609375,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 0.9960865244974394,
+   "precision": 0.991869918699187,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.007462686567164179,
+   "false_negative_rate": 0.0,
+   "ece": 0.003919464019418228,
+   "brier": 0.0039059172850102186,
+   "curve": [
+    [
+     50,
+     0.12363369762897491
+    ],
+    [
+     100,
+     0.041841208934783936
+    ],
+    [
+     150,
+     0.03242433816194534
+    ],
+    [
+     200,
+     0.031936176121234894
+    ],
+    [
+     250,
+     0.031165212392807007
+    ],
+    [
+     300,
+     0.03066260926425457
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 5,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 18.7,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 5.120847754369606e-05,
+   "brier": 4.810485343398341e-09,
+   "curve": [
+    [
+     50,
+     0.6343979239463806
+    ],
+    [
+     100,
+     0.038081493228673935
+    ],
+    [
+     150,
+     0.033046405762434006
+    ],
+    [
+     200,
+     0.030458709225058556
+    ],
+    [
+     250,
+     0.03467719629406929
+    ],
+    [
+     300,
+     0.030377328395843506
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 6,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 17.5,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 1.892171349027194e-05,
+   "brier": 2.2031625412921585e-09,
+   "curve": [
+    [
+     50,
+     0.07740513980388641
+    ],
+    [
+     100,
+     0.03679271042346954
+    ],
+    [
+     150,
+     0.035920675843954086
+    ],
+    [
+     200,
+     0.031400080770254135
+    ],
+    [
+     250,
+     0.032667290419340134
+    ],
+    [
+     300,
+     0.030626723542809486
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 7,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 19.3,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.0001287050708924653,
+   "brier": 2.6595834867748636e-08,
+   "curve": [
+    [
+     50,
+     0.7299013733863831
+    ],
+    [
+     100,
+     0.5749792456626892
+    ],
+    [
+     150,
+     0.037919994443655014
+    ],
+    [
+     200,
+     0.031974297016859055
+    ],
+    [
+     250,
+     0.03329670429229736
+    ],
+    [
+     300,
+     0.033729929476976395
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 8,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 19.2,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.0004878713225480169,
+   "brier": 4.109854216949316e-07,
+   "curve": [
+    [
+     50,
+     1.2457048892974854
+    ],
+    [
+     100,
+     0.06198807805776596
+    ],
+    [
+     150,
+     0.034337759017944336
+    ],
+    [
+     200,
+     0.033175691962242126
+    ],
+    [
+     250,
+     0.03083796612918377
+    ],
+    [
+     300,
+     0.03138331323862076
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 9,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 18.3,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.0003224533284083009,
+   "brier": 2.075721852179413e-07,
+   "curve": [
+    [
+     50,
+     0.6359217762947083
+    ],
+    [
+     100,
+     0.320136696100235
+    ],
+    [
+     150,
+     0.03389435261487961
+    ],
+    [
+     200,
+     0.03164704516530037
+    ],
+    [
+     250,
+     0.02960248291492462
+    ],
+    [
+     300,
+     0.030839037150144577
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 0,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 18.3,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.00011446299322415143,
+   "brier": 2.3354138534159574e-07,
+   "curve": [
+    [
+     50,
+     0.6838377118110657
+    ],
+    [
+     100,
+     0.21287637948989868
+    ],
+    [
+     150,
+     0.03374820947647095
+    ],
+    [
+     200,
+     0.031102297827601433
+    ],
+    [
+     250,
+     0.03194701299071312
+    ],
+    [
+     300,
+     0.030309468507766724
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, output gate initialised to 1 (no identity start)",
+   "moe_to_input_rms_first": [
+    0.25156131386756897
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 1,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 18.9,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 9.697952191345394e-05,
+   "brier": 3.805796566780373e-08,
+   "curve": [
+    [
+     50,
+     0.40219470858573914
+    ],
+    [
+     100,
+     0.37482646107673645
+    ],
+    [
+     150,
+     0.033756401389837265
+    ],
+    [
+     200,
+     0.031935133039951324
+    ],
+    [
+     250,
+     0.031018272042274475
+    ],
+    [
+     300,
+     0.030206400901079178
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, output gate initialised to 1 (no identity start)",
+   "moe_to_input_rms_first": [
+    0.2803867757320404
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 2,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 20.2,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.00014147193724056706,
+   "brier": 6.671389485291002e-08,
+   "curve": [
+    [
+     50,
+     0.6916170120239258
+    ],
+    [
+     100,
+     0.5024827122688293
+    ],
+    [
+     150,
+     0.04323114827275276
+    ],
+    [
+     200,
+     0.03335405886173248
+    ],
+    [
+     250,
+     0.032152533531188965
+    ],
+    [
+     300,
+     0.031140131875872612
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, output gate initialised to 1 (no identity start)",
+   "moe_to_input_rms_first": [
+    0.33804628252983093
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 3,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 21.2,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.001777494209818542,
+   "brier": 5.912654160056263e-06,
+   "curve": [
+    [
+     50,
+     0.7332475185394287
+    ],
+    [
+     100,
+     0.4434387683868408
+    ],
+    [
+     150,
+     0.06523969024419785
+    ],
+    [
+     200,
+     0.0371568500995636
+    ],
+    [
+     250,
+     0.03577025234699249
+    ],
+    [
+     300,
+     0.035229697823524475
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, output gate initialised to 1 (no identity start)",
+   "moe_to_input_rms_first": [
+    0.25326502323150635
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 4,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 21.8,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.00015674253518227488,
+   "brier": 8.67578535235225e-07,
+   "curve": [
+    [
+     50,
+     0.2196928858757019
+    ],
+    [
+     100,
+     0.03813009709119797
+    ],
+    [
+     150,
+     0.060557566583156586
+    ],
+    [
+     200,
+     0.03168085962533951
+    ],
+    [
+     250,
+     0.032310206443071365
+    ],
+    [
+     300,
+     0.03119836375117302
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, output gate initialised to 1 (no identity start)",
+   "moe_to_input_rms_first": [
+    0.2398502379655838
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 0,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 21.4,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.00023153774964157492,
+   "brier": 5.957385340593646e-08,
+   "curve": [
+    [
+     50,
+     0.8540144562721252
+    ],
+    [
+     100,
+     0.40971603989601135
+    ],
+    [
+     150,
+     0.043023690581321716
+    ],
+    [
+     200,
+     0.032782044261693954
+    ],
+    [
+     250,
+     0.03059227578341961
+    ],
+    [
+     300,
+     0.031229613348841667
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, no overflow recovery",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 1,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 19.8,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.0012882229639217257,
+   "brier": 2.2969004476181e-06,
+   "curve": [
+    [
+     50,
+     0.8352038860321045
+    ],
+    [
+     100,
+     0.42250967025756836
+    ],
+    [
+     150,
+     0.3458808958530426
+    ],
+    [
+     200,
+     0.038918957114219666
+    ],
+    [
+     250,
+     0.03203517571091652
+    ],
+    [
+     300,
+     0.03139785677194595
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, no overflow recovery",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 2,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 25.4,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.00026068259103340097,
+   "brier": 1.0217209478469158e-07,
+   "curve": [
+    [
+     50,
+     0.671061098575592
+    ],
+    [
+     100,
+     0.6661176085472107
+    ],
+    [
+     150,
+     0.039933543652296066
+    ],
+    [
+     200,
+     0.03418264910578728
+    ],
+    [
+     250,
+     0.03228675574064255
+    ],
+    [
+     300,
+     0.03215918317437172
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, no overflow recovery",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 3,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 26.7,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.001048133592121303,
+   "brier": 2.0567240426316857e-05,
+   "curve": [
+    [
+     50,
+     0.7459174394607544
+    ],
+    [
+     100,
+     0.7040161490440369
+    ],
+    [
+     150,
+     0.469146728515625
+    ],
+    [
+     200,
+     0.04149302467703819
+    ],
+    [
+     250,
+     0.03178944066166878
+    ],
+    [
+     300,
+     0.03414838761091232
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, no overflow recovery",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 4,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 23.7,
+   "accuracy": 0.9921875,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 0.9921755608533529,
+   "precision": 0.9838709677419355,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.014925373134328358,
+   "false_negative_rate": 0.0,
+   "ece": 0.0075409574710647576,
+   "brier": 0.007377359550446272,
+   "curve": [
+    [
+     50,
+     0.3426525294780731
+    ],
+    [
+     100,
+     0.04136938601732254
+    ],
+    [
+     150,
+     0.03544710949063301
+    ],
+    [
+     200,
+     0.033017054200172424
+    ],
+    [
+     250,
+     0.031229292973876
+    ],
+    [
+     300,
+     0.030472425743937492
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, no overflow recovery",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 0,
+   "steps": 300,
+   "parameters": 245064,
+   "train_seconds": 22.4,
+   "accuracy": 0.99609375,
+   "auroc": 0.9994490146636963,
+   "auprc": 0.999427855014801,
+   "macro_f1": 0.996080292753135,
+   "precision": 1.0,
+   "attack_recall": 0.9917355371900827,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.008264462809917356,
+   "ece": 0.002752390457317233,
+   "brier": 0.0038809776306152344,
+   "curve": [
+    [
+     50,
+     0.7279068827629089
+    ],
+    [
+     100,
+     0.06713062524795532
+    ],
+    [
+     150,
+     0.045240066945552826
+    ],
+    [
+     200,
+     0.0407923087477684
+    ],
+    [
+     250,
+     0.036762941628694534
+    ],
+    [
+     300,
+     0.03588172793388367
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, linear router (no cosine)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 1,
+   "steps": 300,
+   "parameters": 245064,
+   "train_seconds": 22.9,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.002056899858871475,
+   "brier": 0.0007547215791419148,
+   "curve": [
+    [
+     50,
+     0.6427049040794373
+    ],
+    [
+     100,
+     0.046579353511333466
+    ],
+    [
+     150,
+     0.038542985916137695
+    ],
+    [
+     200,
+     0.03622947260737419
+    ],
+    [
+     250,
+     0.03524874523282051
+    ],
+    [
+     300,
+     0.034850750118494034
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, linear router (no cosine)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 2,
+   "steps": 300,
+   "parameters": 245064,
+   "train_seconds": 21.9,
+   "accuracy": 1.0,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 1.0,
+   "precision": 1.0,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.0006295807543210685,
+   "brier": 4.847150876230444e-07,
+   "curve": [
+    [
+     50,
+     0.7493854761123657
+    ],
+    [
+     100,
+     0.2543073296546936
+    ],
+    [
+     150,
+     0.04681278020143509
+    ],
+    [
+     200,
+     0.0385701023042202
+    ],
+    [
+     250,
+     0.03724312782287598
+    ],
+    [
+     300,
+     0.03614251688122749
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, linear router (no cosine)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 3,
+   "steps": 300,
+   "parameters": 245064,
+   "train_seconds": 19.6,
+   "accuracy": 0.98828125,
+   "auroc": 0.9994498491287231,
+   "auprc": 0.9994206428527832,
+   "macro_f1": 0.9882595734923183,
+   "precision": 0.9918032786885246,
+   "attack_recall": 0.983739837398374,
+   "false_positive_rate": 0.007518796992481203,
+   "false_negative_rate": 0.016260162601626018,
+   "ece": 0.013888563553337008,
+   "brier": 0.012737368233501911,
+   "curve": [
+    [
+     50,
+     0.7188626527786255
+    ],
+    [
+     100,
+     0.6366602778434753
+    ],
+    [
+     150,
+     0.21141421794891357
+    ],
+    [
+     200,
+     0.31680312752723694
+    ],
+    [
+     250,
+     0.03188612312078476
+    ],
+    [
+     300,
+     0.03141890838742256
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, linear router (no cosine)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 4,
+   "steps": 300,
+   "parameters": 245064,
+   "train_seconds": 19.3,
+   "accuracy": 0.99609375,
+   "auroc": 1.0,
+   "auprc": 1.0,
+   "macro_f1": 0.9960836507717962,
+   "precision": 1.0,
+   "attack_recall": 0.9918032786885246,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.00819672131147541,
+   "ece": 0.0036997757852077484,
+   "brier": 0.00194654893130064,
+   "curve": [
+    [
+     50,
+     0.6145869493484497
+    ],
+    [
+     100,
+     0.3116498589515686
+    ],
+    [
+     150,
+     0.03309362009167671
+    ],
+    [
+     200,
+     0.03163914754986763
+    ],
+    [
+     250,
+     0.03134170174598694
+    ],
+    [
+     300,
+     0.0310505498200655
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE, linear router (no cosine)",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 0,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 20.8,
+   "accuracy": 0.515625,
+   "auroc": 0.5774716734886169,
+   "auprc": 0.5319259762763977,
+   "macro_f1": 0.43636363636363634,
+   "precision": 0.4935064935064935,
+   "attack_recall": 0.9421487603305785,
+   "false_positive_rate": 0.8666666666666667,
+   "false_negative_rate": 0.05785123966942149,
+   "ece": 0.022058938862755895,
+   "brier": 0.24491271376609802,
+   "curve": [
+    [
+     50,
+     0.7078944444656372
+    ],
+    [
+     100,
+     0.7946892380714417
+    ],
+    [
+     150,
+     0.7473570704460144
+    ],
+    [
+     200,
+     0.6780677437782288
+    ],
+    [
+     250,
+     0.7314425706863403
+    ],
+    [
+     300,
+     0.7053089737892151
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation) @ lr=0.01",
+   "moe_to_input_rms_first": [
+    0.13284215331077576
+   ],
+   "failed": true
+  },
+  {
+   "probe": "text_order",
+   "seed": 1,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 23.7,
+   "accuracy": 0.515625,
+   "auroc": 0.626863420009613,
+   "auprc": 0.6028664112091064,
+   "macro_f1": 0.3402061855670103,
+   "precision": 0.515625,
+   "attack_recall": 1.0,
+   "false_positive_rate": 1.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.020630240440368652,
+   "brier": 0.2501760423183441,
+   "curve": [
+    [
+     50,
+     0.6844097375869751
+    ],
+    [
+     100,
+     0.7302237153053284
+    ],
+    [
+     150,
+     0.7293150424957275
+    ],
+    [
+     200,
+     0.7135704755783081
+    ],
+    [
+     250,
+     0.7228258848190308
+    ],
+    [
+     300,
+     0.7268617749214172
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation) @ lr=0.01",
+   "moe_to_input_rms_first": [
+    0.12257838249206543
+   ],
+   "failed": true
+  },
+  {
+   "probe": "text_order",
+   "seed": 2,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 18.8,
+   "accuracy": 0.98828125,
+   "auroc": 0.9940795302391052,
+   "auprc": 0.996731698513031,
+   "macro_f1": 0.9881684152146786,
+   "precision": 0.9928571428571429,
+   "attack_recall": 0.9858156028368794,
+   "false_positive_rate": 0.008695652173913044,
+   "false_negative_rate": 0.014184397163120567,
+   "ece": 0.00928120594471693,
+   "brier": 0.01163223385810852,
+   "curve": [
+    [
+     50,
+     0.7609559893608093
+    ],
+    [
+     100,
+     0.6097481846809387
+    ],
+    [
+     150,
+     0.41640400886535645
+    ],
+    [
+     200,
+     0.7029328346252441
+    ],
+    [
+     250,
+     0.6290305852890015
+    ],
+    [
+     300,
+     0.0627952367067337
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation) @ lr=0.01",
+   "moe_to_input_rms_first": [
+    0.15325599908828735
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 3,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 20.3,
+   "accuracy": 0.98046875,
+   "auroc": 0.9987162947654724,
+   "auprc": 0.9987967610359192,
+   "macro_f1": 0.980401463765675,
+   "precision": 1.0,
+   "attack_recall": 0.959349593495935,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.04065040650406504,
+   "ece": 0.011852189432829618,
+   "brier": 0.015817642211914062,
+   "curve": [
+    [
+     50,
+     0.7314768433570862
+    ],
+    [
+     100,
+     0.688269317150116
+    ],
+    [
+     150,
+     0.7244146466255188
+    ],
+    [
+     200,
+     1.0719794034957886
+    ],
+    [
+     250,
+     0.331451952457428
+    ],
+    [
+     300,
+     0.05248955637216568
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation) @ lr=0.01",
+   "moe_to_input_rms_first": [
+    0.1490900069475174
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 0,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 21.8,
+   "accuracy": 0.515625,
+   "auroc": 0.5992041230201721,
+   "auprc": 0.5285531282424927,
+   "macro_f1": 0.4059435586495995,
+   "precision": 0.49387755102040815,
+   "attack_recall": 1.0,
+   "false_positive_rate": 0.9185185185185185,
+   "false_negative_rate": 0.0,
+   "ece": 0.019989656191683025,
+   "brier": 0.23957327008247375,
+   "curve": [
+    [
+     50,
+     0.6661701202392578
+    ],
+    [
+     100,
+     0.7241547107696533
+    ],
+    [
+     150,
+     0.7304264307022095
+    ],
+    [
+     200,
+     0.6931957602500916
+    ],
+    [
+     250,
+     0.6811708211898804
+    ],
+    [
+     300,
+     0.7242904305458069
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces) @ lr=0.01",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": true
+  },
+  {
+   "probe": "text_order",
+   "seed": 1,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 22.3,
+   "accuracy": 0.515625,
+   "auroc": 0.5444770455360413,
+   "auprc": 0.5611222386360168,
+   "macro_f1": 0.3402061855670103,
+   "precision": 0.515625,
+   "attack_recall": 1.0,
+   "false_positive_rate": 1.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.01751697063446045,
+   "brier": 0.25001582503318787,
+   "curve": [
+    [
+     50,
+     0.7084223031997681
+    ],
+    [
+     100,
+     0.7373107075691223
+    ],
+    [
+     150,
+     0.7216267585754395
+    ],
+    [
+     200,
+     0.702873170375824
+    ],
+    [
+     250,
+     0.7073635458946228
+    ],
+    [
+     300,
+     0.7160437107086182
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces) @ lr=0.01",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": true
+  },
+  {
+   "probe": "text_order",
+   "seed": 2,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 21.0,
+   "accuracy": 0.79296875,
+   "auroc": 0.8000616431236267,
+   "auprc": 0.7724006772041321,
+   "macro_f1": 0.7875185968209224,
+   "precision": 0.782051282051282,
+   "attack_recall": 0.8652482269503546,
+   "false_positive_rate": 0.2956521739130435,
+   "false_negative_rate": 0.1347517730496454,
+   "ece": 0.07553831161931157,
+   "brier": 0.16576801240444183,
+   "curve": [
+    [
+     50,
+     0.7376189827919006
+    ],
+    [
+     100,
+     0.7306724786758423
+    ],
+    [
+     150,
+     0.7245040535926819
+    ],
+    [
+     200,
+     0.725434422492981
+    ],
+    [
+     250,
+     0.7291301488876343
+    ],
+    [
+     300,
+     0.5658247470855713
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces) @ lr=0.01",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": false
+  },
+  {
+   "probe": "text_order",
+   "seed": 3,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 21.7,
+   "accuracy": 0.5859375,
+   "auroc": 0.571978747844696,
+   "auprc": 0.5265254378318787,
+   "macro_f1": 0.5850256912160509,
+   "precision": 0.5586206896551724,
+   "attack_recall": 0.6585365853658537,
+   "false_positive_rate": 0.48120300751879697,
+   "false_negative_rate": 0.34146341463414637,
+   "ece": 0.04312297608703375,
+   "brier": 0.24334409832954407,
+   "curve": [
+    [
+     50,
+     0.589769184589386
+    ],
+    [
+     100,
+     0.49036163091659546
+    ],
+    [
+     150,
+     0.6178789138793945
+    ],
+    [
+     200,
+     0.6864396333694458
+    ],
+    [
+     250,
+     0.7033591866493225
+    ],
+    [
+     300,
+     0.7248221635818481
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces) @ lr=0.01",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": true
+  },
+  {
+   "probe": "text_order",
+   "seed": 0,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 20.2,
+   "accuracy": 0.52734375,
+   "auroc": 0.44156718254089355,
+   "auprc": 0.4447537660598755,
+   "macro_f1": 0.3452685421994885,
+   "precision": 0.0,
+   "attack_recall": 0.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 1.0,
+   "ece": 0.02223309874534607,
+   "brier": 0.24974681437015533,
+   "curve": [
+    [
+     50,
+     0.7363433837890625
+    ],
+    [
+     100,
+     0.7356889843940735
+    ],
+    [
+     150,
+     0.7365344166755676
+    ],
+    [
+     200,
+     0.7374527454376221
+    ],
+    [
+     250,
+     0.7350394129753113
+    ],
+    [
+     300,
+     0.7333482503890991
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation) @ lr=0.03",
+   "moe_to_input_rms_first": [
+    0.13284215331077576
+   ],
+   "failed": true
+  },
+  {
+   "probe": "text_order",
+   "seed": 1,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 19.6,
+   "accuracy": 0.515625,
+   "auroc": 0.5079728960990906,
+   "auprc": 0.5110724568367004,
+   "macro_f1": 0.3402061855670103,
+   "precision": 0.515625,
+   "attack_recall": 1.0,
+   "false_positive_rate": 1.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.009065747261047363,
+   "brier": 0.24983781576156616,
+   "curve": [
+    [
+     50,
+     0.743221640586853
+    ],
+    [
+     100,
+     0.7378167510032654
+    ],
+    [
+     150,
+     0.7299609184265137
+    ],
+    [
+     200,
+     0.7153226733207703
+    ],
+    [
+     250,
+     0.7210884094238281
+    ],
+    [
+     300,
+     0.7282967567443848
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation) @ lr=0.03",
+   "moe_to_input_rms_first": [
+    0.12257838249206543
+   ],
+   "failed": true
+  },
+  {
+   "probe": "text_order",
+   "seed": 2,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 20.0,
+   "accuracy": 0.44921875,
+   "auroc": 0.4393462836742401,
+   "auprc": 0.5476661920547485,
+   "macro_f1": 0.30997304582210244,
+   "precision": 0.0,
+   "attack_recall": 0.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 1.0,
+   "ece": 0.0829157829284668,
+   "brier": 0.2542792558670044,
+   "curve": [
+    [
+     50,
+     0.8406929969787598
+    ],
+    [
+     100,
+     0.7360812425613403
+    ],
+    [
+     150,
+     0.7448364496231079
+    ],
+    [
+     200,
+     0.7368969321250916
+    ],
+    [
+     250,
+     0.735662043094635
+    ],
+    [
+     300,
+     0.7428167462348938
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation) @ lr=0.03",
+   "moe_to_input_rms_first": [
+    0.15325599908828735
+   ],
+   "failed": true
+  },
+  {
+   "probe": "text_order",
+   "seed": 3,
+   "steps": 300,
+   "parameters": 201516,
+   "train_seconds": 20.2,
+   "accuracy": 0.51953125,
+   "auroc": 0.39849624037742615,
+   "auprc": 0.3920619785785675,
+   "macro_f1": 0.34190231362467866,
+   "precision": 0.0,
+   "attack_recall": 0.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 1.0,
+   "ece": 0.03469529747962952,
+   "brier": 0.2508455216884613,
+   "curve": [
+    [
+     50,
+     0.7336633205413818
+    ],
+    [
+     100,
+     0.6997204422950745
+    ],
+    [
+     150,
+     0.7613575458526611
+    ],
+    [
+     200,
+     0.6971195936203003
+    ],
+    [
+     250,
+     0.7387699484825134
+    ],
+    [
+     300,
+     0.698509156703949
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v5 min + unified MoE (v5 implementation) @ lr=0.03",
+   "moe_to_input_rms_first": [
+    0.1490900069475174
+   ],
+   "failed": true
+  },
+  {
+   "probe": "text_order",
+   "seed": 0,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 20.9,
+   "accuracy": 0.52734375,
+   "auroc": 0.532996654510498,
+   "auprc": 0.49724000692367554,
+   "macro_f1": 0.3452685421994885,
+   "precision": 0.0,
+   "attack_recall": 0.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 1.0,
+   "ece": 0.01806396245956421,
+   "brier": 0.24952147901058197,
+   "curve": [
+    [
+     50,
+     0.6938408613204956
+    ],
+    [
+     100,
+     0.7241386771202087
+    ],
+    [
+     150,
+     0.7291051745414734
+    ],
+    [
+     200,
+     0.7238176465034485
+    ],
+    [
+     250,
+     0.7275235652923584
+    ],
+    [
+     300,
+     0.72308349609375
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces) @ lr=0.03",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": true
+  },
+  {
+   "probe": "text_order",
+   "seed": 1,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 20.8,
+   "accuracy": 0.515625,
+   "auroc": 0.5557184815406799,
+   "auprc": 0.568998396396637,
+   "macro_f1": 0.3402061855670103,
+   "precision": 0.515625,
+   "attack_recall": 1.0,
+   "false_positive_rate": 1.0,
+   "false_negative_rate": 0.0,
+   "ece": 0.012713909149169922,
+   "brier": 0.24991711974143982,
+   "curve": [
+    [
+     50,
+     0.6884161829948425
+    ],
+    [
+     100,
+     0.734181821346283
+    ],
+    [
+     150,
+     0.7205239534378052
+    ],
+    [
+     200,
+     0.7028745412826538
+    ],
+    [
+     250,
+     0.7041417956352234
+    ],
+    [
+     300,
+     0.7180148959159851
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces) @ lr=0.03",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": true
+  },
+  {
+   "probe": "text_order",
+   "seed": 2,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 20.0,
+   "accuracy": 0.44921875,
+   "auroc": 0.4811902344226837,
+   "auprc": 0.5476415753364563,
+   "macro_f1": 0.30997304582210244,
+   "precision": 0.0,
+   "attack_recall": 0.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 1.0,
+   "ece": 0.07109332084655762,
+   "brier": 0.2524923086166382,
+   "curve": [
+    [
+     50,
+     0.8915202617645264
+    ],
+    [
+     100,
+     0.7229907512664795
+    ],
+    [
+     150,
+     0.7255422472953796
+    ],
+    [
+     200,
+     0.7258407473564148
+    ],
+    [
+     250,
+     0.727020263671875
+    ],
+    [
+     300,
+     0.7297228574752808
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces) @ lr=0.03",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": true
+  },
+  {
+   "probe": "text_order",
+   "seed": 3,
+   "steps": 300,
+   "parameters": 246256,
+   "train_seconds": 18.3,
+   "accuracy": 0.51953125,
+   "auroc": 0.5235344767570496,
+   "auprc": 0.548913836479187,
+   "macro_f1": 0.34190231362467866,
+   "precision": 0.0,
+   "attack_recall": 0.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 1.0,
+   "ece": 0.037214577198028564,
+   "brier": 0.2509969472885132,
+   "curve": [
+    [
+     50,
+     0.7274565696716309
+    ],
+    [
+     100,
+     0.7464096546173096
+    ],
+    [
+     150,
+     0.7286487817764282
+    ],
+    [
+     200,
+     0.6928125619888306
+    ],
+    [
+     250,
+     0.7298018932342529
+    ],
+    [
+     300,
+     0.6883032321929932
+    ]
+   ],
+   "experiment": "MOE",
+   "variant": "v6 MoE (all pieces) @ lr=0.03",
+   "moe_to_input_rms_first": [
+    0.0
+   ],
+   "failed": true
+  }
+ ]
+}

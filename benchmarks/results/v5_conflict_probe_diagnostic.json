@@ -1,0 +1,8 @@
+{
+  "note": "diagnostic: can the v5 stack read each bit of the conflict probe separately? (300 steps, seed 0)",
+  "validation_accuracy": {
+    "claim_bit_from_text": 1.0,
+    "image_bit_from_image": 1.0,
+    "xor": 0.515625
+  }
+}

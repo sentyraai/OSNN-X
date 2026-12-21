@@ -1,0 +1,39 @@
+{
+  "note": "conflict_xor re-run with 5x the step budget to test whether the 300-step failure was a budget artefact",
+  "results": [
+    {
+      "probe": "conflict_xor",
+      "variant": "v5_min + branch",
+      "seed": 0,
+      "parameters": 211130,
+      "steps": 1500,
+      "accuracy": 0.578125,
+      "auroc": 0.5541300177574158,
+      "macro_f1": 0.5777126099706745,
+      "attack_recall": 0.5645161290322581,
+      "false_positive_rate": 0.4090909090909091,
+      "false_negative_rate": 0.43548387096774194,
+      "ece": 0.22789204970467836,
+      "train_seconds": 53.2,
+      "train_steps_per_second": 28.18,
+      "routing": []
+    },
+    {
+      "probe": "conflict_xor",
+      "variant": "v5_min + deep fusion & conflict head",
+      "seed": 0,
+      "parameters": 238600,
+      "steps": 1500,
+      "accuracy": 0.5078125,
+      "auroc": 0.48130497336387634,
+      "macro_f1": 0.5047899778924096,
+      "attack_recall": 0.6048387096774194,
+      "false_positive_rate": 0.5833333333333334,
+      "false_negative_rate": 0.3951612903225806,
+      "ece": 0.298912733909674,
+      "train_seconds": 72.5,
+      "train_steps_per_second": 20.7,
+      "routing": []
+    }
+  ]
+}

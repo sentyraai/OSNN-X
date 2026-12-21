@@ -1,0 +1,36 @@
+digraph OSNN_X_1_0_0_ARCHITECTURE {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.5", splines=ortho, fontname="DejaVu Sans", labelloc=t, fontsize=20,
+         label="OSNN-X 1.0.0 — Architecture (internal architecture generation 6)"];
+  node [shape=box, style="rounded,filled", fillcolor="#F4F7FB", color="#52647A", fontname="DejaVu Sans", fontsize=10, margin="0.14,0.08"];
+  edge [color="#52647A", arrowsize=0.7, fontname="DejaVu Sans", fontsize=8];
+
+  subgraph cluster_inputs {
+    label="Inputs"; color="#A6B5C6"; style="rounded";
+    tokens [label="Token IDs\n(tokenizer supplied by the user)"];
+    hints [label="Optional: flag_ids (8-bit obfuscation flags),\nboundary_hints, memory_vectors"];
+    media [label="Optional modality inputs: image, audio, video,\nagent graph, provenance graph, extraction features"];
+  }
+
+  chunk [label="1. Chunking / geometry (v5 make_chunks)\nabsolute token_index and chunk_offsets"];
+  emb [label="2. V6Embeddings\ntoken + gated metadata + gated position + gated flag bag"];
+  local [label="3. V6LocalEncoder\nn_local_layers pre-norm blocks (12–32 supported)\noptional exit heads (adaptive depth, off by default)"];
+  hier [label="4. BoundaryAwareHierarchy\ntoken → phrase → sentence → paragraph"];
+  evsel [label="5. Evidence selector (v5)\ntop-k tokens with absolute positions"];
+  glob [label="6. V6GlobalEncoder over chunks\n+ AdaptiveContextAggregator, optional cross-document memory"];
+  cmoe [label="7. Chunk MoE (RobustSparseMoE)"];
+  menc [label="8. Modality encoders\n(graph encoders: GraphEncoderV6)"];
+  fusion [label="9a. Fusion (v5 DeepFusionEngine)"];
+  cross [label="9b. CrossModalInteraction\n10 modality pairs, 6 outcome classes"];
+  dmoe [label="10. Document MoE (SecurityExpertMoE)\n13 named expert groups"];
+  heads [label="11. V6Heads\nlabel logits, severity, prototype, ensemble"];
+  unc [label="Open-set signals + calibrated combiner\n(requires separate FIT and CALIBRATION splits)", fillcolor="#FFF1D6"];
+  verdict [label="VerdictPolicy\nuncalibrated model emits only ambiguous / insufficient_evidence", fillcolor="#FFF1D6"];
+  out [label="Advisory result + evidence\nNOT an authorization decision", fillcolor="#E7F5EC"];
+
+  tokens -> chunk -> emb -> local -> hier -> evsel -> glob -> cmoe -> fusion;
+  hints -> emb [style=dashed];
+  hints -> hier [style=dashed];
+  hints -> glob [style=dashed];
+  media -> menc -> fusion;
+  fusion -> cross -> dmoe -> heads -> unc -> verdict -> out;
+}

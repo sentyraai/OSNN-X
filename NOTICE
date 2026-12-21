@@ -1,0 +1,31 @@
+OSNN-X — NOTICE
+
+Copyright 2026 Sentyra Ai
+Project: OSNN-X (Omni Security Neural Network)
+Public release: 1.0.0 (first public release)
+
+LICENSE SCOPE
+The Apache License 2.0 in LICENSE applies to the original project source,
+configuration, tests, test fixtures, and documentation included in this
+release, to the extent those materials are owned or licensed by the publisher.
+It does not relicense third-party software, datasets, benchmarks, tokenizers,
+or pretrained model weights referenced but not redistributed here.
+
+THIRD-PARTY MATERIAL AND DEPENDENCIES
+Runtime dependencies are listed in requirements*.txt and retain their own
+licenses. They include PyTorch, NumPy, safetensors, ONNX, Hugging Face
+transformers/datasets, PyArrow, Pillow, pytesseract, pypdf, pdfplumber,
+defusedxml, and faster-whisper. Verify the license and terms of each dependency
+before redistribution or deployment.
+
+DATASETS AND PRETRAINED MODELS
+No pretrained production checkpoint, tokenizer, or training dataset is
+included. datasets/sources.json is a registry of external sources, not a copy
+of those datasets. Each source's own terms govern acquisition and use. The
+optional multilingual encoder referenced by the source code is not bundled
+and must be obtained and license-checked separately.
+
+PROVENANCE
+The supplied archive includes evidence that AI tools assisted with at least
+one visual asset. See COPYRIGHT.txt. This notice is not a legal determination
+of authorship or ownership.

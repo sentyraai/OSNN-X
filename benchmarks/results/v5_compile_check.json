@@ -1,0 +1,10 @@
+{
+  "torch": "2.14.1",
+  "gxx_found": true,
+  "device": "cpu",
+  "first_call_seconds": 22.2,
+  "second_call_ms": 1.01,
+  "eager_ms": 1.8,
+  "max_abs_diff_vs_eager": 3.5762786865234375e-07,
+  "status": "compiled and ran"
+}

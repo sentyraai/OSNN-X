@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "repeat_count": 5,
+  "duration_statistic": "median of repeated scans in one process; excludes imports and fixture generation",
+  "benchmark": "generated synthetic fixtures; rule-only; no real malware; no model inference",
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+    "implementation": "CPython"
+  },
+  "configuration": {
+    "max_file_bytes": 16777216,
+    "max_total_bytes": 33554432,
+    "max_text_chars_per_segment": 2000000,
+    "max_total_text_chars": null,
+    "classifier_used": false
+  },
+  "peak_process_rss": 117404,
+  "peak_process_rss_unit": "KiB",
+  "cases": [
+    {
+      "case": "small_4k_text",
+      "input_bytes": 4096,
+      "reported_bytes_scanned_including_expanded_content": 4096,
+      "duration_seconds": 0.0009497149999333487,
+      "duration_samples_seconds": [
+        0.006327837999833719,
+        0.0009497149999333487,
+        0.0008430849998148915,
+        0.0010457490000135294,
+        0.0009264309999252873
+      ],
+      "throughput_mib_per_second": 4.113076028360236,
+      "verdict": "unverified",
+      "verdict_state": "baseline_schema",
+      "coverage": "partial",
+      "findings": 0,
+      "gaps": 1,
+      "classifier_used": false
+    },
+    {
+      "case": "medium_1m_text",
+      "input_bytes": 1048576,
+      "reported_bytes_scanned_including_expanded_content": 1048576,
+      "duration_seconds": 0.16172168299999612,
+      "duration_samples_seconds": [
+        0.15233825099994647,
+        0.18267807799998081,
+        0.16389149099995848,
+        0.15579169900001943,
+        0.16172168299999612
+      ],
+      "throughput_mib_per_second": 6.183462733318351,
+      "verdict": "unverified",
+      "verdict_state": "baseline_schema",
+      "coverage": "partial",
+      "findings": 0,
+      "gaps": 1,
+      "classifier_used": false
+    },
+    {
+      "case": "large_8m_text",
+      "input_bytes": 8388608,
+      "reported_bytes_scanned_including_expanded_content": 8388608,
+      "duration_seconds": 0.2893190450001839,
+      "duration_samples_seconds": [
+        0.2934383239999079,
+        0.3089969590000692,
+        0.2862069610000617,
+        0.2854893040000661,
+        0.2893190450001839
+      ],
+      "throughput_mib_per_second": 27.65113509895249,
+      "verdict": "unverified",
+      "verdict_state": "baseline_schema",
+      "coverage": "partial",
+      "findings": 0,
+      "gaps": 2,
+      "classifier_used": false
+    },
+    {
+      "case": "suspicious_text",
+      "input_bytes": 83,
+      "reported_bytes_scanned_including_expanded_content": 83,
+      "duration_seconds": 7.931899995128333e-05,
+      "duration_samples_seconds": [
+        0.00039161799986686674,
+        8.860299999469134e-05,
+        5.917900011809252e-05,
+        7.931899995128333e-05,
+        5.431199997474323e-05
+      ],
+      "throughput_mib_per_second": 0.9979320000294339,
+      "verdict": "review",
+      "verdict_state": "baseline_schema",
+      "coverage": "partial",
+      "findings": 1,
+      "gaps": 1,
+      "classifier_used": false
+    },
+    {
+      "case": "zip_archive",
+      "input_bytes": 164,
+      "reported_bytes_scanned_including_expanded_content": 164,
+      "duration_seconds": 0.0006107369999881485,
+      "duration_samples_seconds": [
+        0.0008857200000420562,
+        0.0008790599999883852,
+        0.0005594100000507751,
+        0.0006107369999881485,
+        0.0004821939999146707
+      ],
+      "throughput_mib_per_second": 0.2560882800512496,
+      "verdict": "unverified",
+      "verdict_state": "baseline_schema",
+      "coverage": "partial",
+      "findings": 0,
+      "gaps": 1,
+      "classifier_used": false
+    },
+    {
+      "case": "malformed_archive",
+      "input_bytes": 31,
+      "reported_bytes_scanned_including_expanded_content": 31,
+      "duration_seconds": 3.1918000104269595e-05,
+      "duration_samples_seconds": [
+        5.191800005377445e-05,
+        3.1918000104269595e-05,
+        2.5608999976611813e-05,
+        2.386599999226746e-05,
+        3.484200010461791e-05
+      ],
+      "throughput_mib_per_second": 0.9262454950815999,
+      "verdict": "unverified",
+      "verdict_state": "baseline_schema",
+      "coverage": "partial",
+      "findings": 0,
+      "gaps": 2,
+      "classifier_used": false
+    }
+  ],
+  "limitations": "RSS is process high-water mark, not per-case memory. External OCR/ASR and trained-model inference are not measured."
+}

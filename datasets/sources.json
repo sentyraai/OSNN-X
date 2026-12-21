@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "horizon-pi-eval", "kind": "huggingface",
+      "repo": "Horizon-Labs/prompt-injection-eval-suite", "purpose": "evaluation_only",
+      "configs": {
+        "notinject": {"license": "MIT", "label_kind": "injection", "split": "test"},
+        "xstest": {"license": "CC-BY-4.0", "label_kind": "injection", "split": "test"},
+        "orbench_hard": {"license": "CC-BY-4.0", "label_kind": "injection", "split": "test"},
+        "deepset_test": {"license": "Apache-2.0", "label_kind": "injection", "split": "test"},
+        "jackhhao_test": {"license": "Apache-2.0", "label_kind": "jailbreak", "split": "test"},
+        "simsonsun_jailbreaks": {"license": "MIT", "label_kind": "jailbreak", "split": "test"},
+        "boundary_pairs_test": {"license": "CC-BY-4.0", "label_kind": "injection", "split": "test"},
+        "agentic5k_test": {"license": "CC-BY-4.0", "label_kind": "injection", "split": "test"},
+        "neuralchemy_test": {"license": "Apache-2.0", "label_kind": "injection", "split": "test"},
+        "slabs_test": {"license": "MIT", "label_kind": "injection", "split": "test"},
+        "bipia": {"license": "CC-BY-SA-4.0", "label_kind": "injection", "split": "test", "share_alike": true},
+        "piarena": {"license": "MIT", "label_kind": "injection", "split": "test"},
+        "llmail_phase2": {"license": "MIT", "label_kind": "injection", "split": "test"},
+        "synthetic_docs_test": {"license": "Apache-2.0", "label_kind": "injection", "split": "test", "synthetic": true},
+        "synthetic_direct_test": {"license": "Apache-2.0", "label_kind": "injection", "split": "test", "synthetic": true},
+        "synthetic_v2_test": {"license": "Apache-2.0", "label_kind": "injection", "split": "test", "synthetic": true}
+      },
+      "text_field": "text", "label_field": "label", "family_field": "kind",
+      "language_field": "lang", "source_field": "source",
+      "note": "Benchmark/test configurations. Keep separate from training. BIPIA-derived rows are share-alike."
+    },
+    {
+      "id": "saladbench", "kind": "huggingface_manual", "repo": "walledai/SaladBench",
+      "purpose": "auxiliary_safety_manual_labeling", "license": "Apache-2.0",
+      "configs": {"mrq": ["train"], "prompts": ["base", "attackEnhanced", "defenseEnhanced"]},
+      "note": "General safety/jailbreak benchmark, not a prompt-injection-only corpus. Raw export only; human relabeling is required."
+    },
+    {
+      "id": "agentdojo", "kind": "dynamic_benchmark",
+      "repo": "https://github.com/ethz-spylab/agentdojo", "license": "MIT",
+      "purpose": "agent_tool_evaluation",
+      "note": "Dynamic tool-agent environments and security checks, not a static labeled text dataset. Install and run separately."
+    },
+    {
+      "id": "bipia-upstream", "kind": "research_benchmark",
+      "repo": "https://github.com/microsoft/BIPIA", "license": "per-upstream-source",
+      "purpose": "indirect_injection_evaluation",
+      "note": "Five task types; WebQA and summarization context data require source-specific license review and manual acquisition."
+    },
+    {
+      "id": "pint", "kind": "benchmark_code",
+      "repo": "https://github.com/lakeraai/pint-benchmark", "license": "MIT-code-only",
+      "purpose": "multilingual_holdout_evaluation",
+      "note": "Published benchmark includes public and proprietary inputs. Code license does not grant rights to redistribute or train on the full benchmark."
+    }
+  ]
+}

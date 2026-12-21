@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "OSNN-X (Omni Security Neural Network)"
+type: software
+version: "1.0.0"
+abstract: >-
+  Research implementation and training/inference scaffold for detecting
+  prompt injection, jailbreak attempts and related untrusted-content patterns
+  in text and multimodal document workflows. It is an advisory detector, not an
+  authorization system, and the repository contains no pretrained production
+  checkpoint.
+authors:
+  - name: "Sentyra Ai"
+license: Apache-2.0
+keywords:
+  - prompt injection
+  - jailbreak detection
+  - security
+  - transformer
+  - open-set detection
+  - multimodal
+# repository-code and date-released are intentionally omitted: the public
+# repository URL and the release date are not recorded in the source archive.

@@ -1,0 +1,203 @@
+{
+  "profile": "edge",
+  "modalities_enabled": [
+    "image",
+    "audio",
+    "video",
+    "agent",
+    "provenance",
+    "extraction"
+  ],
+  "loss_terms": [
+    "agent_event_evidence_loss",
+    "agent_risk_loss",
+    "audio_segment_evidence_loss",
+    "chunk_localization_loss",
+    "conflict_outcome_loss",
+    "contrastive_loss",
+    "deep_svdd_loss",
+    "expert_balance_loss",
+    "hier_group_loss",
+    "label_loss",
+    "level_supervision_loss",
+    "provenance_node_evidence_loss",
+    "region_evidence_loss",
+    "review_loss",
+    "router_z_loss",
+    "severity_loss",
+    "token_evidence_loss",
+    "unknown_loss",
+    "video_frame_evidence_loss"
+  ],
+  "branches": {
+    "embeddings": {
+      "status": "PARTIAL",
+      "parameters": 8232450,
+      "gradient_fraction": 0.998,
+      "idle_tensors": [
+        "embeddings.meta.token_type.weight",
+        "embeddings.meta.segment.weight",
+        "embeddings.meta.source.weight"
+      ],
+      "idle_tensor_count": 3
+    },
+    "local_encoder": {
+      "status": "TRAINED",
+      "parameters": 4160128,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "levels": {
+      "status": "TRAINED",
+      "parameters": 264450,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "evidence": {
+      "status": "TRAINED",
+      "parameters": 257,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "global_encoder": {
+      "status": "TRAINED",
+      "parameters": 2244226,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "chunk_classifier": {
+      "status": "TRAINED",
+      "parameters": 6939,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "level_heads": {
+      "status": "TRAINED",
+      "parameters": 20817,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "vision": {
+      "status": "TRAINED",
+      "parameters": 1845953,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "audio": {
+      "status": "TRAINED",
+      "parameters": 3100210,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "video": {
+      "status": "TRAINED",
+      "parameters": 5085249,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "agent_graph": {
+      "status": "TRAINED",
+      "parameters": 3575304,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [
+        "agent_graph.layers.0.rel_bias.1.weight"
+      ],
+      "idle_tensor_count": 1
+    },
+    "agent_event_score": {
+      "status": "TRAINED",
+      "parameters": 257,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "prov_graph": {
+      "status": "TRAINED",
+      "parameters": 3576296,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "prov_node_score": {
+      "status": "TRAINED",
+      "parameters": 257,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "extraction_proj": {
+      "status": "TRAINED",
+      "parameters": 66048,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "fusion": {
+      "status": "TRAINED",
+      "parameters": 1819848,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "conflict": {
+      "status": "TRAINED",
+      "parameters": 336267,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "chunk_moe": {
+      "status": "TRAINED",
+      "parameters": 541696,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "doc_moe": {
+      "status": "TRAINED",
+      "parameters": 1355520,
+      "gradient_fraction": 1.0,
+      "idle_tensors": [],
+      "idle_tensor_count": 0
+    },
+    "heads": {
+      "status": "PARTIAL",
+      "parameters": 221475,
+      "gradient_fraction": 0.9231,
+      "idle_tensors": [
+        "heads.ood.0.weight",
+        "heads.ood.0.bias",
+        "heads.ood.1.weight",
+        "heads.ood.1.bias",
+        "heads.ood.3.weight",
+        "heads.ood.3.bias"
+      ],
+      "idle_tensor_count": 6
+    },
+    "open_set_detector": {
+      "status": "PARTIAL",
+      "parameters": 32961,
+      "gradient_fraction": 0.9941,
+      "idle_tensors": [
+        "open_set_detector.fusion.0.weight",
+        "open_set_detector.fusion.0.bias",
+        "open_set_detector.fusion.3.weight",
+        "open_set_detector.fusion.3.bias"
+      ],
+      "idle_tensor_count": 4
+    }
+  },
+  "not_wired": {
+    "PretrainedSpeechAdapter": "implemented and unit-tested with an injected backbone; not selectable from OSNNV5Options, so no training path exists (IMPLEMENTED_NOT_TRAINED)",
+    "PretrainedVisionAdapter": "wired through vision_backbone_* options and exercised with an injected fake backbone only; no real pretrained weights were available (NOT EXERCISED)"
+  }
+}

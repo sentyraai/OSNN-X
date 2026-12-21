@@ -1,0 +1,175 @@
+path,sha256,lines,third_party_imports,foreign_notice_or_licence_marker,module_docstring_first_line
+bench_infer.py,54ccd83c33bd309132fc0e075ea7a2877ac43f7a57d4d9c7c47317319ca4d9a9,131,torch,no,Benchmark OSNN neural inference on the current device/checkpoint.
+bench_scan.py,c1cc85d8ff3d90e911dbf0a6b43b83b57131143a318ee252637af13740b2fbf4,135,,no,Reproducible rule-only scanner benchmark on generated synthetic fixtures.
+benchmarks/ablation_v5.py,2038970fca8f11b887de50361030f8134b80f62eeb67e489b506f12e24659f58,197,torch,no,"Controlled v4/v5 ablations on synthetic CAPABILITY probes (CPU, tiny models, fixed seeds, "
+benchmarks/bench_v4_components.py,43ad477a1aa559ffeb32257704d1e787d5ed351cef2ca1ef8b19e0e2882227d9,113,torch,no,Small CPU/GPU smoke benchmark for same-width v3 and v4 inference.
+benchmarks/bench_v5.py,8cfe6847969c25f71934ad96ed854ffc11deb26c0b3575024182c20feefd5ab9,227,torch,no,v4 vs v5 benchmark harness (CPU-only unless CUDA exists; GPU rows are never fabricated).
+benchmarks/make_v6_reports.py,9d6654f0bd922e201d3588bc81252f264bb3f1cf34114aca6f3347dc5bdcbc96,195,,no,Render benchmarks/results/*.json into OSNN_X_V6_ABLATION_REPORT.md and OSNN_X_V6_BENCHMARK
+benchmarks/v6_ablation.py,38fedf9149bc1aaa81b9699755681bcfc8ae251ff060b7e06ce9011510118bc2,166,torch,no,"v6 ablations on synthetic capability probes (CPU, tiny widths, ablation_v5 recipe: 300 ste"
+benchmarks/v6_bench.py,c051202ef7d6ba82a8f2acff5bdc0ae54b171a9297c8ee410cd9f0beacbc2d43,343,psutil;torch,no,"v6 performance engineering benchmarks (CPU only: no GPU in this environment, so VRAM / Fla"
+benchmarks/v6_common.py,b0f820571fadbc0571da1c1a0ecaa82ca3f73ced61de5ef27e28cf9ed040788b,108,torch,no,"Shared helpers for the v6 capability probes / ablations (same synthetic probes, splits and"
+benchmarks/v6_conflict_xor.py,1b18ad82ebbe203409961a6ae1e5257779adadfa8dba9b5ed47a955670496355,246,numpy;sklearn;torch,no,"Diagnostic of the v5 ``conflict_xor`` failure and of the v6 cross-modal interaction (CPU, "
+benchmarks/v6_moe_stability.py,cc188cc4bbd4eb8107d043b3cdb5edb4f2b679835ee70509a6bdb38f35710330,78,torch,no,Why did the v5 unified MoE sometimes stay at chance (v5 ablation report: ``v5_min + unifie
+benchmarks/v6_multilingual_eval.py,1537cec7eb6a24d1a2ab11506c39f81410c602c2dda79d9806a4b30fb430fbfc,66,,no,Measures the DETERMINISTIC multilingual preprocessing of osnn/v6/multilingual.py on a smal
+benchmarks/v6_open_set_eval.py,296f51ba8e1fae40268fbc1a431950f81520695a5d98f19192b107bce447ca1c,194,numpy;torch,no,End-to-end SYNTHETIC evaluation of the v6 open-set pipeline: train -> fit detectors (FIT s
+benchmarks/v6_precision_bench.py,56b0a9d309066cdfde90c52bc7cc7f4ba9adf94298cf9f233396c0860740900f,145,torch,no,Compare v6 inference precision on the target device.
+calibrate.py,28b5c1f94038dd3f7a88ac5de06e2e790cfe82f1c8f73dea590b16760a9f4a74,320,torch,no,Choose per-label review/flag decision thresholds on a held-out validation JSONL.
+calibrate_v6.py,88ac13369c0508c7bf49621ef8dc998c3ad844bb8b68130c6e6c8cba604fe0e7,63,torch,no,Fit the v6 open-set detectors on a FIT split and the calibrated combiner / verdict thresho
+dataset_pipeline.py,8a815a7cea6ef89543e0ebb2933b25e2ccc8db3439105d63770ebbf3b87d3c02,353,datasets;transformers,no,Controlled dataset acquisition and synthetic augmentation for OSNN.
+evaluation/__init__.py,b5e5656c865bdc1c404f1ae7561b963d5a1923a9fc0d3e0ef6bcd7a28b619444,2,,no,Independent evaluation utilities for OSNN-X.
+evaluation/run_zero_day.py,25fa70843443fd7f73ad57aaecac64c8423606a89c23132d22717937a06e130c,166,torch,no,Evaluate a checkpoint on an independent JSONL holdout without fitting anything.
+evaluation/zero_day.py,3baafde9f4bd47634ab1769e7bdaed5ab05d3fc1ade4fc29147fdad5acccb41a,247,,no,Independent group-holdout split utilities for OSNN-X zero-day evaluation.
+fit_open_set.py,38b78db89f53611c6bbf8dac7dfb5d65950561e73c6ff6c282ac1403dcde354a,245,torch,no,Fit v3 reference-normal statistics and its learned open-set fusion head.
+migrate_checkpoint_v3.py,a50892908371e3b4092ec2fbb42cd8b5462f153ec1126be4049f8d288c4aa941,120,torch,no,Explicitly transfer compatible v1/v2 checkpoint weights into an OSNN-X v3 model.
+migrate_checkpoint_v4.py,a40132b66dc24bc267da73d7220d1b4da62fefa6fcb2fcfad8c5de7e30765fdc,112,torch,no,"Strict, additive migration of OSNN-X v1/v2/v3 checkpoints to v4."
+model_manager.py,afcdcfd8d8eb04c6d403784805a77a1944c1e6f4eeb1dec82a0e1134a1cd2fff,413,safetensors;torch;transformers,no,"Export, package, and run an OSNN checkpoint."
+osnn/__init__.py,3af27b9332a077e4814c2629c6b98fe504c96a973347d95a9c9b9c14c5195acd,13,,no,OSNN / OSNN-X security detection research architecture.
+osnn/advanced.py,7bdbd58a942140ee9bfb2d5a7a5c29995a041dd2549fa757d31bd9ced68dd032,230,torch,no,"OSNN-X advanced components: sparse experts, graph-temporal and multimodal fusion."
+osnn/agent_features.py,81000ce25052fee54b4526f236e7862516de7bc26c0cbc82d0a18b2d9ddd22a9,154,,no,Deterministic featureization for agent/tool/MCP execution traces.
+osnn/backbones/__init__.py,acfa242d43844e3f92e382fd856511d4ed5408963460b4cb1db79e0114b3bc4a,8,,no,
+osnn/backbones/adapters.py,fe6dca979de6ec88172dc1a90e589ef294eedb3437c39e1fcba5853974eec298,13,torch,no,Small projection/adaptation layers for integrating pretrained hidden states.
+osnn/backbones/backbone_registry.py,b1fbd130834c7a830341fcd4f6eeae2cd78c04f89be14020adb5d23e3d051b2f,27,,no,Documented multilingual encoder defaults and adapter construction.
+osnn/backbones/base.py,58da6a37831ed38ab97fe85b843af2bbd2fe15777109cff137fcc353022cfce1,56,,no,Backbone interfaces and immutable tokenizer identity helpers.
+osnn/backbones/multilingual.py,5c7b19dff776c448ef1d95092ec983c94049fa68b97508537e24d83e1a2ff1b5,69,torch;transformers,no,Optional Hugging Face multilingual encoder adapter with offline-safe loading.
+osnn/backbones/tokenization.py,f001d82a5a6480ce338c0721af5aca55562f5f6a98c3e47914da50c06c0fa57d,19,transformers,no,Safe tokenizer loader and checkpoint identity validation.
+osnn/config.py,48751b92d3976eb1bb0a19da0e9b9a09d3a007b21e72781bdfc90086a6ec205a,288,,no,
+osnn/contrastive/__init__.py,504a2d5fda1bc94f84d7c095912a45f6be8f91ca7bbfb5a6a3c0d6ef55e6210c,4,,no,
+osnn/contrastive/memory_bank.py,77ade080e60fdc6bf3620866a0670a49fe4708304df053483328154924f92a6d,214,torch,no,Cross-batch supervised contrastive memory with metadata-aware false-negative masking.
+osnn/data.py,f21361c295de6e6843d8adb75bd13f70b1320e377973c9a8c2a141878b5481cb,545,torch,no,"Validated, disk-indexed JSONL dataset utilities."
+osnn/drift.py,436c1a788e3febd27336729e2d5c8d6aff593ae9a1ef5764a28b62bf0574cc1a,86,,no,Lightweight population-stability monitor for deployment score streams.
+osnn/factory.py,dac13c65b5fd722615336bf0e8bd57ffdaaedacf4f468da434509e2438e73a6a,19,,no,Single construction point so entry points select the right architecture without touching v
+osnn/graphs/__init__.py,fbea96a48d14995533d4d3aadc7b21a229ea126624675cc4ed7e2985d10304a0,4,,no,
+osnn/graphs/directed_temporal.py,26549787100a8d31f05ebc699c2262d0afe395056230148fbf0b00236bc77886,106,torch,no,"Directed, relation-aware event graph encoder with continuous-time features."
+osnn/layers/__init__.py,c27ddf910bfb568652e5b1ab6060c39fe85e6ba4a113f380ecd555f947051892,21,,no,OSNN-X v5 layer library (isolated from the v1-v4 model code).
+osnn/layers/attention.py,04fa8e15ac4ffd8ba55845ed2b1c8867db15d40b27f6607db725da0d93073550,118,torch,no,"Attention with MHA / GQA / MQA, QK-norm, RoPE, relative bias and explicit masks."
+osnn/layers/audio/__init__.py,6408d14094482a47ecfeebf4e4a247824a5205b69f56a1166bb0473e70e0b007,6,,no,
+osnn/layers/audio/encoder.py,272a7c17d55798551b8147d550b813e09285d49a7a01a8a667bdc6e9571ba3ce,218,torch,no,"Audio: log-mel frontend, multi-scale conv subsampling, Conformer blocks with temporal RoPE"
+osnn/layers/feed_forward.py,c3139304757b07166d78af8e9f0d5eadd44c93ab93f34792a068a7a5882e3d1d,51,torch,no,"Feed-forward variants: GELU baseline, SwiGLU, GEGLU and sigmoid-gated MLP."
+osnn/layers/fusion/__init__.py,0cf30912f11cd03ac82aa2ad47537a553ce3e5f6e70f4f71397287f30ef86f85,4,,no,
+osnn/layers/fusion/engine.py,e10f0940602336de66d3646dd7be57bc7009479e3affe0cd33f080a7e0bed4f5,153,torch,no,"Multi-stage cross-modal fusion: confidence-gated, perceiver-style latent fusion with bidir"
+osnn/layers/graphs/__init__.py,7993f15e2f0b336a109f7eda351dbee6dc6984add4a2f6c916497109e27c2f61,10,,no,
+osnn/layers/graphs/encoder.py,ac862b59a622dd820756a15c165e752ccbab4b9e4924b45dfbd1049013670efb,196,torch,no,"Relational, directed, temporal graph encoder with sparse edge operations (agent + provenan"
+osnn/layers/graphs/relations.py,ce129e712f322a19e1b7c9f54fd5dce20563d36f57db69215e42babaebb4749d,24,,no,Relation vocabularies and their causality classes.
+osnn/layers/graphs/sparse_ops.py,9353d0abeea76759d933594ce0b743f54809d05dc9587220ea63172a807fb6fa,70,torch,no,"Sparse edge-list utilities (no dense [N, N] adjacency, no per-relation Python loops)."
+osnn/layers/graphs/temporal.py,37f9d727e3efd06e5f1247be663cab38961c603f543254cd31510748b16904d0,45,torch,no,Relative-time encodings with explicit timestamp validity (missing time is never silently z
+osnn/layers/layer_registry.py,9314ef23b6b0893b7f717dbaee00f3c542b2d5261bd5ec9aacec9d2ac8af375d,41,,no,"Small name->constructor registry so architectures are selected by configuration, not code "
+osnn/layers/masks.py,e70cbb2475bd34d06b7f0ea9e7661f0e5478e0ec78882da60dbc030bedf23e79,68,torch,no,"Boolean attention-pattern builders. True = attention allowed. Shapes: [B, 1, Tq, Tk]."
+osnn/layers/memory_attention.py,45b2389f54d0a31b485d0b90950f6542e4d1463dbab9510b44e90aba304169ea,71,torch,no,Latent-memory (Perceiver-style) bottleneck and offset-sorted multi-scale chunk aggregation
+osnn/layers/moe/__init__.py,506fc9325809d0ab4e3c2020b5016c1780aa137e1846bdbe192bfcb945ed8d3a,6,,no,
+osnn/layers/moe/hierarchical.py,e4cda0524ef853b51ab77d692116d52cb3dcb81d5b525355e4b273465ebe173b,123,torch,no,"Two-level routing: task groups -> specialist experts, with balancing restricted to active "
+osnn/layers/moe/routers.py,6dce23686d49362cf89a7cae20c58bc7467216506714b9cb2608359c62a6b76a,41,torch,no,Modality-level routing and learned output aggregation.
+osnn/layers/moe/sparse.py,5d545d7c1f55053687c43936371510ccb8ac5e0222dc989faad12b2c4766d2d2,118,torch,no,"Token-choice sparse MoE with capacity factors, overflow handling, grouped dispatch and mon"
+osnn/layers/normalization.py,0691e6676fedc91d20a06c4fdd12c97c9fd86d8fdfa8031602ef8eb2314feaac,37,torch,no,Interchangeable normalization layers (LayerNorm / RMSNorm) for v5 blocks.
+osnn/layers/positional.py,cb10315227de07619b36ecfc6689c2d0a0818e8b31c75f8ca1d918b61236fbf3,80,torch,no,"Position mechanisms: RoPE (float positions), T5-style relative bias, sinusoidal features."
+osnn/layers/residual.py,24cfdb9650d529b517841e41da5aa0c9698f614e66e48d3f8ee64d2601c0f5b2,70,torch,no,"Residual-path controls: LayerScale, fixed residual scaling, gated residuals, DropPath."
+osnn/layers/stochastic_depth.py,707a6a62145d5bcac6e9e44ed1110759bde4f2b4156564f11428832d6b85e887,40,torch,no,Stochastic depth (DropPath) with a depth-linear schedule.
+osnn/layers/transformer_block.py,22f8136ade9b13159b9ab62b4b4eeb5a1ebcaf229de83b4a7bfb34167ee378e2,168,torch,no,"Pre-norm Transformer blocks, stacks (stochastic depth, checkpointing, diagnostics) and cro"
+osnn/layers/video/__init__.py,68c14b55c8bcc521d837fbb868eb3d16fa43778b8f5cee7134f2c6363f145405,4,,no,
+osnn/layers/video/encoder.py,b5e3154380ed7456065b17e2beabfa4a4529f01a6be4ae7bb480329a9799b80d,135,torch,no,Spatio-temporal video encoder: per-frame spatial encoder -> timestamped frame tokens -> fa
+osnn/layers/vision/__init__.py,26839721aa8dd9967d6ac1107e9d19abffb608c823b433a10791c8aa65d06e7a,4,,no,
+osnn/layers/vision/encoder.py,24b98b552264f933203097f6ab7a4702aa1f3842bcb3c4a8dc23da3a0ae70c72,191,torch;transformers,no,"Spatial vision encoder: patches + 2-D positions, hierarchical ViT stages (patch merging), "
+osnn/model.py,224a5459ddcb90dbb1e956cef19922acb55fc57287aba094518213919d7b1bb8,505,torch,no,
+osnn/moe/__init__.py,b949cd79a7f6ef0c47f2778d241c1f1095e6b1d24be58e882b3e998d8576afb4,4,,no,
+osnn/moe/hierarchical.py,3dce148cbb5a3cf87ae374920609f63d95ec2f0c97ae64c0b9feab20b5e4b1b2,73,torch,no,Two-level sparse task-to-specialist Mixture of Experts.
+osnn/multimodal/__init__.py,25f105a01d4e33bdde97bf8d109c8f46f974a9e56b8673261378b89fe0bf26c8,5,,no,
+osnn/multimodal/conflict_intelligence.py,420245ea8c5fa288a1102ea9165632bd9cb03ca12bf2269838c2e9675eabf2e8,32,torch,no,Pairwise cross-modal disagreement head; differences are not automatically malicious.
+osnn/multimodal/encoders.py,7d82d3e30eca4f1c341f1347afa576397e3d0632fa26a2799d4177fd99b7f257,89,torch,no,"Neural encoders for raw image, waveform audio and frame-sampled video inputs."
+osnn/open_set.py,dcd9b6bb034b94891b00ba1bc0abd10092c6a076117e22d0b14f1d170c712bf6,176,torch,no,Trainable Deep-SVDD representation and fitted Mahalanobis/open-set scoring.
+osnn/provenance.py,819ffec80860a999f8845811ead055b52e0c20b6f02a5849f8020931e4506262,202,,no,Versioned instruction-provenance graph schema and trust-boundary analysis.
+osnn/v5/__init__.py,1b5b2ecd6e8a27d9b1e79b7706078eb818658898c53e7008e610b3982cd7c825,5,,no,OSNN-X architecture v5 (isolated from the v1-v4 model code in osnn/model.py).
+osnn/v5/config.py,8d81d7d0ae38abe3be79e6eb8322b6ab03a96494260c4c23c5b6d787286d79f7,205,,no,OSNN-X v5 options. Stored under ``OSNNConfig.v5`` (a plain dict) so v1-v4 configs and
+osnn/v5/data.py,85ceda85f02a603d44fc1d7f0ad6d2750cae31df19af3eeca443e04bed4e1a08,316,torch,no,"v5 dataset schema, collation, modality-aware batching and model-input assembly."
+osnn/v5/evidence.py,2349b30d5b60287177870cd4679a9918bfa80e36e3ea05defb12b8df2325af15,260,torch,no,Evidence attribution for v5 predictions.
+osnn/v5/heads.py,fc82308b060f56a4c496df5d19b00373f40ed6ca8c27166cc835d1dd36bd42e4,77,torch,no,v5 security heads. Every head is a real trainable module; losses are applied only when lab
+osnn/v5/media.py,d3ecf3744d8a4fc016fc775e149bb22fd6ce11b9b3e9e99d6e91b49e9b2bf3c7,190,PIL;numpy;torch,no,"Secure, lazy media loading for v5 training/scanning."
+osnn/v5/model.py,32e9f57d81a8bcaff9b39d92688b1e505d77434d5af4b4c54ce504fa642c675c,444,torch,no,OSNN-X architecture v5 model: hierarchical long-context text core + modality branches + de
+osnn/v5/profiles.py,5cb91dc8e7fa6334a3e16655ae42a2d4b43a401e2a49cebd15e6866c49d274b5,82,,no,"Edge / base / large / research profiles. The values are *starting candidates*, not validat"
+osnn/v5/synthetic.py,19f1563daa8804c68f587d6d07a948ce7fbf6fc2cd04507cc5e35ac661763543,139,torch,no,"Synthetic probes for capabilities the v5 layers claim (long-range order, direction). These"
+osnn/v5/text.py,6a210c179eaf6a4873da463ef7f47b04f48ffc76e62180d60f2601c2adf0c340,332,torch,no,"v5 text path: chunking, metadata-gated embeddings, deep local encoder, multi-scale levels,"
+osnn/v5/training.py,118692338ce33646b7dbea482c525fe2f80f235c98ef8df5d3cb19ce7b784426,363,torch,no,"Training support for the deep v5 stack: optimizer groups with layer-wise LR decay, warmup+"
+osnn/v6/__init__.py,d98fdef9b68fffa73ad8008df3660e589775c8e9612340b53be1e210922cd50c,5,,no,OSNN-X architecture v6 (isolated from v1-v5). Selected with ``architecture_version=6`` plu
+osnn/v6/adaptive_depth.py,0f5edb45539cb8c490f5de5cb3da4230a774f26a25d7ed347e7475a8a6651865,112,torch,no,Adaptive layer computation for the v6 local encoder: exit heads + a safety-gated early exi
+osnn/v6/attention.py,feff5d0c3e75247e0383151d090eeec9efe05d0942c6dad38585ce1ce5434ebf,223,torch,no,"V6 attention: fused-QKV exact attention (MHA / GQA / MQA, QK-norm, RoPE) and kernelised li"
+osnn/v6/calibration.py,456d6d018cf5a34e98765abb83a8e2fc2fa538ce6962d33d37a5a7e4237751a6,93,torch,no,"Post-hoc fitting of the v6 open-set detectors, the calibrated combiner and the verdict thr"
+osnn/v6/config.py,4297ee1a901b6885884910833a402f7967ac00b393ae68dfc1c31604c20c9bc4,141,,no,OSNN-X v6 options (``OSNNConfig.v6``). ``OSNNV6Options`` extends the v5 option set (same n
+osnn/v6/data.py,89d49b1870399168630ae2fd77b57ad08a3b8a02137bc71ea4779c7698fab4bc,119,torch,no,v6 data path = the v5 data path (same JSONL schema) bound to a v6 config through a v5-shap
+osnn/v6/experts.py,4c00ebaa7be12d33fad685bff7b176a019ecb94e7cd7f4e66ded54d166753202,292,torch,no,V6 mixture of experts.
+osnn/v6/fusion.py,0fa9e89d2ed39ff6203dc087cf39b7ef533a5c50132101fc6621c088c57b1641,197,torch,no,V6 cross-modal interaction: low-rank bilinear fusion + joint interaction network + token a
+osnn/v6/graphs.py,f578341b06627544f1d4046a3773d25fda6af2b67dd53f4c91e6592f43397860,88,torch,no,V6 graph computation on the v5 sparse edge-list encoder (no dense adjacency).
+osnn/v6/heads.py,7058a832f02093569bbb4cae95dd76ee6d59222f440ed0ae522ffb0183840136,55,torch,no,V6 heads: the v5 ``SecurityHeads`` plus an ordinal (CORAL-style) severity head compatible 
+osnn/v6/hierarchical.py,598ef6ce68c79a53e4ce0540be359d24a189529bea01dd04d17e0452e9912d80,122,torch,no,Boundary-aware hierarchical semantic layers (token -> phrase -> sentence -> paragraph -> c
+osnn/v6/layers.py,67a725d056b562eb7c292765ece14e00026df08f4024c864484953af5f8b49a9,313,torch,no,"V6 numerical building blocks: fused RMSNorm, fused GLU feed-forward, RoPE variants, fused-"
+osnn/v6/migration.py,2dc9d7bb0120172105c78e4b928faed31abbaed9f7ed052c1be43a3b32fbfaef,97,torch,no,Explicit v5 -> v6 weight migration. Nothing is migrated silently:
+osnn/v6/model.py,1842e530f37a070f1d23fa61a664cbf5eb4a27fd9bf3a1d5313ad8978e10ab1a,428,torch,no,"OSNN-X architecture v6: adaptive-depth local encoder, boundary-aware hierarchy, extended g"
+osnn/v6/multilingual.py,0d16283bc5287685877e1aa84967a7d8eba07e91d3c65c2b78506003f113fd8d,372,transformers,no,"Multilingual / obfuscation handling for Arabic, English and mixed text. Deterministic; no "
+osnn/v6/profiles.py,22357291ddf7db9eefdf67409c42cd19dfe6d52c4b694b13fd066b44b82750e9,77,torch,no,V6 Edge / Base / Large / Research profiles. Values are STARTING CANDIDATES (never validate
+osnn/v6/reasoning.py,f431734e93097b7fa3cc6031515b7127d48db636148f9e39167923129684c1ef,183,torch,no,V6 global reasoning over chunks: the v5 layer kinds on fused v6 blocks plus
+osnn/v6/text.py,5075b1e98ddffc5b9065c492d3af3dd8d3fae50cd6d66d0ad22370c268a18527,86,torch,no,V6 text-side modules: embeddings with an obfuscation-flag stream and the adaptive local en
+osnn/v6/training.py,0cf641cf4b3315454e0f0497f451dab8c05068cc318390165ba17b93a855c9c2,520,torch,no,"V6 training: eight-group multi-objective loss, adaptive loss weighting, mining, imbalance "
+osnn/v6/uncertainty.py,0ddf1d09b99798ebd741cb61887e28a1fe2b39bb6b71ba4fdaf5c78d672d8c16,302,torch,no,"Open-set, uncertainty and shift signals, a calibrated three-head combiner and a conservati"
+osnn/v6/views.py,e37f936b5e103918b14f29401f2bf12a09d39c64c941511af963b50eb53f1cdf,33,,no,Multi-view scoring: score the original text AND its canonical / decoded views with any sco
+osnn_scan/__init__.py,d23180680611872ea8f2ed06ea8cb8957aef8fe3ddb65403e2c27085d2f4a7e8,7,,no,"osnn_scan: advisory scanner for injected instructions in text, documents, images,"
+osnn_scan/__main__.py,c40931cd2fcc7eafc508cedce1cfa893539b08ef5a503d1bea16fb33d9d5ea90,167,,no,Command line.
+osnn_scan/core.py,6977ecdcdbd155f8cac29cf12c0b9b7985918304b05b04f787b679975785d448,284,,no,"Shared types, limits and the Scan accumulator used by every extractor."
+osnn_scan/extract_archive.py,0c6f2e952e53cf3023759b5a81bc7db0fba8855080c415e9898ec52808f6d5a7,166,,no,"Bounded in-memory inspection of ZIP, TAR and GZIP containers."
+osnn_scan/extract_docs.py,3e0797a2061e93e97d16739e4a6566b921c5f174e04c830720c5e913721ba9e8,731,PIL;defusedxml;pdfplumber;pypdf,no,"Handlers for text, PDF, Office, OpenDocument, EPUB, legacy and unknown binary inputs."
+osnn_scan/extract_media.py,fd99157ce05974bde4f67f03439e5b56f4d1c51cc633791df66056fbc6a50b92,375,PIL;faster_whisper;pytesseract;torch,no,"Images, scanned PDF pages, audio and video."
+osnn_scan/pipeline.py,f25cbaf120228e93c006dd497c495f8dbb041d51968eb17c470f9c22423a9778,363,,no,Scan a file or folder and return an advisory report as a JSON-ready dict.
+osnn_scan/scorers.py,56adff33d09124b2c0477091be0b0cebf59f6d00b3d533a2b4175fe8ae28ebc5,909,torch;transformers,no,Optional OSNN classifier wrapper. Without a checkpoint only deterministic rules run.
+osnn_scan/signals.py,76c222126c58921b9a072f08097076864ecbac4f47baf1cdf9f3b42750777996,470,,no,Deterministic checks run on every text segment.
+osnn_scan/sniff.py,026cff628c503daa80a0b448f9587bf3fa203fec3859e58e28fa8debe710dc3e,205,,no,Identify an input from its leading bytes. Extensions are only a hint for text files.
+prepare_pretrained_tokens.py,17124bdd26e3ee75fb19d8ec092d72e815ad9e0bdd455fb3908fd0a5934b64ff,69,,no,Stream JSONL text into versioned pretrained-token fields for OSNN-X v4.
+prepare_zero_day_split.py,9f3b12176d4d8d35e65b421d7a2a68f2087b549fb67f2f115f2c810b0fbc52bf,21,,no,Prepare a leakage-audited single-group holdout split for OSNN-X evaluation.
+scan_ids.py,0f9330149572f6e55111407db0c5f7a97aa79ae5b50b1b4a6905e7fef05c2fdb,33,torch,no,Minimal inference example for token IDs. Integrate your own tokenizer.
+security_taxonomy.py,dea5d90a91c9a03becfedd3f4e7c40953dca83c708b189e66fcb28943083a3b7,82,,no,Stable multi-label taxonomy shared by training and scanning.
+tests/golden_inputs.py,82f35b00b3e552885bef6cfc20d7d3d129a6e06d0b40955b781dd5ce295e13ae,37,torch,no,Deterministic configs/inputs used to prove v1-v4 behaviour is unchanged by the v5 work.
+tests/test_data.py,0d183ab16721c75d3f9ac7e48cac7183ba2507774944dd5c82999e15a4bde684,103,pytest;torch,no,Dataset validation tests. No external dataset or malicious payload is used.
+tests/test_dataset_pipeline.py,cf31991e3edfbbb099d93e7eec5fa64f3ae36347d52316b5c35f5dda1955b170,51,pytest,no,Dataset acquisition and streaming synthetic data regression tests.
+tests/test_model.py,479a90101809ea1c87de5723575e1cf3e606f0277d8e176e9e37298ad0c74c03,116,pytest;torch,no,
+tests/test_model_manager.py,a496b0bcf152c5bf0e1b7425236b2ab738913a81a1fc20a6cad341cd3e3c53f5,92,torch,no,Portable model package regression tests.
+tests/test_osnn_x_architecture.py,b3f49df36250283db62f0f2b6cf5ad9797d860a674f1dabed3b88cf98e8c6a13,226,pytest;torch,no,
+tests/test_osnn_x_v3.py,d0cdde889bae8a35140755ab790655f5925d978446c46f377111a96e5016d919,295,pytest;torch,no,
+tests/test_osnn_x_v4.py,5b6062f1ba950ad7e43fab3c1d607cb8e4c0d68065f21176c4c69a60522ab667,370,pytest;torch,no,
+tests/test_padding.py,cb1585d21095e189e3a5dc85b65147dfaf208e49d0adfb7fdbe532127fed436f,43,torch,no,Regression tests for padded batches in the OSNN model. Requires torch; skipped without it.
+tests/test_scanner_formats.py,5468070a996be5a9e2e45f218e3be0fa11c40649d3b919a0c1dc005a5c6322aa,203,pdfplumber,no,"Tests for formats not covered by the pipeline tests: tar.gz, XLSX, ODT, legacy OLE, PDF"
+tests/test_scanner_pipeline.py,56ee8e81e074eb4df21d957214b63e08193839ad834dfeb9741a4286d5f0471f,309,PIL,no,End-to-end checks for the scanner on generated files (no torch required).
+tests/test_scanner_signals.py,a939f9962d9aed34831d8c234f54a96b24068d27124e441930dce7b64d8ff613,112,,no,"Unit tests for the deterministic signal checks (no torch, no external tools)."
+tests/test_scorer_batching.py,aef6514f7b27a4c1f634a43c9933c1e35fd969fab4d420f480b3ff87cf52644e,59,pytest,no,Regression tests for bounded batched inference and score parity.
+tests/test_scoring_config.py,cef495532c74250e4ef9d4901811b947d45360b6ed185afe93efae21e4c096b5,50,pytest,no,
+tests/test_training_pipeline.py,5244cbb35d7ac4817955cd3a3cb95768996198dc0e10a594cf5c1535c0c01251,106,pytest;torch,no,Small integration smoke test for real training and threshold artifact integrity.
+tests/test_v5_backward_compat.py,38990273ef7bca3075f2ee0919e30b52b78088cc6ef0b4f61fa2143304bb0b0e,56,pytest;torch,no,Proof that architectures v1-v4 are untouched: checkpoints written by the pristine v4 tree 
+tests/test_v5_data.py,60f9bf350d2f9e48f22ac376ef2547cf6094d0b979d9738e4300dc0153fc12f1,204,PIL;numpy;pytest;torch,no,"v5 data pipeline: secure media, schema validation, collation, modality-aware batching, end"
+tests/test_v5_evidence.py,c03d64418bdfdd3c988eb404e1a51332d47d7e3d3744396213b7cbf748654fd4,90,pytest;torch,no,"Evidence layer: IG completeness, planted-signal localisation, occlusion consistency, agree"
+tests/test_v5_graphs.py,7400c618762199b7884b177e35b985e35ba7b67534a19dd243c16075f568f4eb,168,pytest;torch,no,"v5 graph layers: sparse message passing, direction, causality classes, time validity, evid"
+tests/test_v5_layers.py,d0a28393db04136f0e877d3ec80ea35345413fc69c3ef76f815d0138922f47c5,254,pytest;torch,no,"Unit, gradient-flow, mask-correctness and stability tests for osnn.layers (architecture v5"
+tests/test_v5_modalities.py,0790132073dfaedc7972693f02e837c96167041bd82bc2b1c670de06534bb1e5,159,pytest;torch,no,"v5 vision / audio / video encoders: spatial attention, temporal order, masks, coverage, gr"
+tests/test_v5_model.py,df1de49b2bfa074c0cff81fab5ea8f605b732afb5f8828a6a92c7f1356ca5354,157,pytest;torch,no,"v5 full-model integration: forward/backward through every branch, conflict->decision, miss"
+tests/test_v5_moe.py,f67d4711be61914d0002e33d88bcb17b1b91f38606f9c04a2399295a69803892,142,pytest;torch,no,"v5 MoE: capacity/overflow, grouped dispatch, balance maths, collapse and dead-expert monit"
+tests/test_v5_scanner_integration.py,01fa2f0f4bf44978e15d39bc7a56a9ecaaeb8327da9b07f71ec8a7475fed39d7,77,numpy;pytest;torch,no,v5 through the real entry points: train.py dispatch -> checkpoint bundle -> OSNNScorer -> 
+tests/test_v5_text.py,47014c2b644003d8f9871abeda6eba42751385fef94b286324821f75d2f614ae,202,pytest;torch,no,"v5 text pipeline: long-context geometry, chunk permutation, padding invariance, masks, gra"
+tests/test_v5_training.py,ea2e4a246e35584b80e849f7f4160386029e90197c55a08582fd6f2c22e71ff6,147,pytest;torch,no,"v5 training support: optimizer groups, schedule, EMA, label-gated losses, diagnostics."
+tests/test_v6_adaptive.py,02d3bcab074886e534dd59aac03d32cdd9d0794cef8d25271790757865d51b9e,97,torch,no,Adaptive-depth safety invariants and exit-head training signals.
+tests/test_v6_backbone.py,5c507ca0c8eda596abcaa55826ccb0b5c2cf520a4931cc3b33f3a3500639cf77,53,pytest;torch;transformers,no,Pretrained-canonical text mode with v6. NO pretrained weights are used or claimed: the enc
+tests/test_v6_experts.py,d1683abdc5bb037534f3e84eeb5ead4fcd2feeb5a1f948414dbfd18c4cb73bca,97,torch,no,"Capacity-aware routing with overflow recovery, adaptive top-k, hierarchical security exper"
+tests/test_v6_fusion.py,c1ccc1046d8fcef9fa0601a182b8a8047e810216acb11863e5a42ccd72c7435e,72,torch,no,"Cross-modal interaction: shapes, deterministic missing evidence, reliability, running mean"
+tests/test_v6_golden.py,64be04e494acc846b4b5df6f23f9a35f1e86f1f9089ee5228b404cee80fb818c,33,torch,no,v6 regression anchor: a seeded tiny model on fixed inputs must keep producing the stored n
+tests/test_v6_hierarchy.py,6d08bc447073dfefd1c359cadc5efe9922b1c9037fea6e116edcf6ab0034b8d0,72,torch,no,"Boundary-aware hierarchy: explicit hints, absolute evidence spans, padding invariance, gra"
+tests/test_v6_layers.py,99144d49849d6502cf44794a5fc4a6d7bc6f0621d457e05c515906683e39eb55,241,pytest;torch,no,"Numerical validation of the v6 layer library (norm, GLU, RoPE variants, fused attention, l"
+tests/test_v6_migration.py,a7929d72895d49518c01d733f0ee2a2f57417dd44b5e6d9e4718f33ae9198907,71,pytest;torch,no,"Explicit v5 -> v6 migration: exact equivalence of the re-implemented layers, refusal of si"
+tests/test_v6_model.py,32833c5b065a3f8ef5139a9153c9fcf73cf246c027d51798673ab61b0c347dad,144,pytest;torch,no,"End-to-end v6 model: contract, validation, invariances, strict loading, verdict rules, ref"
+tests/test_v6_multilingual.py,a8971f06da63cc40b24239d689d8149f9deaf2202b901a08c5439083a056ccec,145,pytest;tokenizers;transformers,no,"Obfuscation flags, canonical views with offset maps, bounded decoding, hints, augmentation"
+tests/test_v6_scanner_integration.py,5605469b989ba18d532d4f838d5bdf6459fd0ba950116d0d8abc7a5a6e7aba26,107,pytest;torch,no,Regression tests for v6 scanner feature wiring and calibrated verdict propagation.
+tests/test_v6_training.py,d59c28ee0755faa205165d36f7c4c1c6267c72c48280e8e6a770647c64f961d4,182,numpy;pytest;torch,no,"Training stack: loss gating, groups, balancers, mining, imbalance, curriculum, adversary, "
+tests/test_v6_uncertainty.py,b3126cc99ce5fbef60d09d1484caca58b7850ef71f0fde0d8a6add85d93e1b76,127,torch,no,"Open-set signals, sparsemax graph attention, the three-head combiner and the two-branch ve"
+tests/test_zero_day_evaluation.py,80dda8ff6df379fa0a24497c22145f73d754cc7e18f508647c88c7fd267bc76a,36,,no,
+tests/v5_helpers.py,36edc780ed52960afe22dec3970f86380ca2ffb797f193833941174ddb404139,48,torch,no,Shared tiny-model builders for the v5 integration tests.
+tests/v6_helpers.py,fb63d73b28f471e0329c79b7ec0643e046708bbe2332813aa2c69b838ffa20d8,23,torch,no,Shared tiny-model builders for the v6 tests (mirrors ``v5_helpers``).
+tools/annotate_v6.py,bbf281ea18a510c03513f7fcadcb5f028ee1bd5578154a9557497ea75162be70,44,transformers,no,Turn text rows into v6 training rows (token ids + per-token obfuscation flags + boundary h
+tools/make_golden.py,7519a39386c512f046c575f7cfdfd3884ed52bf5cb0a66c4135e7e8f6e89cd4e,38,torch,no,Create golden v1-v4 checkpoints + expected outputs. Run it against a *pristine* v4 tree:
+tools/make_v5_reports.py,09a5ecc4dacaa92e7c69c2498d530dc2ff4ff8a8e0c97aa2000b489c213b1556,201,,yes,Render the data-driven v5 reports from the JSON files in benchmarks/results/.
+tools/make_v6_golden.py,8a8a1c794b3a3397d5eab041986835d7c50c2d45d08a4be9f6b4c8a17c3ddbc3,36,torch,no,Regenerate tests/golden/v6_tiny.json: a self-generated REGRESSION ANCHOR for the current v
+tools/v5_branch_coverage.py,9ed3f87d425234570026eccb2c9a370e50dce02021d7bf04a0bff86c8d5d85e5,143,PIL;numpy;torch,no,Which v5 branches actually receive training signal from the REAL data path (dataset -> col
+tools/v5_depth_search.py,85c1948b8b65826a7ce2f93625123d80c09c8654e7eb6fd4b041ee8f51413a25,61,torch,no,Local-encoder depth search candidates (12 / 16 / 20 / 24 layers): exact parameter counts a
+train.py,0b91c1178aeaba1994cdfb487d0173d0a9eee4cd314025bac54f81921f4ef409,829,torch,no,Reproducible supervised training for the OSNN multi-label classifier.
+train_v5.py,68eda22bc6b9cd4f2c40a04a5721956d848336f1c8e13287b297bd0947a367f8,247,torch,no,Train OSNN-X architecture v5. Usage:
+train_v6.py,94e6651d207279e2478dbf3bfa624cdbb3be55fa24b9ee6de9cf2fb63c3d01d2,303,torch,no,Train OSNN-X architecture v6. Usage:

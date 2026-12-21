@@ -1,0 +1,20 @@
+OSNN-X — COPYRIGHT AND PROVENANCE NOTICE
+
+Copyright 2026 Sentyra Ai
+
+OSNN-X 1.0.0 is designated for publication by Sentyra Ai. This notice applies
+only to original project material for which the publisher has the necessary
+rights. It does not claim ownership of third-party software, datasets,
+benchmarks, tokenizers, pretrained models, or other external assets.
+
+The supplied source archive contains evidence of AI-tool assistance in at
+least one diagram. AI-assisted contributions are not represented here as
+exclusively human-authored. The project owner remains responsible for
+confirming contributor rights, provenance, and the legal ability to publish
+all included material.
+
+The repository archive does not provide version-control history or a complete
+individual contributor/assignment record. No individual author names are
+inferred from timestamps or file metadata.
+
+See LICENSE and NOTICE for licensing scope and third-party material notes.

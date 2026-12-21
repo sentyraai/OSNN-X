@@ -1,0 +1,5 @@
+{
+  "note": "diagnostic: same as v5_conflict_supervised_diagnostic with 3000 training samples, batch 32, up to 900 steps",
+  "outcome_accuracy": 0.515625,
+  "steps_run": 900
+}

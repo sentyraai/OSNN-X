@@ -1,0 +1,45 @@
+OSNN-X Model Card — Research Status
+
+Model identity
+- Name: OSNN-X (Omni Security Neural Network)
+- Project organization designated by project owner: Sentyra Ai
+- Architecture version documented in this card: v1
+- Repository type: research implementation and training/inference scaffold
+- Artifact status: no pretrained production checkpoint is included in the supplied source archive
+
+Intended purpose
+
+OSNN-X is designed as an advisory detector for prompt injection, jailbreak attempts, and related untrusted-content patterns in text and document-processing workflows. It must not be used as an authorization engine or as the sole basis for security enforcement.
+
+Architecture summary
+
+The existing documentation describes a hierarchical design with local Transformer processing over token chunks and a global Transformer over chunk summaries, plus versioned components for adaptive depth, multimodal signals, expert routing, boundary-aware hierarchy, graph-related features, and open-set/uncertainty handling. The exact implementation is defined by the existing source tree and OSNN_X_V6_ARCHITECTURE.txt; this card does not redefine it.
+
+Training status
+
+The repository contains training code. It does not include a representative labeled real-world security corpus, a pretrained production checkpoint, or pretrained multilingual weights. The v6 limitations report states that the measured accuracy-style experiments were synthetic capability probes and that only tiny CPU-scale models were trained in the described environment. The Base, Large, and Research presets were not trained there.
+
+Evaluation status
+
+The repository includes tests, benchmark scripts, and experiment reports. These establish only the properties and measurements explicitly covered by those tests and reports. The existing v6 limitations report notes that real prompt-injection, jailbreak, RAG-poisoning, and multimodal attack performance was not established by the synthetic probes. Real GPU scaling, production throughput, and broad adversarial robustness are also not established.
+
+Known limitations
+- Untrained/random initial weights do not produce meaningful security predictions.
+- Real-world detection quality is unverified without representative labeled data and independent evaluation.
+- Multilingual semantic robustness and dialect coverage are not established by the current evidence.
+- Adversarial robustness is not guaranteed; known feature extraction can be evaded and unseen obfuscations may not be normalized.
+- Calibration requires suitable disjoint fit and calibration data.
+- Large parameter presets require substantial compute and memory; configuration labels are not proof of trained model sizes or quality.
+- Scanner/OCR/ASR and modality extraction limitations remain relevant to end-to-end results.
+
+Appropriate use
+
+Research, controlled experimentation, dataset pipeline development, and evaluation in an isolated environment. Any operational deployment requires independent validation on the target data distribution, calibrated thresholds, fail-safe handling of missing evidence, and separate authorization controls.
+
+Inappropriate use
+
+Do not use an untrained or uncalibrated checkpoint to make production security decisions. Do not allow a detector verdict to grant permissions or authorize sensitive actions. Do not claim certified security, guaranteed zero-day detection, or adversarial immunity.
+
+Artifact and licensing status
+
+The supplied archive contains source code and test fixtures but no pretrained production checkpoint. The repository includes an Apache-2.0 LICENSE for original project material to the extent the publisher owns or has permission to license it. External datasets, tokenizer assets, model weights, and third-party components retain their own terms. The publisher must confirm contributor permissions and provenance before redistribution. See LICENSE, NOTICE, and COPYRIGHT.txt.

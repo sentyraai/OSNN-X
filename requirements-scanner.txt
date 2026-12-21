@@ -1,0 +1,10 @@
+# Optional dependencies for osnn_scan. Each extractor reports a gap when its tool is missing.
+# System packages (not on PyPI): ffmpeg (ffmpeg, ffprobe), poppler-utils (pdftoppm, pdftotext),
+# tesseract-ocr (plus language packs such as tesseract-ocr-ara).
+pillow>=10.0
+pytesseract>=0.3.13      # needs the tesseract binary
+pypdf>=4.0
+pdfplumber>=0.10         # hidden-text checks in PDFs
+defusedxml>=0.7          # safer XML parsing for Office files
+faster-whisper>=1.0      # speech-to-text for audio and video; downloads a model on first use
+transformers>=4.40       # only needed for HFTokenizer

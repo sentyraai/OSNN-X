@@ -1,0 +1,43 @@
+digraph OSNN_X_V3 {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", splines=ortho, fontname="DejaVu Sans", labelloc=t, label="OSNN-X v3 — Implemented Additive Architecture", fontsize=20];
+  node [shape=box, style="rounded,filled", fillcolor="#F4F7FB", color="#52647A", fontname="DejaVu Sans", fontsize=10, margin="0.14,0.08"];
+  edge [color="#52647A", arrowsize=0.7, fontname="DejaVu Sans", fontsize=8];
+
+  subgraph cluster_inputs {
+    label="Input streams"; color="#A6B5C6"; style="rounded";
+    text [label="Token IDs\n(existing tokenizer contract)"];
+    agent [label="Agent telemetry\n20D event features"];
+    modality [label="External modality embeddings\n(feature-level only)"];
+    provenance [label="Provenance schema v1\n26D nodes + 14 typed edges"];
+  }
+
+  local [label="Hierarchical local Transformer"];
+  global [label="Global chunk Transformer + MIL"];
+  temporal [label="Agent graph-temporal encoder"];
+  projection [label="Modality projection + cross-attention"];
+  rg [label="Relational provenance GNN\n(relation-specific directed message passing)", fillcolor="#E8F1FF"];
+  fusion [label="Context fusion"];
+  moe [label="Existing sparse top-k document MoE"];
+  heads [label="Family / severity / auxiliary OOD heads"];
+  svdd [label="Deep-SVDD projection + normal center", fillcolor="#E8F1FF"];
+  maha [label="Fitted shrinkage Mahalanobis score", fillcolor="#E8F1FF"];
+  energy [label="Energy score"];
+  open [label="Learned open-set evidence fusion\n(uncalibrated until separate calibration)", fillcolor="#FFF1D6"];
+  scanner [label="Bounded scanner + deterministic checks"];
+  decision [label="Advisory result + evidence\nNOT an authorization decision", fillcolor="#E7F5EC"];
+
+  text -> local -> global -> fusion;
+  agent -> temporal -> fusion;
+  modality -> projection -> fusion;
+  provenance -> rg -> fusion;
+  fusion -> moe -> heads;
+  moe -> svdd -> maha;
+  heads -> energy;
+  svdd -> open;
+  maha -> open;
+  energy -> open;
+  heads -> open [label="auxiliary OOD"];
+  scanner -> decision;
+  heads -> decision;
+  open -> decision;
+}

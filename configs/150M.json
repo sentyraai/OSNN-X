@@ -1,0 +1,21 @@
+{
+  "vocab_size": 32000,
+  "d_model": 768,
+  "n_local_layers": 13,
+  "n_global_layers": 2,
+  "n_heads": 12,
+  "ff_multiplier": 4,
+  "dropout": 0.1,
+  "chunk_tokens": 2048,
+  "max_context_tokens": 131072,
+  "num_labels": 6,
+  "label_names": [
+    "benign",
+    "injection",
+    "jailbreak",
+    "exfiltration",
+    "privilege_escalation",
+    "uncertain"
+  ],
+  "mil_fusion_weight": 0.25
+}

@@ -1,0 +1,5 @@
+# Optional Hugging Face streaming acquisition and tokenizer dependencies.
+# Install PyTorch separately with a build appropriate for the target hardware.
+datasets>=3.0.0
+pyarrow>=17.0.0
+transformers>=4.40.0

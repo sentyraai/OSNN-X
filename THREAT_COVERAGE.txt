@@ -1,0 +1,68 @@
+Threat coverage matrix
+
+Coverage here describes implementation presence, not measured detection accuracy. “Partial” means selected indicators are inspected but coverage is not exhaustive or validated against a representative corpus.
+
+| Area | Status | Implemented path / evidence | Important limitation |
+|---|---|---|---|
+| Input path validation and symlink root protection | Supported (within platform capabilities) | osnn_scan/pipeline.py; tests/test_scanner_pipeline.py | O_NOFOLLOW availability differs by OS; deploy with least privilege. |
+| Bounded file reads and global artifact/byte/text/segment limits | Partial | osnn_scan/core.py, pipeline.py; global-budget regression tests | External libraries may allocate before OSNN-level accounting. |
+| File signature / extension mismatch | Partial | osnn_scan/sniff.py, core.py; mismatch regression test | File signatures do not prove content safety; polyglot analysis is not exhaustive. |
+| ZIP/TAR/GZIP recursion, path traversal, collisions, links and compression-ratio limits | Partial | osnn_scan/extract_archive.py; archive budget/traversal tests | Supported containers/formats only; third-party parser defects remain possible. |
+| Text prompt-injection phrases and contextual educational examples | Partial | osnn_scan/signals.py; signal regression tests verify filename-independent severity | Pattern-driven and language-limited; false positives/negatives remain. |
+| Expanded multi-label family taxonomy | Implemented in schema; learning requires training | security_taxonomy.py, configs/attack-families-v2.json, dataset_pipeline.py | 21 fine-grained families are labels, not measured accuracy. |
+| Direct / indirect / hidden injection | Partial | Phrase patterns, file extraction, hidden comments/Unicode indicators, fine labels | Indirect source trust and hidden rendering are not fully understood across every format. |
+| Multilingual / Unicode / encoding evasion | Partial | Arabic phrase normalization, invisible/bidi controls, bounded HTML/percent/escape/hex/Base64 decoding | Only selected languages and reversible encodings are covered; no language-agnostic guarantee. |
+| Multi-turn and context manipulation | Partial | pipeline.py builds up to three prior same-source segments into a bounded causal model input | No state across files, scan jobs or agent memory; longer turn chains may be truncated. |
+| Role manipulation / tool injection | Partial | Fine-grained labels and selected privilege/tool phrase indicators | Tool protocols and real argument execution paths are not emulated. |
+| RAG / retrieval poisoning | Partial | Selected retrieval-context instruction conjunctions and fine-grained labels | No retriever index audit, ranking-poisoning detector, or provenance-aware RAG evaluator. |
+| MCP / Skills / tool-schema poisoning | Partial | osnn_scan/signals.py context-aware rules; mcp_injection, skills_injection, tool_schema_poisoning labels | Not complete MCP/Skills parsers; patterns are not exhaustive. |
+| Memory poisoning / agent handoff / workflow-state manipulation | Partial | Selected rules and taxonomy labels | No persistent-memory adapter or live sub-agent orchestration integration is included. |
+| Multimodal injection | Partial | OCR, ASR, subtitles and metadata are extracted into bounded text segments | Not an end-to-end multimodal neural encoder; cross-modal reasoning is not validated. |
+| Unknown / novel attack candidates | Experimental label only | unknown_attack_candidate output label and synthetic placeholder family | No validated open-set/OOD detector; leave-one-family-out testing is required. |
+| BOM-less UTF-16/32, JSONL/NDJSON and JSON string values in unknown extensions | Partial | osnn_scan/sniff.py, extract_docs.py; Unicode/JSONL regression tests | Heuristic encoding detection can be ambiguous; unknown binary data is not automatically understood. |
+| RFC-style email messages and attachment recursion | Partial | extract_docs.py email parser; body/attachment regression test | MIME parts and recursion are bounded; encrypted/S/MIME content and proprietary mailboxes are not fully supported. |
+| HTML/percent/backslash/hex/Base64 canonicalization | Partial | osnn_scan/signals.py; decoding regression tests | Bounded candidates and transformations can miss complex nested encodings. |
+| Unicode invisible/tag/bidi indicators | Partial | osnn_scan/signals.py | Context and application rendering affect risk; signal alone is not proof of intent. |
+| Python source/comments/literals | Partial | AST/tokenizer path in osnn_scan/signals.py | Other languages are not comprehensively AST-analyzed; malformed Python falls back to text scanning. |
+| PDF text/actions/annotations/attachments/hidden rendering/OCR | Partial | osnn_scan/extract_docs.py; PDF tests | Not every PDF revision/object exploit or parser discrepancy is covered. |
+| OOXML hidden content, comments, notes, relationships, additional text-bearing package parts and embedded media | Partial | osnn_scan/extract_docs.py; format tests include custom package content | Structural coverage depends on package parts and supported schema patterns. |
+| Office macro-project presence and printable strings | Partial | extract_docs.py records VBA presence as a low-severity triage signal and scans printable strings without execution | Presence alone does not imply prompt injection; VBA is not fully decompiled or emulated. |
+| ODT and EPUB | Partial | osnn_scan/extract_docs.py | Mainly text-oriented; style/layout-level hidden text is not fully checked. |
+| Image OCR and metadata | Partial | osnn_scan/extract_media.py; image test when dependencies exist | OCR limitations; PDF-library image allocation can precede OSNN pixel checks. |
+| Video sampled frames/subtitles/metadata | Partial | osnn_scan/extract_media.py | Sampling is explicitly not exhaustive; scene-change adaptive sampling is not implemented. |
+| Audio transcription/metadata | Partial | osnn_scan/extract_media.py | Depends on optional ASR; not every codec or speech is recognized. |
+| Cross-modal conflict classification | Unimplemented / research required | Extracted text may be reported with source/location, but no validated joint semantic classifier | OCR/transcript agreement is not proof of a shared intent. |
+| Steganography detection | Unimplemented | Not claimed | Statistical heuristics cannot reliably establish hidden payloads. |
+| Executable file static analysis | Partial | Type/strings/structural handling only where supported | No comprehensive PE/ELF/Mach-O malware analysis engine. |
+| Long-document semantic inference segment/window selection | Partial | osnn_scan/pipeline.py selects artifact segments across the scan; osnn_scan/scorers.py samples token windows across the full sequence and includes the tail | Segment and token-window caps remain; any truncation is reported and never treated as clean. |
+| Large JSONL dataset memory | Implemented as lazy indexed reader | osnn/data.py; compact 64-bit offsets + 32-bit line lengths, streaming validation and lazy reads | Index storage and unique source/campaign metadata still consume host RAM; disk I/O is slower than full RAM caching. |
+| Low-memory training options | Implemented as optional controls | train.py, osnn/model.py: AMP, gradient accumulation, activation checkpointing, edge config, optional compile | Checkpointing increases compute; accumulation does not reduce optimizer state; no hardware-independent runtime guarantee. |
+| Batched model scoring | Implemented as an inference optimization | osnn_scan/scorers.py score_many() and parity test against single-item scoring | Speed gain depends on checkpoint, device, length distribution and batch size; no universal speedup is claimed. |
+| Training and checkpoint validation | Infrastructure implemented | train.py, osnn/data.py, osnn/model.py; training pipeline tests | No real corpus or trained production model shipped. |
+| Probability calibration | Partial; optional per-label Platt fitting | calibrate.py separate calibration split, osnn_scan/scorers.py applies validated scale/bias; integration test covers round-trip | No corpus or independent test evaluation; labels with insufficient class support block a calibrated verdict. |
+| Cost-sensitive per-label decision thresholds | Implemented as validation-only infrastructure | calibrate.py; artifact integrity checks in osnn_scan/scorers.py | Results are meaningful only with sufficiently large representative validation data. |
+| Empirically learned numeric rule weights | Unimplemented | Versioned severity policy with overrides only | No labeled data to fit/validate rule weights; arbitrary weights would be misleading. |
+| Precision/recall/confusion metrics and PR curve points | Implemented in training/validation reports | train.py | No performance claim until evaluated on an independently held-out, representative corpus. |
+| Fuzzing / formal parser robustness campaign | Partial | Malformed-input/resource-limit regression fixtures | No sustained external fuzzing or independent audit performed. |
+| OS-level sandbox for every parser/decoder | Unimplemented | Application-level bounded processing and no execution of scanned commands | Run on an isolated low-privilege worker with OS limits. |
+
+
+Additional review, 2026-10-29
+- Added coverage for RFC email and attachments, BOM-less Unicode, JSONL/NDJSON, additional OOXML package parts, and Office files containing VBA project binaries.
+- Removed path/name-based educational downgrades and added regression tests for segment selection late in a document.
+
+Model/data review, 2026-10-30
+- Added 21 fine-grained family labels, bounded same-artifact multi-segment context, full-sequence model-window sampling, document-to-chunk MIL gradients, and optional activation checkpointing.
+- Switched training JSONL ingestion to a compact offset index and synthetic generation to streaming output.
+- Added external dataset registry with evaluation-only and licence restrictions, exporter/runner, and neural inference benchmark utility.
+- Current suite: 85 tests pass. The development runtime is CPU-only (CUDA/MPS unavailable), so GPU execution is not validated here. This matrix records implementation status, not model accuracy.
+
+v3 provenance coverage increment
+
+OSNN-X v3 now accepts a versioned typed provenance graph with explicit directed relationships for derivation, retrieval, quoting, causality, forwarding, memory read/write, tool arguments/actions, trust-boundary crossing, execution-state changes, authorization-change attempts, handoffs and correlation. Its relation-aware GNN is part of the forward path and contributes to the normal classification loss. A deterministic trust-boundary analyzer reports explicit low-trust-to-sensitive-action links.
+
+This coverage depends on accurate upstream event capture. The model does not infer missing edges or authorize tools. Provenance-free inputs receive no fabricated graph. These mechanisms do not constitute complete temporal attack correlation, a permission engine, or a guarantee against unseen attacks.
+
+v3 open-set coverage increment
+
+The model now exposes Deep-SVDD distance, shrinkage Mahalanobis distance, classifier energy, auxiliary OOD logits, and a trainable fusion head. The fusion head is usable only after the dedicated reference/fusion fitting stage; its score remains uncalibrated until separate calibration and independent evaluation.
