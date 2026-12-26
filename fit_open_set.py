@@ -142,6 +142,8 @@ def main(argv=None) -> int:
     cfg = OSNNConfig.from_dict(bundle["config"])
     if cfg.architecture_version < 3:
         parser.error("fit_open_set.py requires architecture_version=3")
+    # rows longer than the model accepts are truncated, as in training, instead of failing inside the forward pass
+    args.max_tokens = min(args.max_tokens, cfg.max_context_tokens)
     model = build_model(cfg)
     model.load_state_dict(bundle["state_dict"], strict=True)
     model.to(device).eval()

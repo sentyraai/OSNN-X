@@ -21,6 +21,12 @@ def have(binary: str) -> bool:
     return shutil.which(binary) is not None
 
 
+# Media bytes are untrusted and FFmpeg picks a demuxer from the content, so limit it to local files and container formats:
+# playlist and concat demuxers would otherwise let a crafted file open URLs or other files.
+_FFMPEG_INPUT_GUARD = ["-protocol_whitelist", "file", "-format_whitelist", "aac,avi,flac,matroska,mov,mp3,ogg,wav"]
+_MEDIA_SUFFIXES = {".3gp", ".aac", ".avi", ".flac", ".m4a", ".m4v", ".mkv", ".mov", ".mp3", ".mp4", ".ogg", ".opus", ".wav", ".webm"}
+
+
 def run_tool(args: List[str], timeout: int = 600):
     """Run an external tool. Returns None if it cannot start or times out."""
     try:
@@ -193,7 +199,7 @@ def rasterize_pdf(data: bytes, pages: List[int], dpi: int, workdir: str) -> Dict
 
 # ---------------------------------------------------------------- audio and video
 def _probe(path: str):
-    proc = run_tool(["ffprobe", "-v", "error", "-print_format", "json",
+    proc = run_tool(["ffprobe", "-v", "error", *_FFMPEG_INPUT_GUARD, "-print_format", "json",
                      "-show_format", "-show_streams", path], timeout=120)
     if proc is None or proc.returncode != 0:
         return None
@@ -217,7 +223,7 @@ def _transcribe(scan, src: str, workdir: str, name: str, duration: float) -> Non
     wav = os.path.join(workdir, "audio.wav")
     audio_budget = max(1.0, float(scan.limits.max_audio_seconds))
     decode_seconds = min(duration, audio_budget) if duration > 0 else audio_budget
-    proc = run_tool(["ffmpeg", "-v", "error", "-y", "-i", src, "-t", f"{decode_seconds:.3f}",
+    proc = run_tool(["ffmpeg", "-v", "error", *_FFMPEG_INPUT_GUARD, "-y", "-i", src, "-t", f"{decode_seconds:.3f}",
                      "-vn", "-ac", "1", "-ar", "16000", "-f", "wav", wav], timeout=1800)
     if proc is None or proc.returncode != 0 or not os.path.exists(wav):
         scan.gap(name, "audio could not be decoded within the configured media budget")
@@ -289,7 +295,7 @@ def _subtitles(scan, src: str, name: str, streams) -> None:
         if codec in _IMAGE_SUBTITLES:
             scan.gap(name, f"image-based subtitles ({codec}) not read")
             continue
-        proc = run_tool(["ffmpeg", "-v", "error", "-i", src, "-map", f"0:{index}", "-f", "srt", "-"],
+        proc = run_tool(["ffmpeg", "-v", "error", *_FFMPEG_INPUT_GUARD, "-i", src, "-map", f"0:{index}", "-f", "srt", "-"],
                         timeout=300)
         if proc is None or proc.returncode != 0:
             scan.gap(name, f"subtitle stream {index} could not be read")
@@ -308,7 +314,7 @@ def _frames(scan, src: str, workdir: str, name: str, duration: float) -> None:
         scan.gap(name, f"video sampled only for its first {budget} frames")
     frame_dir = os.path.join(workdir, "frames")
     os.makedirs(frame_dir, exist_ok=True)
-    proc = run_tool(["ffmpeg", "-v", "error", "-i", src, "-vf", f"fps=1/{interval}",
+    proc = run_tool(["ffmpeg", "-v", "error", *_FFMPEG_INPUT_GUARD, "-i", src, "-vf", f"fps=1/{interval}",
                      "-frames:v", str(budget), "-q:v", "3", os.path.join(frame_dir, "f%05d.jpg")],
                     timeout=1800)
     if proc is None or proc.returncode != 0:
@@ -350,8 +356,8 @@ def handle_media(scan, data: bytes, name: str, depth: int) -> None:
         scan.gap(name, "audio/video not read: ffmpeg and ffprobe are not installed")
         return
     with tempfile.TemporaryDirectory() as workdir:
-        suffix = os.path.splitext(name)[1] or ".bin"
-        src = os.path.join(workdir, "media" + suffix)
+        suffix = os.path.splitext(name)[1].lower()
+        src = os.path.join(workdir, "media" + (suffix if suffix in _MEDIA_SUFFIXES else ".bin"))
         with open(src, "wb") as fh:
             fh.write(data)
         info = _probe(src)

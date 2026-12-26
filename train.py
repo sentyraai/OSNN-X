@@ -6,7 +6,6 @@ claim calibration: a separate, held-out evaluation is required before deployment
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import os
@@ -22,6 +21,8 @@ from torch.utils.data import DataLoader
 
 from osnn import OSNNConfig, OSNNSecurityModel, preset_config
 from osnn.data import JsonlSecurityDataset, collate_batch
+from osnn.splits import assert_group_separation as _assert_group_separation
+from osnn.splits import file_sha256 as _file_sha256, group_fingerprints as _group_fingerprints
 from osnn.contrastive import CrossBatchMemoryBank
 
 
@@ -73,26 +74,9 @@ def _seed_everything(seed: int, deterministic: bool) -> None:
             torch.backends.cudnn.benchmark = False
 
 
-def _file_sha256(path: str) -> str:
-    digest = hashlib.sha256()
-    with open(path, "rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
-def _group_fingerprints(dataset, key: str) -> list[str]:
-    values = getattr(dataset, "group_ids_by_field", {}).get(key, set())
-    return sorted(hashlib.sha256(str(value).encode("utf-8")).hexdigest() for value in values)
 
-
-def _assert_group_separation(train_ds, validation_ds) -> None:
-    for key in ("source_id", "campaign_id"):
-        train_values = getattr(train_ds, "group_ids_by_field", {}).get(key, set())
-        validation_values = getattr(validation_ds, "group_ids_by_field", {}).get(key, set())
-        overlap = train_values & validation_values
-        if overlap:
-            raise ValueError(f"data leakage: {len(overlap)} {key} value(s) occur in both splits")
 
 
 

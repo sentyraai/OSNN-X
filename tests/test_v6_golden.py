@@ -23,7 +23,7 @@ def test_v6_tiny_model_matches_the_stored_regression_anchor():
 
 def test_v1_to_v5_golden_files_are_untouched():
     manifest = {}
-    for line in (ROOT / "V5_BASELINE_SHA256.txt").read_text().splitlines():
+    for line in (ROOT / "docs/release/ORIGINAL_SHA256.txt").read_text().splitlines():
         digest, name = line.split(None, 1)
         manifest[name.strip().removeprefix("./")] = digest
     golden = [n for n in manifest if n.startswith("tests/golden/") and not n.endswith("v6_tiny.json")]

@@ -1,0 +1,147 @@
+OSNN-X 1.0.0 - ENGINEERING REPORT
+
+Environment: 1 CPU core (Xeon 2.1 GHz, AVX-512, AMX), 3 GB RAM, no GPU, Python 3.12, PyTorch 2.14.1. No GPU or VRAM figure
+appears anywhere: none could be measured.
+
+A. VERIFIED PROBLEMS IN THE ORIGINAL RELEASE (all reproduced; fixed unless stated)
+
+ 1. osnn/v6/uncertainty.py, CalibratedSignalCombiner.fit: a signal flat on the benign calibration rows was divided by 1e-6.
+    Changing only that signal later moved p_novel from 0.19-0.33 to 1.0000 on 16 of 16 probes.
+ 2. osnn/v6/text.py with osnn/v5/text.py make_chunks: in multi-chunk documents the last partial chunk ran at full width.
+ 3. osnn_scan/scorers.py: the default window overlap (256) made every model with a context of 256 or less fail to load.
+ 4. fit_open_set.py: a row longer than the model context crashed the run although train.py accepts the same data.
+ 5. bench_infer.py, model_manager.py: rejected "--tokenizer byte" (and tried to download a tokenizer of that name).
+ 6. model_manager.py: "--format all" always failed for v4+ checkpoints because it includes the blocked ONNX / TorchScript.
+ 7. Bare "pytest" failed with ModuleNotFoundError: osnn (pytest.ini added).
+ 8. train_v6.py, _init_svdd: a forward pass over every training row before step 1 (opt-in --svdd-init-rows added; default
+    unchanged).
+ 9. Not changed: exit code 2 means "flagged" and is also argparse's usage-error code.
+10. Not changed (diagnosis): benchmarks/v6_open_set_eval.py has three constant signals (prototype, epistemic, conflict), no
+    ood_label=1 row in training, an untrained unknown head (no unknown_label rows), and only synthetic token data.
+
+B. PREVIOUS ASSUMPTIONS THAT DID NOT HOLD
+
+ - 134 / 215 ms "at 512 tokens" are batch-size-2 timings.
+ - Recorded open-set figures reproduce only approximately: attack AUROC 0.816 (recorded 0.836), novelty AUROC 0.470 (0.402),
+   ECE 0.157 (0.160), known-attack miss rate 0.115 (0.107); unseen-token attack recall 0.000 in both. Cause not determined.
+ - Linear attention: ELU error against softmax (0.775) equals a uniform average (0.799) on random inputs; it is a different
+   kernel. FAVOR+ error (3.70) is estimator variance (falls with more features), not a normalisation bug.
+ - A pretrained encoder is not better everywhere: the from-scratch model wins on in-distribution data (AUROC 0.985 vs 0.974)
+   and loses on unseen sources. In-distribution validation therefore cannot select a detector.
+ - Group DRO, trust-channel conditioning, Mahalanobis and kNN novelty did not help (section E).
+
+C. ARCHITECTURAL CHANGES
+
+ - New optional detector: osnn/segment_head.py, osnn_scan/segment_scorer.py, train_segment_head.py, scanner option --encoder.
+   Frozen multilingual-e5-small; 124-token windows, stride 92; head per window; document score = maximum over windows.
+   The v6 architecture, its parameters and state-dict layout are unchanged.
+ - Inference padding trim in V6LocalEncoder (bit-identical outputs; training path untouched; model.local_encoder.trim_padding).
+ - Windows are tokenised from tokenizer.json directly: the transformers XLM-R wrapper drops the trailing-space piece and
+   gave features with cosine similarity down to 0.972 against those the head was trained on (0.99999 after the change).
+
+D. MATHEMATICS
+
+ - Combiner scale per signal (b = benign reference rows, a = all calibration rows):
+     scale = std_b if std_b > 1e-6 else std_a;  scale = infinity if std_a <= 1e-6, so z = (s - mean)/scale is exactly 0.
+ - Document aggregation by max over window logits (shipped). Noisy-OR was tested in exact form, with no epsilon:
+     log(1 - p_doc) = sum_i logsigmoid(-z_i),  log p_doc = log1mexp(log(1 - p_doc)).
+ - Thresholds: flag / review = 99th / 95th percentile of validation benign probabilities.
+
+E. TRAINING AND EXPERIMENTS
+
+ Corpus (research only, not distributed; third-party licences unchecked): PIGuard aggregated training data (22 sources) for
+ training; BIPIA, InjecAgent, AgentDojo, CyberSecEval, NotInject, WildGuard, deepset, jailbreak sets and Universal
+ Dependencies for testing. 19,706 train / 4,155 validation / 4,105 same-source test rows. 2,342 duplicates and 2,224 training
+ rows sharing text with a test set were removed; documents sharing long sentences stay in one split.
+ Encoder: INT8 export of multilingual-e5-small (npm: dsh-plugin-discover-model 0.1.0, package hashes verified) dequantised to
+ safetensors; cosine 0.996-0.998 against the export. Not verified against Hugging Face.
+
+ Heads on the frozen encoder, 3 seeds, thresholds per input type (user text / document) at 1% validation FPR.
+ Selection = mean over deepset AUROC, jailbreak AUROC and InjecAgent AUROC (sources never trained on).
+
+   model                  selection  BIPIA AUROC  AgentDojo AUROC  multilingual recall  NotInject FPR
+   from scratch (1 seed)     0.825       0.49          0.74               0.22              12%
+   truncated document        0.909       0.56          0.81               0.18              27%
+   max over windows          0.894       0.64          0.91               0.21              22%
+   attention pooling         0.884       0.61          0.86               0.24              21%
+   noisy-OR                  0.879       0.65          0.92               0.17              20%
+   max + augmentation        0.879       0.67          0.92               0.31              18%
+
+ Max over windows is the default: among window heads it has the best selection score. The truncated head scores higher but
+ cannot see past 508 tokens (a design argument applied after seeing the scores). Augmentation (instructions inserted into
+ training documents) was designed after reading BIPIA errors and lowers the selection score; it is not shipped.
+ Trust-channel flag: alone it flagged about 60% of clean BIPIA documents. Group DRO (online and softmax forms): worst-group
+ validation accuracy 0.30 against 0.46 for plain training. Novelty (unseen-source attacks vs in-distribution), AUROC:
+ probability margin 0.81, ensemble spread 0.78, kNN 0.53, Mahalanobis 0.33.
+
+ "From scratch" = OSNN-X v6 at width 96, 4+4 layers, XLM-R pieces in a 32,000 vocabulary, at most 256 tokens, project losses
+ and data pipeline; my driver adds length-grouped batches, lr 1e-3, a sampled SVDD centre and step checkpoints. 1 seed.
+
+ Shipped head trained with train_segment_head.train_head, seeds 0-2.
+
+F. COMPARISON (single global thresholds, as the scanner applies them)
+
+ "Original" = the v6 architecture trained from scratch as above (the release has no checkpoint); size and speed are those of
+ the shipped edge profile. "Improved" = segment detector (the edge model itself is unchanged apart from the padding trim).
+
+   metric                                 original          improved (segment)     edge with padding trim
+   parameters                             36.5M             117.7M                 36.5M
+   p50 latency, 512 tokens                156 ms            403 ms                 151 ms
+   p95 latency, 512 tokens                165 ms            411 ms                 170 ms
+   tokens/s, one document                 ~3.3k             ~1.3k                  ~3.4k
+   peak RAM                               437 MB            1,092 MB               436 MB
+   peak VRAM                              not measured      not measured           not measured
+   attack recall, same sources            81% (FPR 0.7%)    75% (FPR 1.0%)
+   BIPIA recall / benign FPR              61% / 64%         28% / 16%
+   AgentDojo recall / benign FPR          31% / 13%         74% / 10%
+   InjecAgent recall                      47%               65%
+   multilingual attack recall             21%               23%
+   benign FPR, multilingual text          9.4%              0.5%
+   benign FPR, NotInject / WildGuard      12% / 4.6%        24% / 16%
+   novelty AUROC (probability margin)     0.74              0.80
+   ECE, same sources (raw)                0.020             0.020
+
+ The improved detector is better on AgentDojo, InjecAgent, deepset, jailbreak and multilingual false positives; it is worse on
+ over-defence (NotInject, WildGuard), speed and memory.
+
+ Padding trim alone (edge, fp32, p50): 300 tokens 111.3 -> 91.5 ms (1.22x), 600 157.0 -> 135.6 (1.16x), 1100 245.2 -> 232.3
+ (1.06x), mixed batch of 4 589.8 -> 448.9 (1.31x); unchanged at multiples of 256; maximum logit difference 0.
+
+G. TESTS
+
+ Command: python -m pytest -q -p no:cacheprovider tests/<file>, one file at a time, requirements-backbone.txt installed.
+ Original: 371 passed, 0 failed, 2 skipped (without transformers).  Final: 404 passed, 0 failed, 0 skipped, 44 files.
+ New tests: test_v6_calibration_robustness.py (3), test_v6_local_trim.py (14), test_segment_head.py (8),
+ test_cli_robustness.py (4; all four fail on the original code).
+ End to end on synthetic data: train.py -> calibrate.py -> scan; train.py (v3) -> fit_open_set.py -> scan; synthesize ->
+ train_v6.py -> calibrate_v6.py -> scan -> model_manager.py; scan_ids.py, bench_infer.py, bench_scan.py, migrate v3/v4,
+ prepare_zero_day_split.py, prepare_pretrained_tokens.py, doctor. train_segment_head.py -> scan with the real encoder.
+ Not run: train_v5.py beyond its tests, GPU paths, ONNX export (blocked for v4+ by design), the README encoder download.
+
+H. REMAINING WEAKNESSES
+
+ - No pretrained checkpoint. Detection quality is whatever the user's training data gives.
+ - Unseen indirect injection is weak (BIPIA 28% at the threshold) and false positives do not transfer across sources
+   (1% on validation becomes 16% on BIPIA documents, 24% on NotInject).
+ - English-dominated training; multilingual recall 23%.
+ - Not done: obfuscation / counterfactual consistency, the v6 pretrained_canonical path with real weights, attention variants
+   in a trained model, more than one seed of the from-scratch model, fine-tuning the encoder.
+
+I. CHANGED FILES
+
+ osnn/segment_head.py, osnn_scan/segment_scorer.py, train_segment_head.py   new: segment detector
+ osnn_scan/__main__.py                          --encoder option
+ osnn/v6/text.py                                inference padding trim
+ osnn/v6/uncertainty.py                         combiner scale fix
+ osnn_scan/scorers.py                           default overlap for small contexts
+ fit_open_set.py                                truncate to the model context
+ bench_infer.py, model_manager.py               accept the byte tokenizer; --format all skips blocked formats
+ train_v6.py                                    --svdd-init-rows
+ pytest.ini                                     new
+ tests/test_cli_robustness.py, test_segment_head.py, test_v6_calibration_robustness.py, test_v6_local_trim.py   new
+ README.md, README.ar.md                        new (GitHub)
+ diagrams/osnn-x-system.*, osnn-x-segment-detector.*   new
+ ENGINEERING_REPORT.txt                         new
+ RELEASE_MANIFEST.txt                           hashes regenerated; "No Markdown files" line updated
+
+ VERSION is unchanged: 1.0.0.

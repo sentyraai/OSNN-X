@@ -23,6 +23,7 @@ V6_NORMS = ("layernorm", "rmsnorm")
 class OSNNV6Options(OSNNV5Options):
     # ---- numerical kernels / layers
     fused_kernels: bool = True            # fused QKV + fused gate/up projection + F.rms_norm (numerically equivalent)
+    attention_gate: str = "none"          # none | head | element: gated attention (changes the parameters)
     rope_variant: str = "standard"        # standard | linear (position interpolation) | ntk | yarn
     rope_scale: float = 1.0
     rope_train_length: int = 0            # positions trained on (0 -> chunk_tokens); used by yarn
@@ -87,6 +88,8 @@ class OSNNV6Options(OSNNV5Options):
     flag_bits: int = 8                    # obfuscation flag bag per token (0 disables the stream)
 
     def validate(self, cfg) -> "OSNNV6Options":
+        if self.attention_gate not in ("none", "head", "element"):
+            raise ValueError("attention_gate must be none | head | element")
         kinds = self.resolved_global_layers(cfg.n_global_layers)
         if len(kinds) != cfg.n_global_layers or any(k not in V6_GLOBAL_KINDS for k in kinds):
             raise ValueError(f"global_layers must list {cfg.n_global_layers} kinds from {V6_GLOBAL_KINDS}")

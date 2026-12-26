@@ -4,6 +4,7 @@ metadata records the calibration:
     python calibrate_v6.py --checkpoint osnn-x-v6.pt --fit fit.jsonl --calibration cal.jsonl --output osnn-x-v6.calibrated.pt"""
 import argparse
 import json
+import sys
 
 import torch
 from torch.utils.data import DataLoader
@@ -11,6 +12,7 @@ from torch.utils.data import DataLoader
 import train as v4
 from osnn.config import OSNNConfig
 from osnn.factory import build_model
+from osnn.splits import assert_group_separation, assert_unseen_by_checkpoint
 from osnn.v5.media import MediaLimits
 from osnn.v6.calibration import calibrate, fit_detectors
 from osnn.v6.data import JsonlSecurityDatasetV6, V6BatchSampler, V6Collator
@@ -44,10 +46,15 @@ def main(argv=None) -> int:
     if args.precision == "bf16" and device.type == "cuda" and not torch.cuda.is_bf16_supported():
         p.error("This CUDA device does not support BF16")
     model.to(device)
-    loaders = []
-    for path in (args.fit, args.calibration):
-        ds = JsonlSecurityDatasetV6(path, cfg)
-        loaders.append(DataLoader(ds, batch_sampler=V6BatchSampler(ds, args.batch_size, shuffle=False), collate_fn=V6Collator(cfg, args.media_root, MediaLimits())))
+    datasets = [JsonlSecurityDatasetV6(path, cfg) for path in (args.fit, args.calibration)]
+    metadata = bundle.get("metadata", {})
+    if not metadata.get("train_source_ids"):
+        print("warning: the checkpoint records no training group ids; overlap with the training data cannot be checked", file=sys.stderr)
+    for ds, name in zip(datasets, ("the fit split", "the calibration split")):
+        assert_unseen_by_checkpoint(ds, metadata, name)
+    assert_group_separation(datasets[0], datasets[1], "the fit split", "the calibration split")
+    loaders = [DataLoader(ds, batch_sampler=V6BatchSampler(ds, args.batch_size, shuffle=False),
+                          collate_fn=V6Collator(cfg, args.media_root, MediaLimits())) for ds in datasets]
     fit = fit_detectors(model, loaders[0], device, precision=args.precision)
     cal = calibrate(model, loaders[1], device, args.target_fpr, args.target_fnr, precision=args.precision)
     bundle["state_dict"] = {k: v.detach().cpu() for k, v in model.state_dict().items()}

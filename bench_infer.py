@@ -70,12 +70,12 @@ def main(argv=None) -> int:
     if not text.strip():
         parser.error("benchmark text is empty")
 
-    tokenizer = HFTokenizer(args.tokenizer)
+    tokenizer = "byte" if args.tokenizer == "byte" else HFTokenizer(args.tokenizer)     # "byte" as in the scanner
     scorer = OSNNScorer(args.checkpoint, tokenizer, device=args.device,
                         precision=args.precision,
                         inference_batch_chunks=args.inference_batch_chunks)
     device = scorer.device
-    token_count = len(tokenizer.encode(text))
+    token_count = len(scorer.tokenizer.encode(text))
     batch = [text] * args.batch_size
 
     for _ in range(args.warmup):

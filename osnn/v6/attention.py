@@ -116,7 +116,7 @@ class V6Attention(nn.Module):
     def __init__(self, d_model: int, num_heads: int, num_kv_heads: int | None = None, kv_dim: int | None = None, qk_norm: bool = True,
                  rope: RotaryV6 | None = None, relative_bias: bool = False, dropout: float = 0.0, bias: bool = False, backend: str = "sdpa",
                  kind: str = "exact", fused_qkv: bool = True, norm_fused: bool = True, feature: str = "elu", features: int = 0,
-                 linear_rope: bool = True, seed: int = 0):
+                 linear_rope: bool = True, seed: int = 0, gate: str = "none"):
         super().__init__()
         if backend not in BACKENDS or kind not in ("exact", "linear"):
             raise ValueError(f"backend must be one of {BACKENDS}; kind exact | linear")
@@ -132,6 +132,11 @@ class V6Attention(nn.Module):
             self.q_proj = nn.Linear(d_model, num_heads * D, bias=bias)
             self.k_proj, self.v_proj = (nn.Linear(kv_dim or d_model, num_kv_heads * D, bias=bias) for _ in range(2))
         self.o_proj = nn.Linear(num_heads * D, d_model, bias=bias)
+        if gate not in ("none", "head", "element"):
+            raise ValueError("attention gate must be none | head | element")
+        # Gated attention (Qiu et al., NeurIPS 2025): a query-dependent sigmoid gate per head (or per head channel) on the
+        # attention output, which lets a head abstain instead of spreading weight over irrelevant tokens.
+        self.gate = None if gate == "none" else nn.Linear(d_model, num_heads * (1 if gate == "head" else D), bias=False)
         self.q_norm = make_norm6("rmsnorm", D, 1e-6, norm_fused) if qk_norm else None
         self.k_norm = make_norm6("rmsnorm", D, 1e-6, norm_fused) if qk_norm else None
         self.rope = rope
@@ -145,7 +150,12 @@ class V6Attention(nn.Module):
     def from_spec(cls, spec: V6BlockSpec, kind: str = "exact", kv_dim: int | None = None, seed: int = 0):
         rope = RotaryV6(spec.d_model // spec.num_heads, spec.rope_theta, spec.rope_variant, spec.rope_scale, spec.rope_train_length, spec.rope_fraction) if spec.rope else None
         return cls(spec.d_model, spec.num_heads, spec.num_kv_heads or spec.num_heads, kv_dim, spec.qk_norm, rope, False, spec.attention_dropout, spec.bias,
-                   spec.backend, kind, spec.fused, spec.fused, spec.linear_feature_map, spec.linear_features, spec.linear_rope, seed)
+                   spec.backend, kind, spec.fused, spec.fused, spec.linear_feature_map, spec.linear_features, spec.linear_rope, seed, spec.attention_gate)
+
+    def _gated(self, out, x):                           # out: [B, H, T, D]
+        if self.gate is None:
+            return out
+        return out * torch.sigmoid(self.gate(x)).view(x.shape[0], x.shape[1], self.H, -1).transpose(1, 2).to(out.dtype)
 
     def _project(self, x, ctx):
         B, Tq, _ = x.shape
@@ -179,7 +189,7 @@ class V6Attention(nn.Module):
             self.last_backend = "linear"
             out = linear_attention(q, k, v, key_valid, self.feature, getattr(self, "favor_projection", None),
                                    self.rope if (self.rope is not None and self.linear_rope) else None, cs_q, cs_k)
-            out = self.o_proj(out.transpose(1, 2).reshape(B, Tq, H * D))
+            out = self.o_proj(self._gated(out, x).transpose(1, 2).reshape(B, Tq, H * D))
             if key_valid is not None:                       # a padded query / row with no valid key outputs zeros
                 out = out * (key_valid.any(-1).view(B, 1, 1) if Tq != key_valid.shape[1] else key_valid.unsqueeze(-1)).to(out.dtype)
             return out
@@ -202,6 +212,8 @@ class V6Attention(nn.Module):
             bias = attn_bias if bias is None else bias + attn_bias
         if bias is not None:
             bias = bias.to(q.dtype)
+            if allowed is None and key_valid is not None:
+                allowed = key_valid.bool()[:, None, None, :] | ~key_valid.any(-1)[:, None, None, None]
             mask = bias if allowed is None else bias.masked_fill(~allowed, float("-inf"))
         weights = None
         if return_weights or self.backend == "math":
@@ -216,7 +228,7 @@ class V6Attention(nn.Module):
         else:
             self.last_backend = resolve_backend(self.backend, x.device, x.dtype, mask is not None)
             out = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=self.dropout if self.training else 0.0, enable_gqa=Hkv != H)
-        out = self.o_proj(out.transpose(1, 2).reshape(B, Tq, H * D))
+        out = self.o_proj(self._gated(out, x).transpose(1, 2).reshape(B, Tq, H * D))
         if row_any is not None:
             out = out * row_any.squeeze(1).to(out.dtype)
         return (out, weights) if return_weights else out

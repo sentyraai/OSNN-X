@@ -68,15 +68,17 @@ def make_chunks(token_ids, attention_mask, chunk_tokens: int, chunk_stride: int 
         S = token_ids.shape[1]
         n_chunks = 1 if S <= chunk_tokens else math.ceil((S - chunk_tokens) / stride) + 1
         valid_flat = torch.ones_like(token_ids, dtype=torch.bool) if attention_mask is None else attention_mask.bool()
-        ids = _slice_chunks(token_ids.long(), chunk_tokens, stride, n_chunks, pad_id)
-        valid = _slice_chunks(valid_flat, chunk_tokens, stride, n_chunks, False)
+        # A batch that fits in one chunk is padded to the next multiple of 32 only: short inputs would otherwise spend most of
+        # the encoder's time on padding.
+        T = chunk_tokens if n_chunks > 1 else min(chunk_tokens, max(32, (S + 31) // 32 * 32))
+        ids = _slice_chunks(token_ids.long(), T, stride, n_chunks, pad_id)
+        valid = _slice_chunks(valid_flat, T, stride, n_chunks, False)
         chunked_meta = {}
         for k, v in meta.items():
             if v.shape != token_ids.shape:
                 raise ValueError(f"{k} ids must match token_ids")
-            chunked_meta[k] = _slice_chunks(v.long(), chunk_tokens, stride, n_chunks)
+            chunked_meta[k] = _slice_chunks(v.long(), T, stride, n_chunks)
         offsets = (torch.arange(n_chunks, device=ids.device) * stride).unsqueeze(0).expand(B, -1)
-        T = chunk_tokens
     if position_offset is not None:
         offsets = offsets + position_offset.long().view(B, 1)
     token_index = offsets.unsqueeze(-1) + torch.arange(T, device=ids.device).view(1, 1, T)

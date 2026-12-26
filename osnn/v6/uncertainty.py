@@ -228,7 +228,13 @@ class CalibratedSignalCombiner(nn.Module):
             ref = signals[m] if bool(m.any()) else signals[y_attack == 0]
         self.mean.copy_(ref.float().mean(0))
         if ref.shape[0] > 1:
-            self.scale.copy_(ref.float().std(0).clamp_min(1e-6))
+            # A signal flat on the benign reference takes its spread over all calibration rows. One that is flat everywhere carries
+            # no information: an infinite scale pins its z-score to 0, so a later deviation (a modality absent at calibration)
+            # cannot be amplified into the verdict.
+            spread = signals.float().std(0)
+            ref_std = ref.float().std(0)
+            scale = torch.where(ref_std > 1e-6, ref_std, spread)
+            self.scale.copy_(torch.where(spread > 1e-6, scale.clamp_min(1e-6), torch.full_like(scale, float("inf"))))
         was_trainable = [p.requires_grad for p in self.parameters()]
         for p in self.parameters():                       # the model freezes the combiner against SGD; the post-hoc fit needs gradients
             p.requires_grad_(True)

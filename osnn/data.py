@@ -8,6 +8,7 @@ sets for split-leakage checks rather than duplicated for every training example.
 from __future__ import annotations
 
 from array import array
+import hashlib
 import json
 import math
 import os
@@ -17,6 +18,16 @@ import torch
 from torch.utils.data import Dataset
 
 from .provenance import SCHEMA_VERSION as PROVENANCE_SCHEMA_VERSION, encode_provenance_events
+
+
+_ANNOTATION_KEYS = frozenset({"source_id", "campaign_id", "language", "modality", "labels", "provenance", "attack_family", "split", "example_id"})
+_ANNOTATION_SUFFIXES = ("_label", "_labels", "_evidence", "_targets", "_spans", "_outcomes")
+
+
+def content_digest(row: dict) -> bytes:
+    """Fingerprint of the model inputs only, so a relabelled or re-attributed copy of a row is still recognised."""
+    inputs = {k: v for k, v in row.items() if k not in _ANNOTATION_KEYS and not k.endswith(_ANNOTATION_SUFFIXES)}
+    return hashlib.sha256(json.dumps(inputs, sort_keys=True, separators=(",", ":")).encode("utf-8")).digest()
 
 
 class JsonlSecurityDataset(Dataset):
@@ -53,6 +64,8 @@ class JsonlSecurityDataset(Dataset):
         self.offsets = array("Q")
         self.lengths = array("I")
         self.group_ids_by_field = {"source_id": set(), "campaign_id": set()}
+        self.content_digests = set()
+        self.token_features = set()           # optional per-token streams present in the rows
         self._handle = None
         self._handle_pid = None
         self._signature = None
@@ -91,6 +104,8 @@ class JsonlSecurityDataset(Dataset):
                         raise ValueError("JSONL line is too large for the compact byte index")
                     self.offsets.append(offset)
                     self.lengths.append(len(line))
+                    self.content_digests.add(content_digest(row))
+                    self.token_features.update(k for k in ("flag_ids", "boundary_hints") if k in row)
                     for field in self.group_ids_by_field:
                         value = row.get(field)
                         if value is not None:

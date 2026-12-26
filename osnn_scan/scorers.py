@@ -16,7 +16,7 @@ class ByteTokenizer:
             raise ValueError("vocab_size must be at least 2 (id 0 is reserved for padding)")
         self.vocab_size = vocab_size
 
-    def encode(self, text: str) -> List[int]:
+    def encode(self, text: str, add_special_tokens: bool = False) -> List[int]:
         span = self.vocab_size - 1
         return [1 + (byte % span) for byte in text.encode("utf-8")]
 
@@ -87,7 +87,7 @@ class OSNNScorer:
     artifact affects decisions only; it does not transform probabilities.
     """
 
-    def __init__(self, checkpoint: str, tokenizer, device: str = "cpu", overlap: int = 256,
+    def __init__(self, checkpoint: str, tokenizer, device: str = "cpu", overlap: int | None = None,
                  max_windows: int = 64, calibration: str | None = None,
                  inference_batch_chunks: int = 8, precision: str = "auto"):
         import torch
@@ -103,6 +103,8 @@ class OSNNScorer:
         self.config = OSNNConfig.from_dict(bundle["config"])
         checkpoint_metadata = bundle.get("metadata") or {}
         v6_calibrated = bool(checkpoint_metadata.get("verdict_calibrated", False))
+        # Only the token streams the checkpoint was trained with are attached at inference (None: not recorded).
+        self._trained_token_features = checkpoint_metadata.get("token_features")
         v6_threshold_state = bundle["state_dict"].get("verdict_thresholds.calibrated")
         if v6_threshold_state is not None:
             v6_calibrated = v6_calibrated or bool(v6_threshold_state.item())
@@ -168,7 +170,7 @@ class OSNNScorer:
         self.precision = selected_precision
         self.amp_enabled = selected_precision != "fp32"
         self.amp_dtype = {"fp16": torch.float16, "bf16": torch.bfloat16}.get(selected_precision)
-        self.tokenizer = tokenizer
+        self.tokenizer = ByteTokenizer(self.config.vocab_size) if tokenizer == "byte" else tokenizer
         self.pretrained_tokenizer = None
         self.pretrained_tokenizer_identity = None
         self._text_prefix = ""
@@ -200,6 +202,8 @@ class OSNNScorer:
                                       self.pretrained_tokenizer_identity)
             if self.pretrained_tokenizer.pad_token_id != self.config.pretrained_backbone_pad_token_id:
                 raise ValueError("pretrained tokenizer pad_token_id differs from checkpoint config")
+        if overlap is None:       # 256, or a quarter of the context for models too small to hold that
+            overlap = 256 if self.config.max_context_tokens > 256 else self.config.max_context_tokens // 4
         if isinstance(overlap, bool) or not isinstance(overlap, int) or overlap < 0:
             raise ValueError("overlap must be a non-negative integer")
         if overlap >= self.config.max_context_tokens:
@@ -338,7 +342,8 @@ class OSNNScorer:
         for name, values in features.items():
             if len(values) != len(token_ids):
                 raise ValueError(f"v6 {name} length does not match token IDs")
-        return features
+        trained = self._trained_token_features
+        return features if trained is None else {k: v for k, v in features.items() if k in trained}
 
     def score(self, text: str) -> Tuple[Dict[str, float], bool]:
         return self.score_many([text])[0]

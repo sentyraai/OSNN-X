@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import re
 import hashlib
 import math
 import shutil
@@ -37,6 +38,15 @@ def _doctor() -> int:
     return 0
 
 
+# C0/C1 controls (terminal escape sequences), carriage returns, zero-width and bidirectional overrides
+_UNPRINTABLE = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]")
+
+
+def _printable(value) -> str:
+    """Show untrusted text from scanned files without letting it drive the terminal or reorder the report."""
+    return _UNPRINTABLE.sub(lambda m: f"\\u{ord(m.group()):04x}", str(value)).replace("\n", " ")
+
+
 def _summary(report: dict) -> str:
     lines = [
         f"verdict:  {report['verdict']}",
@@ -48,14 +58,14 @@ def _summary(report: dict) -> str:
     if report["findings"]:
         lines.append(f"\nFindings ({len(report['findings'])}):")
         for f in report["findings"][:30]:
-            where = f["source"] + (f" [{f['location']}]" if f["location"] else "")
-            lines.append(f"  [{f['severity']}] {where}: {f['rule']} - {f['detail']}")
+            where = _printable(f["source"]) + (f" [{_printable(f['location'])}]" if f["location"] else "")
+            lines.append(f"  [{f['severity']}] {where}: {f['rule']} - {_printable(f['detail'])}")
             if f["excerpt"]:
-                lines.append(f"      excerpt: {f['excerpt']}")
+                lines.append(f"      excerpt: {_printable(f['excerpt'])}")
     if report["gaps"]:
         lines.append(f"\nNot checked ({len(report['gaps'])}):")
         for g in report["gaps"][:30]:
-            lines.append(f"  {g['source']}: {g['reason']}")
+            lines.append(f"  {_printable(g['source'])}: {_printable(g['reason'])}")
     return "\n".join(lines)
 
 
@@ -95,10 +105,14 @@ def _load_scoring_config(path):
 def _scan(args) -> int:
     scorer = None
     scoring_config, scoring_hash = _load_scoring_config(args.scoring_config)
-    if args.checkpoint:
+    if args.checkpoint and args.encoder:
+        from .segment_scorer import SegmentScorer
+
+        scorer = SegmentScorer(args.checkpoint, args.encoder, device=args.device, precision=args.precision)
+    elif args.checkpoint:
         from .scorers import HFTokenizer, OSNNScorer
 
-        scorer = OSNNScorer(args.checkpoint, HFTokenizer(args.tokenizer), device=args.device,
+        scorer = OSNNScorer(args.checkpoint, args.tokenizer if args.tokenizer == "byte" else HFTokenizer(args.tokenizer), device=args.device,
                             calibration=args.calibration, precision=args.precision)
     report = scan_path(
         args.path,
@@ -132,7 +146,9 @@ def main(argv=None) -> int:
     scan = sub.add_parser("scan", help="scan a file or folder")
     scan.add_argument("path")
     scan.add_argument("--checkpoint", help="trained OSNN checkpoint (.pt); omit to run rule checks only")
-    scan.add_argument("--tokenizer", help="Hugging Face tokenizer id or path (required with --checkpoint)")
+    scan.add_argument("--tokenizer", help="Hugging Face tokenizer id or path, or 'byte' (required with --checkpoint)")
+    scan.add_argument("--encoder", help="local multilingual encoder directory; --checkpoint is then a segment-head checkpoint "
+                      "from train_segment_head.py (thresholds are stored in it)")
     scan.add_argument("--calibration", help="held-out validation threshold artifact created by calibrate.py")
     scan.add_argument("--device", default="auto", help="auto, cpu, cuda, or mps")
     scan.add_argument("--precision", choices=("auto", "fp32", "fp16", "bf16"), default="auto",
@@ -152,8 +168,12 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if args.command == "doctor":
         return _doctor()
-    if args.checkpoint and not args.tokenizer:
-        parser.error("--checkpoint needs --tokenizer")
+    if args.encoder and not args.checkpoint:
+        parser.error("--encoder needs --checkpoint")
+    if args.encoder and (args.tokenizer or args.calibration):
+        parser.error("--encoder carries its own tokenizer and thresholds; drop --tokenizer / --calibration")
+    if args.checkpoint and not (args.tokenizer or args.encoder):
+        parser.error("--checkpoint needs --tokenizer (OSNN model) or --encoder (segment head)")
     if args.calibration and not args.checkpoint:
         parser.error("--calibration needs --checkpoint")
     try:

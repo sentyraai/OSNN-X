@@ -86,25 +86,58 @@ def effective_number_weights(counts, beta: float = 0.999) -> torch.Tensor:
     return (w / w[n > 0].mean().clamp_min(1e-12)).float() if bool((n > 0).any()) else torch.ones_like(n).float()
 
 
-class ImbalanceAwareBCE(nn.Module):
-    """BCE with per-label positive weights, optional focal modulation and online hard-negative mining (the ``hard_negative_ratio`` fraction of benign rows with the largest loss is up-weighted by 1 + boost)."""
+def attack_rows(targets: torch.Tensor, benign_index: int = 0) -> torch.Tensor:
+    """Rows carrying at least one positive label other than the benign column (benign rows are labelled, not all-zero)."""
+    positive = targets > 0.5
+    if 0 <= benign_index < targets.shape[1]:
+        positive = positive.clone()
+        positive[:, benign_index] = False
+    return positive.any(-1)
 
-    def __init__(self, pos_weight=None, gamma: float = 0.0, hard_negative_ratio: float = 0.0, boost: float = 1.0):
+
+def label_affinity(targets: torch.Tensor) -> torch.Tensor:
+    """Jaccard overlap of the positive label sets of every pair of rows; rows without any positive label match each other."""
+    b = (targets > 0.5).float()
+    inter = b @ b.t()
+    size = b.sum(1)
+    union = size.unsqueeze(0) + size.unsqueeze(1) - inter
+    return torch.where(union > 0, inter / union.clamp_min(1.0), torch.ones_like(inter))
+
+
+class ImbalanceAwareBCE(nn.Module):
+    """BCE with per-label positive weights, optional focal or asymmetric (Ridnik et al. 2021: ``gamma_neg``, ``clip``) modulation and online
+    hard-negative mining (the ``hard_negative_ratio`` fraction of benign rows with the largest loss is up-weighted by 1 + boost)."""
+
+    def __init__(self, pos_weight=None, gamma: float = 0.0, hard_negative_ratio: float = 0.0, boost: float = 1.0, benign_index: int = 0,
+                 gamma_neg: float = 0.0, clip: float = 0.0):
         super().__init__()
         self.register_buffer("pos_weight", torch.as_tensor(pos_weight, dtype=torch.float32) if pos_weight is not None else None)
         self.gamma, self.ratio, self.boost = float(gamma), float(hard_negative_ratio), float(boost)
+        self.benign_index, self.gamma_neg, self.clip = int(benign_index), float(gamma_neg), float(clip)
+        if not 0.0 <= self.clip < 1.0 or self.gamma_neg < 0:
+            raise ValueError("gamma_neg must be >= 0 and clip in [0, 1)")
 
     def per_sample(self, logits, targets):
+        if self.gamma_neg > 0 or self.clip > 0:
+            return self._asymmetric(logits.float(), targets.float()).mean(-1)
         loss = F.binary_cross_entropy_with_logits(logits.float(), targets.float(), pos_weight=self.pos_weight, reduction="none")
         if self.gamma > 0:
             p = torch.sigmoid(logits.float())
             loss = loss * (1 - (p * targets + (1 - p) * (1 - targets))).pow(self.gamma)
         return loss.mean(-1)
 
+    def _asymmetric(self, logits, targets):
+        p = torch.sigmoid(logits)
+        shifted = (p - self.clip).clamp_min(0.0)                 # very easy negatives contribute nothing
+        weight = 1.0 if self.pos_weight is None else self.pos_weight
+        positive = -F.logsigmoid(logits) * (1 - p).pow(self.gamma) * weight
+        negative = -torch.log1p(-shifted.clamp_max(1 - 1e-7)) * shifted.pow(self.gamma_neg)
+        return targets * positive + (1 - targets) * negative
+
     def forward(self, logits, targets):
         per = self.per_sample(logits, targets)
         if self.ratio > 0:
-            benign = targets.sum(-1) == 0
+            benign = ~attack_rows(targets, self.benign_index)
             k = int(math.ceil(self.ratio * int(benign.sum())))
             if k > 0:
                 idx = benign.nonzero(as_tuple=True)[0]
@@ -115,25 +148,27 @@ class ImbalanceAwareBCE(nn.Module):
 
 
 def supervised_contrastive_loss(emb, targets, temperature: float = 0.1, hard_k: int = 0):
-    """SupCon (Khosla et al. 2020) with identical multi-hot label vectors as positives; ``hard_k > 0`` keeps only the k hardest negatives per anchor (mining)."""
+    """Supervised contrastive loss (Khosla et al. 2020) for multi-label rows. Every pair is weighted by the Jaccard overlap of its label
+    sets, so attacks sharing some families attract in proportion instead of being pushed apart as negatives; identical sets weigh 1,
+    which is the single-label loss. ``hard_k > 0`` keeps only the k hardest fully disjoint rows per anchor."""
     z = F.normalize(emb.float(), dim=-1)
     n = z.shape[0]
     if n < 2:
         return emb.new_zeros(())
     sim = z @ z.t() / temperature
     eye = torch.eye(n, dtype=torch.bool, device=z.device)
-    same = (targets.unsqueeze(1) == targets.unsqueeze(0)).all(-1) & ~eye
-    neg = ~same & ~eye
+    weight = label_affinity(targets).masked_fill(eye, 0.0)
+    neg = (weight == 0) & ~eye
     logits = sim.masked_fill(eye, float("-inf"))
     if hard_k > 0:
         keep = torch.zeros_like(neg).scatter(1, sim.masked_fill(~neg, float("-inf")).topk(min(hard_k, n - 1), dim=1).indices, True) & neg
         logits = logits.masked_fill(neg & ~keep, float("-inf"))
     log_prob = logits - torch.logsumexp(logits, dim=1, keepdim=True)
-    pos_count = same.sum(1)
-    valid = pos_count > 0
+    total = weight.sum(1)
+    valid = total > 0
     if not bool(valid.any()):
         return emb.new_zeros(())
-    return -((log_prob.masked_fill(~same, 0.0)).sum(1) / pos_count.clamp_min(1))[valid].mean()
+    return -((weight * log_prob.masked_fill(weight == 0, 0.0)).sum(1)[valid] / total[valid]).mean()
 
 
 def binary_kl(p_logits, q_logits):
@@ -253,15 +288,14 @@ def compute_v6_loss(outputs: dict, targets: torch.Tensor, batch: dict, cfg, crit
     if ood_t is not None and (ood_t >= 0).any():
         known = ood_t >= 0
         _add(terms, "ood", "ood_loss", cfg.ood_loss_weight, F.binary_cross_entropy_with_logits(outputs["ood_logits"][known].float(), ood_t[known]))
-    normal = (ood_t == 0) if ood_t is not None else (targets.sum(-1) == 0)
-    if not bool(normal.any()):
-        normal = targets.sum(-1) == 0
+    attacked = attack_rows(targets, int((cfg.v6 or {}).get("benign_label_index", 0)))
+    anomalous = attacked | (ood_t == 1) if ood_t is not None else attacked
+    normal = ~anomalous                       # one-class centres model benign traffic only
     if bool(outputs.get("svdd_center_initialized", False)) and bool(normal.any()):
         _add(terms, "ood", "deep_svdd_loss", cfg.deep_svdd_loss_weight, outputs["svdd_distance"][normal].float().mean())
-    if svdd6 is not None and outputs.get("svdd6_embedding") is not None and bool(normal.any() or (targets.sum(-1) > 0).any()):
+    if svdd6 is not None and outputs.get("svdd6_embedding") is not None and targets.shape[0] > 0:
         d6 = outputs["svdd6_distance"].float()
-        attack = (ood_t == 1) if ood_t is not None and (ood_t == 1).any() else (targets.sum(-1) > 0)
-        parts = ([d6[normal].mean()] if bool(normal.any()) else []) + ([(1.0 / (d6[attack] + 1e-3)).clamp(max=1e3).mean()] if bool(attack.any()) else [])
+        parts = ([d6[normal].mean()] if bool(normal.any()) else []) + ([(1.0 / (d6[anomalous] + 1e-3)).clamp(max=1e3).mean()] if bool(anomalous.any()) else [])
         _add(terms, "ood", "svdd6_loss", w.svdd6, sum(parts) / len(parts))
     if ood_t is not None and (ood_t >= 0).any():
         energy = energy_score(outputs["logits"])
@@ -462,25 +496,46 @@ class EmbeddingAdversary:
         self.model, self.eps = model, float(epsilon)
 
     def view(self, inputs: dict, targets: torch.Tensor, loss_fn) -> dict:
-        store, delta = {}, {}
+        store = {}
 
         def capture(_, __, out):
-            out.retain_grad()
+            if not out.requires_grad:                    # frozen embedding table
+                out = out.detach().requires_grad_(True)
             store["emb"] = out
             return out
-        h = self.model.embeddings.token.register_forward_hook(capture)
+
+        handle = self.model.embeddings.token.register_forward_hook(capture)
         try:
-            loss_fn(self.model(**inputs), targets).backward()
+            loss = loss_fn(self.model(**inputs), targets)
         finally:
-            h.remove()
-        grad = store["emb"].grad
-        delta["d"] = (self.eps * grad.sign()).detach() if grad is not None else torch.zeros_like(store["emb"])
-        self.model.zero_grad(set_to_none=True)
-        h = self.model.embeddings.token.register_forward_hook(lambda _, __, out: out + delta["d"].to(out.dtype))
+            handle.remove()
+        # gradient of the embedding output only: parameter .grad buffers may already hold earlier micro-batches
+        grad = torch.autograd.grad(loss, store["emb"])[0]
+        delta = self.eps * grad.sign()
+        handle = self.model.embeddings.token.register_forward_hook(lambda _, __, out: out + delta.to(out.dtype))
         try:
-            return self.model(**inputs)
+            with torch.no_grad():                        # the view is only a detached consistency target
+                return self.model(**inputs)
         finally:
-            h.remove()
+            handle.remove()
+
+
+def init_label_prior(model, prior: torch.Tensor) -> None:
+    """Start every label output at its training frequency (Lin et al. 2017), so early updates learn features instead of
+    spending steps pushing rare labels down from 0.5."""
+    p = prior.detach().float().clamp(1e-3, 1 - 1e-3)
+    logit = lambda q: torch.log(q) - torch.log1p(-q)
+    heads = model.heads
+    with torch.no_grad():
+        if heads.hierarchical is None:
+            heads.flat[-1].bias.copy_(logit(p))
+        else:
+            head = heads.hierarchical
+            groups = head.groups.cpu()
+            top = torch.stack([p[groups == g].max() if bool((groups == g).any()) else p.new_tensor(0.5) for g in range(head.num_groups)])
+            head.group_head.bias.copy_(logit(top))
+            head.child[-1].bias.copy_(logit((p / top[groups]).clamp(1e-3, 1 - 1e-3)))
+        model.chunk_classifier.bias.copy_(logit(p))
 
 
 def classify_parameter6(name: str) -> str:

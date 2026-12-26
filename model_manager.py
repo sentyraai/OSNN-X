@@ -218,6 +218,10 @@ def _copy_tokenizer(tokenizer_path: str | None, destination: Path, cfg: OSNNConf
         if cfg.pretrained_backbone_name:
             raise ValueError("a matching local tokenizer path is required to package a v4 pretrained-backbone checkpoint")
         return
+    if tokenizer_path == "byte":                      # built-in byte tokenizer: nothing to copy
+        if cfg.pretrained_backbone_name:
+            raise ValueError("a pretrained-backbone checkpoint needs its own tokenizer, not 'byte'")
+        return
     try:
         from transformers import AutoTokenizer
     except ImportError as exc:
@@ -324,7 +328,7 @@ def export_package(checkpoint: str, output_dir: str, formats: list[str], tokeniz
 def run_interactive(checkpoint: str, tokenizer_path: str, device: str, calibration: str | None) -> None:
     from osnn_scan.scorers import HFTokenizer, OSNNScorer
 
-    tokenizer = HFTokenizer(tokenizer_path)
+    tokenizer = "byte" if tokenizer_path == "byte" else HFTokenizer(tokenizer_path)
     scorer = OSNNScorer(checkpoint, tokenizer, device=device, calibration=calibration, precision="auto")
     print(f"OSNN loaded on {scorer.device}; precision={scorer.precision}; labels={len(scorer.label_names)}; calibrated={scorer.calibrated}")
     print("Enter text to scan. Type /exit to stop.")
@@ -390,6 +394,9 @@ def main(argv=None) -> int:
         if len(formats) != 1:
             parser.error("--format all cannot be combined with other format arguments")
         formats = ["pt", "safetensors", "onnx", "torchscript"]
+        if _load_bundle(checkpoint)[1].architecture_version >= 4:       # ONNX / TorchScript are blocked for v4+ graphs
+            print("--format all: this checkpoint supports pt and safetensors only; ONNX / TorchScript are skipped")
+            formats = ["pt", "safetensors"]
     elif "none" in formats:
         if len(formats) != 1:
             parser.error("--format none cannot be combined with export formats")

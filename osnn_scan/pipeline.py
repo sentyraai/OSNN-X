@@ -197,19 +197,19 @@ def _build_model_contexts(scan: Scan, selected_indices: List[int],
         segment = scan.segments[index]
         _source, position = source_positions[index]
         positions = by_source[segment.source]
-        first = max(0, position - max_prior_segments)
-        previous_and_current = positions[first:position + 1]
-        blocks = []
-        for item_index in previous_and_current:
-            item = scan.segments[item_index]
-            marker = "CURRENT" if item_index == index else "PREVIOUS"
-            descriptor = f"[{marker} segment kind={item.kind} location={item.location}]"
-            blocks.append(descriptor + "\n" + item.text)
-        joined = "\n\n".join(blocks)
-        # Keep the newest tail: current segment and recent turns are most relevant.
-        if len(joined) > max_chars:
-            joined = "[earlier context omitted by bounded multi-turn window]\n" + joined[-max_chars:]
-        contexts.append(joined)
+        previous = [f"[PREVIOUS segment kind={scan.segments[i].kind} location={scan.segments[i].location}]\n{scan.segments[i].text}"
+                    for i in positions[max(0, position - max_prior_segments):position]]
+        if not previous:
+            contexts.append(segment.text)              # same shape as the rows the model was trained on
+            continue
+        current = f"[CURRENT segment kind={segment.kind} location={segment.location}]\n{segment.text}"
+        history = "\n\n".join(previous)
+        room = max(0, max_chars - len(current))
+        if len(history) > room:
+            history = "[earlier context omitted by bounded multi-turn window]\n" + (history[-room:] if room else "")
+        # Only earlier segments are trimmed. The segment under review is passed whole: the scorer windows long inputs and
+        # reports sampling as a gap, whereas a cut here would silently hide the start of a long document.
+        contexts.append(history + "\n\n" + current)
     return contexts
 
 

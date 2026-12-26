@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import random
+import math
 import time
 from pathlib import Path
 
@@ -19,6 +19,7 @@ from torch.utils.data import DataLoader
 import train as v4
 from osnn.config import OSNNConfig
 from osnn.factory import build_model
+from osnn.splits import assert_group_separation, file_sha256, group_fingerprints, warn_if_ungrouped
 from osnn.v5.data import JsonlSecurityDatasetV5, ModalityAwareBatchSampler, V5Collator, model_inputs_v5
 from osnn.v5.media import MediaLimits
 from osnn.v5.profiles import PROFILES, v5_profile_config
@@ -127,6 +128,10 @@ def main(argv=None) -> int:
     v4._seed_everything(args.seed, False)
     train_ds = JsonlSecurityDatasetV5(args.train, cfg)
     val_ds = JsonlSecurityDatasetV5(args.validation, cfg) if args.validation else None
+    if val_ds is not None:
+        warn_if_ungrouped(train_ds, "the training split")
+        warn_if_ungrouped(val_ds, "the validation split")
+        assert_group_separation(train_ds, val_ds)
     train_loader, train_sampler = _loader(train_ds, cfg, args, True)
     val_loader = _loader(val_ds, cfg, args, False)[0] if val_ds is not None else None
     model = build_model(cfg)
@@ -136,7 +141,7 @@ def main(argv=None) -> int:
     model.to(device).train()
     groups, group_report = build_param_groups(model, LRConfig(args.lr, args.weight_decay, layer_decay=args.layer_decay))
     optimizer = torch.optim.AdamW(groups, betas=(0.9, 0.98), eps=1e-8)
-    steps_per_epoch = max(1, len(train_loader) // args.grad_accum_steps)
+    steps_per_epoch = max(1, math.ceil(len(train_loader) / args.grad_accum_steps))
     total_steps = args.max_steps or steps_per_epoch * args.epochs
     warmup = max(1, int(total_steps * args.warmup_ratio))
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda s: warmup_cosine(s, warmup, total_steps, args.min_lr_ratio))
@@ -156,7 +161,8 @@ def main(argv=None) -> int:
         train_sampler.set_epoch(epoch)
         running, count, accum = 0.0, 0, 0
         optimizer.zero_grad(set_to_none=True)
-        for batch in train_loader:
+        batches = len(train_loader)
+        for index, batch in enumerate(train_loader):
             target = batch["labels"].to(device)
             sample_diag = args.diagnostics_every and (step + 1) % args.diagnostics_every == 0 and accum == 0
             if sample_diag:
@@ -170,9 +176,13 @@ def main(argv=None) -> int:
                 raise FloatingPointError("non-finite training loss")
             scaler.scale(loss / args.grad_accum_steps).backward()
             running, count, accum = running + float(loss.detach()), count + 1, accum + 1
-            if accum < args.grad_accum_steps:
+            if accum < args.grad_accum_steps and index + 1 < batches:
                 continue
             scaler.unscale_(optimizer)
+            if accum < args.grad_accum_steps:          # short final window: keep it a mean over what it holds
+                for p in model.parameters():
+                    if p.grad is not None:
+                        p.grad.mul_(args.grad_accum_steps / accum)
             grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), args.clip_grad)
             scaler.step(optimizer)
             scaler.update()
@@ -210,7 +220,8 @@ def main(argv=None) -> int:
                                "scheduler": scheduler.state_dict(), "history": history, "best_validation_loss": best,
                                "epochs_without_improvement": bad_epochs,
                                "ema": None if ema is None else {k: v.cpu() for k, v in ema.shadow.items()}},
-            "metadata": {"training_seed": args.seed, "epoch_saved": epoch + 1, "train_examples": len(train_ds),
+            "metadata": {"training_seed": args.seed, "epoch_saved": epoch + 1, "train_examples": len(train_ds), "train_sha256": file_sha256(args.train),
+                         "train_source_ids": group_fingerprints(train_ds, "source_id"), "train_campaign_ids": group_fingerprints(train_ds, "campaign_id"),
                          "validation_examples": len(val_ds) if val_ds is not None else None,
                          "validation_metrics": metrics, "label_names": list(cfg.label_names),
                          "torch_version": str(torch.__version__), "device": str(device), "amp_mode": amp_mode,

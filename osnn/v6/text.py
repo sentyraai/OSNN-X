@@ -73,6 +73,7 @@ class V6LocalEncoder(nn.Module):
         else:
             self.stack = V6Stack(spec, cfg.n_local_layers, **kw)
         self.adaptive = bool(opts.adaptive_depth)
+        self.trim_padding = True            # inference only: run short chunk rows at their own length (same outputs, less work)
 
     def forward(self, x: torch.Tensor, valid: torch.Tensor, adaptive: bool = False):
         pos = local_positions(valid)
@@ -80,6 +81,49 @@ class V6LocalEncoder(nn.Module):
         if self.needs_pairwise_mask:
             allowed = build_pattern_mask(self.opts.local_pattern, pos, pos, valid, valid, window=self.opts.local_window, dilation=self.opts.local_dilation,
                                          stride=max(1, self.opts.local_window // 2))
+        T = x.shape[1]
+        # Training keeps the rectangular path so dropout / drop-path consume the generator exactly as before.
+        if self.trim_padding and not self.training and T > 32:
+            end = (valid * torch.arange(1, T + 1, device=valid.device)).amax(dim=1)          # one past the last real token of each row
+            need = ((end.clamp_min(1) + 31) // 32 * 32).clamp_max(T)
+            short = need < T
+            if bool(short.any()):
+                return self._run_split(x, pos, allowed, valid, adaptive, short, int(need[short].max()))
+        return self._run(x, pos, allowed, valid, adaptive)
+
+    def _run(self, x, pos, allowed, valid, adaptive):
         if self.adaptive:
             return self.stack(x, pos, allowed, valid, adaptive=adaptive)
         return self.stack(x, pos, allowed, valid), {"depth_used": torch.full((x.shape[0],), self.n_layers, dtype=torch.long, device=x.device)}
+
+    def _run_split(self, x, pos, allowed, valid, adaptive, short, short_len):
+        """Two groups: rows that end early (trimmed to ``short_len``) and rows that use the full width. Rows never attend to each
+        other, so each group equals its slice of the rectangular run; padded positions are filled with what that run produces."""
+        T = x.shape[1]
+        parts = []
+        for rows, width in ((short.nonzero(as_tuple=True)[0], short_len), ((~short).nonzero(as_tuple=True)[0], T)):
+            if rows.numel():
+                alw = None if allowed is None else allowed.index_select(0, rows)[..., :width, :width]
+                parts.append((rows, width, self._run(x[rows, :width], pos[rows, :width], alw, valid[rows, :width], adaptive)))
+        order = torch.cat([rows for rows, _, _ in parts]).argsort()
+
+        def join(values):
+            return torch.cat(values).index_select(0, order)
+
+        def widen(t, width, fill):
+            return t if width == T else torch.cat([t, fill.expand(t.shape[0], T - width, *t.shape[2:]).to(t.dtype)], dim=1)
+
+        out = join([widen(o, w, o.new_zeros(())) for _, w, (o, _) in parts])
+        info = {"depth_used": join([i["depth_used"] for _, _, (_, i) in parts])}
+        first = parts[0][2][1]
+        if "exit_counts" in first:
+            info["exit_counts"] = first["exit_counts"]
+        if "exit_logits" in first:
+            info["exit_logits"] = [join([i["exit_logits"][k] for _, _, (_, i) in parts]) for k in range(len(first["exit_logits"]))]
+            info["halt_logits"] = [join([i["halt_logits"][k] for _, _, (_, i) in parts]) for k in range(len(first["halt_logits"]))]
+            risk = []
+            for k, head in enumerate(self.stack.exits.values()):
+                pad = head.risk(head.norm(x.new_zeros(1, 1, x.shape[-1]))).squeeze(-1)      # risk of an all-zero (padding) state
+                risk.append(join([widen(i["risk_logits"][k], w, pad) for _, w, (_, i) in parts]))
+            info["risk_logits"] = risk
+        return out, info

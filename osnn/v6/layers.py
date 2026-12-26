@@ -158,6 +158,7 @@ class V6BlockSpec:
     rope_train_length: int = 0
     rope_fraction: float = 1.0
     qk_norm: bool = True
+    attention_gate: str = "none"
     dropout: float = 0.0
     attention_dropout: float = 0.0
     layerscale_init: float | None = None
@@ -303,6 +304,7 @@ def make_block_spec(cfg, opts, kv_heads: int, scope: str = "local") -> V6BlockSp
     """v6 block spec from an ``OSNNConfig`` and ``OSNNV6Options`` (scope: 'local' tokens or 'global' chunks)."""
     local = scope == "local"
     return V6BlockSpec(
+        attention_gate=opts.attention_gate,
         d_model=cfg.d_model, num_heads=cfg.n_heads, num_kv_heads=kv_heads or cfg.n_heads, ffn_kind=opts.ffn, ffn_expansion=opts.ffn_expansion or float(cfg.ff_multiplier),
         ffn_down_rank=opts.ffn_down_rank, norm=opts.norm, fused=opts.fused_kernels, rope=True, rope_theta=opts.rope_theta,
         rope_variant=opts.rope_variant if local else opts.global_rope_variant, rope_scale=opts.rope_scale if local else opts.global_rope_scale,

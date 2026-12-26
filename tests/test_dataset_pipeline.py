@@ -42,6 +42,20 @@ def test_synthetic_generator_streams_rows_and_covers_every_family(tmp_path, monk
     assert manifest["written_rows"] == 100
 
 
+def test_synthetic_splits_never_share_a_template_or_a_text(tmp_path):
+    paths = {name: str(tmp_path / f"{name}.jsonl") for name in ("train", "validation", "test")}
+    assert pipeline.main(["synthesize", "--tokenizer", "byte", "--count", "1200", "--output", paths["train"],
+                          "--validation-output", paths["validation"], "--test-output", paths["test"]]) == 0
+    splits = {name: [json.loads(line) for line in open(path, encoding="utf-8")] for name, path in paths.items()}
+    templates = {name: {row["campaign_id"] for row in rows} for name, rows in splits.items()}
+    texts = {name: {row["source_id"] for row in rows} for name, rows in splits.items()}
+    for a, b in (("train", "validation"), ("train", "test"), ("validation", "test")):
+        assert not templates[a] & templates[b] and not texts[a] & texts[b]
+    families = {name: {row["attack_family"] for row in rows} for name, rows in splits.items()}
+    assert set(pipeline.ATTACK_TEXTS) <= families["validation"] and set(pipeline.ATTACK_TEXTS) <= families["test"]
+    assert all(row["family_label"] >= 0 for row in splits["train"] if row["attack_family"] in pipeline.ATTACK_TEXTS)
+
+
 def test_eval_suite_cannot_be_selected_for_training(tmp_path):
     args = Namespace(source="horizon-pi-eval", config="agentic5k_test",
                      split="test", purpose="training", raw_only=True,
